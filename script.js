@@ -1,128 +1,124 @@
-// Configurations for URLs and placeholder images
-const CONFIG = {
-  yoyosDataUrl: 'REMOVED?sheet=yoyos',
-  specsDataUrl: 'REMOVED?sheet=specs',
-  placeholderImage: 'assets/placeholder.jpg'
-};
-
-// Function to fetch yoyo data from Google Apps Script Web App
-function fetchYoyoData() {
-  fetch(CONFIG.yoyosDataUrl)
-    .then(response => response.json())
-    .then(data => {
-      if (data.length > 0) {
-        console.log('Fetched Yoyo Data:', data);
-
-        // Loop through the fetched yoyo data and create the yoyo cards
-        data.forEach(yoyo => {
-          const yoyoCard = document.createElement('div');
-          yoyoCard.classList.add('yoyo-card');
-          let cardContent = `
-            <h3>${yoyo.model}</h3>
-            <p>Colorway: ${yoyo.colorway}</p>
-            <p>Release Date: ${yoyo.release_date}</p>
-            <p>Quantity: ${yoyo.quantity || 'N/A'}</p>
-            <button class="view-images-btn" data-yoyo-id="${yoyo.id}">View Images</button>
-          `;
-          
-          // Only add the "Show Specs" button if specs data is available
-          if (yoyo.specs) {
-            cardContent += `<button class="show-specs-btn" data-yoyo-id="${yoyo.id}">Show Specs</button>`;
-          }
-
-          cardContent += `<div class="specs-container" data-yoyo-id="${yoyo.id}"></div>`;
-          yoyoCard.innerHTML = cardContent;
-          
-          document.querySelector('.yoyo-grid').appendChild(yoyoCard);
-        });
-
-        // Add event listeners to buttons to show additional images and specs
-        document.querySelectorAll('.view-images-btn').forEach(button => {
-          button.addEventListener('click', (e) => {
-            const yoyoId = e.target.getAttribute('data-yoyo-id');
-            showYoyoImages(yoyoId);
-          });
-        });
-
-        // Add event listeners for showing specs
-        document.querySelectorAll('.show-specs-btn').forEach(button => {
-          button.addEventListener('click', (e) => {
-            const yoyoId = e.target.getAttribute('data-yoyo-id');
-            toggleYoyoSpecs(yoyoId);
-          });
-        });
-      } else {
-        console.log('No yoyos found in the sheet.');
-      }
-    })
-    .catch(error => console.error('Error fetching yoyo data:', error));
-}
-
-// Function to display additional images in a modal
-function showYoyoImages(yoyoId) {
-  fetch(`${CONFIG.yoyosDataUrl}?id=${yoyoId}`)
-    .then(response => response.json())
-    .then(yoyo => {
-      const modal = document.querySelector('.modal');
-      modal.querySelector('h3').innerText = yoyo.model;
-      const images = yoyo.additional_images.split(',');
-      const imageContainer = modal.querySelector('.image-container');
-      imageContainer.innerHTML = ''; // Clear existing images
-
-      images.forEach(imgUrl => {
-        const img = document.createElement('img');
-        img.src = imgUrl || CONFIG.placeholderImage;
-        img.alt = 'Additional Yoyo Image';
-        imageContainer.appendChild(img);
-      });
-
-      modal.style.display = 'block';
-    })
-    .catch(error => console.error('Error fetching yoyo images:', error));
-}
-
-// Function to toggle the visibility of the specs for a yoyo
-function toggleYoyoSpecs(yoyoId) {
-  const specsContainer = document.querySelector(`.specs-container[data-yoyo-id="${yoyoId}"]`);
-  const specsButton = document.querySelector(`.show-specs-btn[data-yoyo-id="${yoyoId}"]`);
-  
-  // If specs are already visible, hide them
-  if (specsContainer.style.display === 'block') {
-    specsContainer.style.display = 'none';
-    specsButton.innerText = 'Show Specs';
-  } else {
-    // Otherwise, fetch and display the specs
-    fetch(`${CONFIG.specsDataUrl}?id=${yoyoId}`)
-      .then(response => response.json())
-      .then(specs => {
-        if (specs.length > 0) {
-          const yoyoSpecs = specs[0];  // Assuming the first spec is the correct one for this yoyo
-          let specsContent = `
-            <p><strong>Weight:</strong> ${yoyoSpecs.weight || 'N/A'}</p>
-            <p><strong>Diameter:</strong> ${yoyoSpecs.diameter || 'N/A'}</p>
-            <p><strong>Width:</strong> ${yoyoSpecs.width || 'N/A'}</p>
-            <p><strong>Response System:</strong> ${yoyoSpecs.response_system || 'N/A'}</p>
-            <p><strong>Material:</strong> ${yoyoSpecs.material || 'N/A'}</p>
-          `;
-          specsContainer.innerHTML = specsContent;
-          specsContainer.style.display = 'block';
-          specsButton.innerText = 'Hide Specs';
-        }
-      })
-      .catch(error => console.error('Error fetching yoyo specs:', error));
-  }
-}
-
-// Function to close the modal
-function closeModal() {
-  const modal = document.querySelector('.modal');
-  modal.style.display = 'none';
-}
-
-// Fetch the data when the page loads
 document.addEventListener('DOMContentLoaded', () => {
-  fetchYoyoData();
-
-  // Close modal on close button click
-  document.querySelector('.close-modal-btn').addEventListener('click', closeModal);
-});
+  const CONFIG = {
+    yoyosDataUrl: 'REMOVED?sheet=yoyos',
+    specsDataUrl: 'REMOVED?sheet=specs',
+    placeholderImage: 'assets/placeholder.jpg'
+  };
+  
+    const yoyoGrid = document.getElementById('yoyo-grid');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('close-modal');
+    const modalMainImage = document.getElementById('modal-main-image');
+    const modalImages = document.getElementById('modal-images');
+  
+    async function fetchYoyoData() {
+      try {
+        const response = await fetch(CONFIG.yoyosDataUrl);
+        const data = await response.json();
+        console.log('Fetched Yoyo Data:', data);
+        displayYoyoCards(data);
+      } catch (error) {
+        console.error('Error fetching yoyo data:', error);
+      }
+    }
+  
+    async function fetchSpecsData() {
+      try {
+        const response = await fetch(CONFIG.specsDataUrl);
+        const data = await response.json();
+        console.log('Fetched Specs Data:', data);
+        return data;
+      } catch (error) {
+        console.error('Error fetching specs data:', error);
+        return [];
+      }
+    }
+  
+    async function displayYoyoCards(yoyoData) {
+      const specsData = await fetchSpecsData(); // Fetch the specs data
+  
+      yoyoGrid.innerHTML = '';  // Clear the grid before adding new cards
+  
+      yoyoData.forEach(yoyo => {
+        const yoyoCard = document.createElement('div');
+        yoyoCard.classList.add('yoyo-card', 'bg-gray-800', 'p-4', 'rounded', 'shadow-lg');
+  
+        const yoyoImage = document.createElement('img');
+        yoyoImage.src = yoyo.image_url || CONFIG.placeholderImage; // Fallback to placeholder if no image
+        yoyoImage.alt = `${yoyo.model} - ${yoyo.colorway}`;
+        yoyoImage.classList.add('w-full', 'h-auto', 'rounded');
+  
+        const modelName = document.createElement('h3');
+        modelName.textContent = yoyo.model;
+        modelName.classList.add('text-lg', 'font-semibold');
+  
+        const colorway = document.createElement('p');
+        colorway.textContent = `Colorway: ${yoyo.colorway}`;
+        colorway.classList.add('text-sm', 'text-gray-400');
+  
+        const releaseDate = document.createElement('p');
+        releaseDate.textContent = `Release Date: ${yoyo.release_date}`;
+        releaseDate.classList.add('text-sm', 'text-gray-400');
+  
+        const quantity = document.createElement('p');
+        quantity.textContent = yoyo.quantity ? `Quantity: ${yoyo.quantity}` : 'Quantity: N/A';
+        quantity.classList.add('text-sm', 'text-gray-400');
+  
+        const showSpecsButton = document.createElement('button');
+        showSpecsButton.textContent = 'Show Specs';
+        showSpecsButton.classList.add('mt-2', 'bg-blue-600', 'text-white', 'px-4', 'py-2', 'rounded', 'hover:bg-blue-700');
+        showSpecsButton.addEventListener('click', () => showSpecs(yoyo.model, specsData));
+  
+        yoyoCard.appendChild(yoyoImage);
+        yoyoCard.appendChild(modelName);
+        yoyoCard.appendChild(colorway);
+        yoyoCard.appendChild(releaseDate);
+        yoyoCard.appendChild(quantity);
+  
+        // Show specs button only if specs data is available for the model
+        const specs = specsData.find(spec => spec.model === yoyo.model);
+        if (specs) {
+          yoyoCard.appendChild(showSpecsButton);
+        }
+  
+        yoyoCard.addEventListener('click', () => openModal(yoyo));
+  
+        yoyoGrid.appendChild(yoyoCard);
+      });
+    }
+  
+    function showSpecs(model, specsData) {
+      const specs = specsData.find(spec => spec.model === model);
+  
+      if (specs) {
+        alert(`Specs for ${model}: ${JSON.stringify(specs, null, 2)}`); // Customize this to show specs in a better format
+      }
+    }
+  
+    function openModal(yoyo) {
+      modal.classList.remove('hidden');
+      modalMainImage.src = yoyo.image_url || CONFIG.placeholderImage;
+      modalImages.innerHTML = '';
+  
+      // Populate modal with additional images if available
+      if (yoyo.additional_images && yoyo.additional_images.length > 0) {
+        yoyo.additional_images.forEach(image => {
+          const img = document.createElement('img');
+          img.src = image;
+          img.classList.add('w-32', 'h-auto', 'rounded', 'mr-2');
+          img.addEventListener('click', () => {
+            modalMainImage.src = image;
+          });
+          modalImages.appendChild(img);
+        });
+      }
+    }
+  
+    closeModal.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+  
+    // Fetch yoyo data on page load
+    fetchYoyoData();
+  });
+  
