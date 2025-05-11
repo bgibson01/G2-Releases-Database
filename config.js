@@ -5,8 +5,8 @@ const CONFIG = {
   CACHE: {
     EXPIRATION: 24 * 60 * 60 * 1000, // 24 hours in milliseconds
     KEYS: {
-      YOYOS: 'yoyodex_yoyos_cache',
-      SPECS: 'yoyodex_specs_cache'
+      YOYOS: 'yoyos_cache',
+      SPECS: 'specs_cache'
     }
   },
   API: {
@@ -14,7 +14,7 @@ const CONFIG = {
     SPECS_URL: 'REMOVED?sheet=specs'
   },
   ASSETS: {
-    PLACEHOLDER_IMAGE: 'assets/placeholder.jpg'
+    PLACEHOLDER_IMAGE: 'assets/placeholder.png'
   }
 };
 
