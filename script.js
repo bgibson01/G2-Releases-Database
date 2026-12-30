@@ -1,7 +1,7 @@
 // Debug flags
-const DEBUG = true; // Master switch
+const DEBUG = false; // Master switch
 const DEBUG_PWA = false;
-const DEBUG_CACHE = true;
+const DEBUG_CACHE = false;
 const DEBUG_DATA = false;
 const DEBUG_UI = false;
 const DEBUG_MODAL = false;
@@ -476,198 +476,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Helper function for deep object comparison
-  function normalizeField(key, value) {
-    // Normalize fields that can be blank/null
-    const normalizeToNull = ['release_date', 'type', 'quantity', 'additional_images', 'description', 'og_caption', 'created_at', 'last_modified'
-  ,];
-    if (normalizeToNull.includes(key)) {
-      if (value === undefined || value === null || value === '' || value === 'null' || (Array.isArray(value) && value.length === 0)) {
-        return null;
-      }
-      if (typeof value === 'string' && value.trim() === '') {
-        return null;
-      }
-      return value;
-    }
-    return value;
-  }
-
-  function objectsAreEqual(obj1, obj2) {
-    if (obj1 === null || obj1 === undefined || obj2 === null || obj2 === undefined) {
-      return obj1 === obj2;
-    }
-    if (typeof obj1 !== 'object' || typeof obj2 !== 'object') {
-      return obj1 === obj2;
-    }
-    const keys1 = Object.keys(obj1);
-    const keys2 = Object.keys(obj2);
-    if (keys1.length !== keys2.length) {
-      return false;
-    }
-    keys1.sort();
-    keys2.sort();
-    for (let i = 0; i < keys1.length; i++) {
-      const key = keys1[i];
-      if (keys1[i] !== keys2[i]) {
-        return false;
-      }
-      let val1 = obj1[key];
-      let val2 = obj2[key];
-      // Normalize fields before comparison
-      val1 = normalizeField(key, val1);
-      val2 = normalizeField(key, val2);
-      const areObjects = typeof val1 === 'object' && val1 !== null && typeof val2 === 'object' && val2 !== null;
-      if (areObjects) {
-        if (!objectsAreEqual(val1, val2)) {
-          return false;
-        }
-      } else {
-        if (String(val1).trim() !== String(val2).trim()) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  function getItemKey(item) {
-    // Use model+colorway as the primary key, fallback to image_url for duplicates
-    const model = item.model || '';
-    const colorway = item.colorway || '';
-    const imageUrl = item.image_url || '';
-    return `${model}|||${colorway}|||${imageUrl}`;
-  }
-
   function setCachedData(key, data) {
-    // Get the previous cached data for comparison
-    const previousCacheJSON = localStorage.getItem(key);
-    let previousDataArray = null;
-    let changes = [];
-    let actualContentChanged = false; // Flag to track if content really changed
-
-    if (previousCacheJSON) {
-      try {
-        const parsedCache = JSON.parse(previousCacheJSON);
-        previousDataArray = parsedCache.data; // This is an array of yoyo/spec objects
-
-        if (Array.isArray(data) && Array.isArray(previousDataArray)) {
-          // Use composite key for matching
-          const currentDataMap = new Map(data.map(item => [getItemKey(item), item]));
-          const previousDataMap = new Map(previousDataArray.map(item => [getItemKey(item), item]));
-
-          // Find added items
-          const added = data.filter(item => {
-            const keyVal = getItemKey(item);
-            return !previousDataMap.has(keyVal);
-          });
-
-          // Find removed items
-          const removed = previousDataArray.filter(item => {
-            const keyVal = getItemKey(item);
-            return !currentDataMap.has(keyVal);
-          });
-
-          // Find modified items
-          const modified = data.filter(newItem => {
-            const keyVal = getItemKey(newItem);
-            const prevItem = previousDataMap.get(keyVal);
-            return prevItem && !objectsAreEqual(newItem, prevItem);
-          });
-
-          if (added.length > 0) changes.push(`Added ${added.length} new item(s)`);
-          if (removed.length > 0) changes.push(`Removed ${removed.length} item(s)`);
-          if (modified.length > 0) changes.push(`Modified ${modified.length} item(s)`);
-
-          if (changes.length > 0) {
-            actualContentChanged = true; // Mark that content has indeed changed
-          }
-
-          if (DEBUG_CACHE && modified.length > 0) {
-            debugLog('cache', `Cache changes for ${key}: Found ${modified.length} modified item(s). Detailed comparison:`);
-            modified.slice(0, 5).forEach(newItem => { // Log details for the first 5 modified items
-              const keyVal = getItemKey(newItem);
-              const prevItem = previousDataMap.get(keyVal);
-              debugLog('cache', `Comparing modified item KEY: ${keyVal}:`);
-              let itemDiffFound = false;
-              const allKeys = new Set([...Object.keys(newItem), ...(prevItem ? Object.keys(prevItem) : [])]);
-
-              allKeys.forEach(k => {
-                const newVal = newItem.hasOwnProperty(k) ? newItem[k] : undefined;
-                const oldVal = prevItem && prevItem.hasOwnProperty(k) ? prevItem[k] : undefined;
-
-                const valIsNew = newItem.hasOwnProperty(k);
-                const valWasOld = prevItem && prevItem.hasOwnProperty(k);
-
-                if (!valIsNew && valWasOld) {
-                  debugLog('cache', `  -- Key '${k}' in OLD ('${oldVal}', type: ${typeof oldVal}) but not in NEW.`);
-                  itemDiffFound = true;
-                } else if (valIsNew && !valWasOld) {
-                  debugLog('cache', `  -- Key '${k}' in NEW ('${newVal}', type: ${typeof newVal}) but not in OLD.`);
-                  itemDiffFound = true;
-                } else if (valIsNew && valWasOld) {
-                  // Compare values only if key exists in both
-                  const areObjects = typeof newVal === 'object' && newVal !== null && typeof oldVal === 'object' && oldVal !== null;
-                  let valuesDiffer;
-                  if (areObjects) {
-                    valuesDiffer = !objectsAreEqual(newVal, oldVal);
-                  } else {
-                    if (newVal !== oldVal && String(newVal).trim() !== String(oldVal).trim()) {
-                        valuesDiffer = true;
-                        debugLog('cache', `    Primitive values differ with strict AND string comparison.`);
-                    } else if (String(newVal).trim() !== String(oldVal).trim()) {
-                        valuesDiffer = true;
-                        debugLog('cache', `    Primitive values differ with string comparison, but might be equal with strict type check or vice-versa.`);
-                    } else {
-                        valuesDiffer = false;
-                    }
-                  }
-
-                  if (valuesDiffer) {
-                    debugLog('cache', `  -- Difference in key '${k}': NEW='${newVal}' (type: ${typeof newVal}) vs OLD='${oldVal}' (type: ${typeof oldVal})`);
-                    itemDiffFound = true;
-                  }
-                }
-              });
-              if (!itemDiffFound) {
-                debugLog('cache', `  -- No specific property differences found by this debug logic for item ${keyVal}, yet item was marked modified. newItem:`, JSON.stringify(newItem), `prevItem:`, JSON.stringify(prevItem));
-              }
-            });
-            if (modified.length > 5) {
-                debugLog('cache', `... and ${modified.length - 5} more modified items.`);
-            }
-          }
-        }
-      } catch (e) {
-        console.error(`Error parsing or comparing previous cache for key ${key}:`, e);
-        previousDataArray = null; 
-        actualContentChanged = true; // Treat as change if old cache is corrupt
-      }
-    } else {
-      actualContentChanged = true; // No previous cache, so this is definitely a change
-    }
-
-    // Only update localStorage if there was no previous cache or if actual content changed
-    if (actualContentChanged) {
-      const cacheData = {
+    try {
+      localStorage.setItem(key, JSON.stringify({
         data,
         timestamp: Date.now(),
         version: getCurrentAppVersion()
-      };
-      localStorage.setItem(key, JSON.stringify(cacheData));
-      debugLog('cache', `Updated cache for key: ${key}. Version: ${cacheData.version}, Timestamp: ${new Date(cacheData.timestamp).toLocaleString()}`);
-      if (changes.length > 0) {
-        debugLog('cache', `Changes detected: ${changes.join(', ')}`);
-      } else if (!previousCacheJSON) {
-        debugLog('cache', `Initialized new cache for ${key}.`);
-      }
-    } else if (previousCacheJSON) {
-      // If no actual content change, but previous cache existed, log that no update was made to localStorage
-      const parsedCache = JSON.parse(previousCacheJSON);
-      debugLog('cache', `Data for key '${key}' (Version: ${parsedCache.version || 'unknown'}) is identical to fetched data. localStorage not updated.`);
+      }));
+      debugLog('cache', `Updated cache for key: ${key}`);
+    } catch (e) {
+      // Storage full or blocked: the site still works, just without a cache
+      console.warn(`Could not cache data for key ${key}:`, e);
     }
   }
-  
+
   // Helper function to get the current app version
   function getCurrentAppVersion() {
     return window.APP_CONFIG.VERSION;
@@ -729,7 +551,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const cacheKey     = CACHE_CONFIG.yoyosCacheKey;
     const cachedYoyos  = getCachedData(cacheKey);
     const hasCache     = Boolean(cachedYoyos);
-    let gotFreshUpdate = false;
 
     // 2) If we have cached data, render it immediately
     if (hasCache) {
@@ -756,34 +577,27 @@ document.addEventListener('DOMContentLoaded', () => {
       const fresh = await resp.json();
       if (DEBUG_DATA) debugLog('data', 'Received fresh data:', fresh);
 
-      // Fast length check: if cached and fresh data have the same length, skip cache update and UI reload
-      if (hasCache && Array.isArray(fresh) && Array.isArray(cachedYoyos) && fresh.length === cachedYoyos.length) {
-        debugLog('cache', 'Cached and fetched data lengths match, skipping cache update and UI reload.');
-        if (mainLoadingSpinner) mainLoadingSpinner.style.display = 'none';
-        isLoading = false;
-        return;
+      if (!Array.isArray(fresh)) {
+        throw new Error('Yoyo data was not a list');
+      }
+      const freshYoyos = fresh.filter(y => y && y.model && String(y.model).trim() !== '');
+
+      // Never replace good cached data with an empty response
+      if (hasCache && freshYoyos.length === 0) {
+        throw new Error('Yoyo data was empty');
       }
 
-      // 4) If no cache yet, update UI
+      // 4) Save it (this also restarts the 24h expiry), and redraw only if something changed
+      setCachedData(cacheKey, freshYoyos);
       if (!hasCache) {
-        if (DEBUG_DATA) {
-          debugLog('data', 'No cache found, updating cache & UI');
-        }
-        gotFreshUpdate = true;
-        yoyoData = fresh.filter(y => y && y.model && String(y.model).trim() !== '');
-        // Defensive: ensure yoyoData is always an array
-        if (!Array.isArray(yoyoData)) {
-          console.error('Received non-array data:', yoyoData);
-          yoyoData = [];
-        }
-        setCachedData(cacheKey, yoyoData);
+        yoyoData = freshYoyos;
         populateModelFilter();
         populateColorwayFilter();
-        displayYoyoCards();
-        updateFavoritesAndOwnedCounts();
-        if (DEBUG_DATA) debugLog('data', 'Loaded yoyos:', yoyoData, 'Count:', yoyoData.length);
-      } else {
-        if (DEBUG_DATA) debugLog('data', 'Yoyo data unchanged — skipping redraw');
+      } else if (JSON.stringify(freshYoyos) !== JSON.stringify(cachedYoyos)) {
+        yoyoData = freshYoyos;
+        populateModelFilter();
+        populateColorwayFilter();
+        redrawLoadedCards();
       }
     } catch (err) {
       console.error('Error fetching yoyo data:', err);
@@ -797,8 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mainLoadingSpinner) mainLoadingSpinner.style.display = 'none';
       isLoading = false;
 
-      // Only call displayYoyoCards() on first load (no cache).
-      // If we got a fresh update we already called it above.
+      // With a cache, the cards are already on screen.
       if (!hasCache) {
         displayYoyoCards();
         updateFavoritesAndOwnedCounts();
@@ -841,11 +654,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // The sheet stores dates as midnight US Eastern, so always show them in that timezone
   function formatDate(dateString) {
     if (!dateString) return 'Unknown';
     const date = new Date(dateString);
     if (isNaN(date)) return dateString;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
   }
 
   function sortOptions(options, sortType) {
@@ -1008,7 +822,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add default option with total count
     const defaultOption = document.createElement('option');
     defaultOption.value = '';
-    defaultOption.textContent = currentValue || `All Models (${models.length})`;
+    defaultOption.textContent = `All Models (${models.length})`;
     modelSelect.appendChild(defaultOption);
     
     // Add top separator
@@ -1017,27 +831,30 @@ document.addEventListener('DOMContentLoaded', () => {
     topSeparator.textContent = '────────── Models ──────────';
     modelSelect.appendChild(topSeparator);
     
-    // Add grouped models
-    sortedBaseNames.forEach(baseName => {
-      const variants = modelGroups[baseName];
-      
-      // Always add a group header, even for single models
-      const groupHeader = document.createElement('option');
-      groupHeader.disabled = true;
-      // Convert base name to uppercase
-      const capitalizedName = baseName.toUpperCase();
-      groupHeader.textContent = `── ${capitalizedName} ──`;
-      groupHeader.className = 'group-header';
-      modelSelect.appendChild(groupHeader);
-      
-      // Add all variants of this base model
-      variants.forEach(model => {
-        const opt = document.createElement('option');
-        opt.value = model;
-        opt.textContent = `${model} (${modelCounts[model]})`;
-        modelSelect.appendChild(opt);
+    const addModelOption = model => {
+      const opt = document.createElement('option');
+      opt.value = model;
+      opt.textContent = `${model} (${modelCounts[model]})`;
+      modelSelect.appendChild(opt);
+    };
+
+    if (modelSortType === 'quantity') {
+      // Most releases first, in one flat list
+      [...models]
+        .sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))
+        .forEach(addModelOption);
+    } else {
+      // Grouped by base model, with a header for each group
+      sortedBaseNames.forEach(baseName => {
+        const groupHeader = document.createElement('option');
+        groupHeader.disabled = true;
+        groupHeader.textContent = `── ${baseName.toUpperCase()} ──`;
+        groupHeader.className = 'group-header';
+        modelSelect.appendChild(groupHeader);
+
+        modelGroups[baseName].forEach(addModelOption);
       });
-    });
+    }
 
     // Restore the selected value
     if (currentValue) {
@@ -1243,18 +1060,6 @@ document.addEventListener('DOMContentLoaded', () => {
     trackEvent('Engagement', 'Filter Colorway', selectedColorway);
   });
 
-  // Set initial state of date sort button
-  document.addEventListener('DOMContentLoaded', function() {
-    const sortDateButton = document.getElementById('sort-date');
-    if (sortDateButton) {
-      sortDateButton.setAttribute('data-active', 'false');
-      const sortIcon = sortDateButton.querySelector('.sort-icon');
-      if (sortIcon) {
-        sortIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Newest First';
-      }
-    }
-  });
-
   // Date sort button click handler
   document.getElementById('sort-date').addEventListener('click', function() {
     const button = this;
@@ -1398,6 +1203,15 @@ document.addEventListener('DOMContentLoaded', () => {
         gridChildren: yoyoGrid.children.length
       });
     }
+  }
+
+  // Redraw every page loaded so far, so visitors who have scrolled keep their place
+  function redrawLoadedCards() {
+    const loadedPages = currentPage;
+    for (currentPage = 1; currentPage <= loadedPages; currentPage++) {
+      displayYoyoCards(currentPage === 1);
+    }
+    currentPage = loadedPages;
   }
 
   function createYoyoCard(yoyo) {
@@ -1626,15 +1440,19 @@ document.addEventListener('DOMContentLoaded', () => {
       // Touch event variables
       let touchStartY = 0;
       let touchEndY = 0;
+      let canSwipeClose = false;
       const swipeThreshold = 100; // Minimum distance for swipe
 
       // Handle touch start
       modalContent.addEventListener('touchstart', (e) => {
         touchStartY = e.touches[0].clientY;
+        touchEndY = touchStartY; // A tap with no movement is not a swipe
+        canSwipeClose = modalContent.scrollTop <= 0; // Otherwise the visitor is scrolling back up
       }, { passive: true });
 
       // Handle touch move
       modalContent.addEventListener('touchmove', (e) => {
+        if (!canSwipeClose) return;
         touchEndY = e.touches[0].clientY;
         const swipeDistance = touchEndY - touchStartY;
         
@@ -1876,6 +1694,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add swipe indicator only on mobile devices
     if (window.innerWidth <= 768) {
+      modalContent.querySelectorAll('.modal-swipe-indicator').forEach(el => el.remove());
       const swipeIndicator = document.createElement('div');
       swipeIndicator.className = 'modal-swipe-indicator';
       swipeIndicator.innerHTML = `
@@ -1942,7 +1761,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (field.key === 'released') {
                 const date = new Date(value);
                 if (!isNaN(date)) {
-                    value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                    value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
                 }
             } else if (field.unit && value && !String(value).includes(field.unit)) {
                 value = `${value} ${field.unit}`;
@@ -2190,39 +2009,6 @@ function scrollToTopSmooth() {
       });
     }
   }
-
-  // Track page views with additional parameters
-  function trackPageView(pageTitle = document.title) {
-    if (typeof gtag === 'function') {
-      gtag('config', 'G-E9G3FZFQCX', {
-        'page_title': pageTitle,
-        'page_location': window.location.href,
-        'page_path': window.location.pathname
-      });
-    }
-  }
-
-  // Track user preferences
-  function trackUserPreferences() {
-    const preferences = {
-      'wishlist_count': localStorage.getItem('wishlist') ? JSON.parse(localStorage.getItem('wishlist')).length : 0,
-      'owned_count': localStorage.getItem('owned') ? JSON.parse(localStorage.getItem('owned')).length : 0,
-      'theme': localStorage.getItem('theme') || 'light'
-    };
-    
-    if (typeof gtag === 'function') {
-      gtag('set', 'user_properties', preferences);
-    }
-  }
-
-  // Track initial page load and user preferences
-  document.addEventListener('DOMContentLoaded', () => {
-    // Track initial page view
-    trackPageView();
-    
-    // Track user preferences
-    trackUserPreferences();
-  });
 
   document.querySelectorAll('.gradient-button').forEach(btn => {
     btn.addEventListener('click', (e) => {

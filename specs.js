@@ -1,6 +1,6 @@
 // Debug flags
-const DEBUG = true;
-const DEBUG_DATA = true;
+const DEBUG = false;
+const DEBUG_DATA = false;
 const DEBUG_UI = false;
 const DEBUG_CACHE = false;
 
@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (field.key === 'released' && value) {
             const date = new Date(value);
             if (!isNaN(date)) {
-              value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+              value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
             }
           }
         }

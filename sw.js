@@ -11,10 +11,12 @@ const ASSETS_TO_CACHE = [
   './index.html',
   './styles.css',
   './script.js',
+  './specs.html',
+  './specs.js',
   './config.js',
   './manifest.json',
-  './assets/g2-logo.png',
-  './assets/placeholder.jpg',
+  './assets/G2logo.png',
+  './assets/placeholder.png',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
