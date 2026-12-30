@@ -570,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
         debugLog('data', 'Fetching latest yoyo data…');
         debugLog('data', 'URL:', CONFIG.yoyosDataUrl);
       }
-      const resp = await fetch(CONFIG.yoyosDataUrl);
+      const resp = await fetch(CONFIG.yoyosDataUrl, { cache: 'no-cache' });
       if (!resp.ok) {
         throw new Error(`HTTP error! status: ${resp.status}`);
       }
@@ -634,7 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2) Always fetch fresh specs
     try {
       if (DEBUG_DATA) debugLog('data', 'Fetching latest specs data…');
-      const resp  = await fetch(CONFIG.specsDataUrl);
+      const resp  = await fetch(CONFIG.specsDataUrl, { cache: 'no-cache' });
       const fresh = await resp.json();
 
       // 3) If no cache, or data changed, update cache & UI
@@ -654,12 +654,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // The sheet stores dates as midnight US Eastern, so always show them in that timezone
+  // Dates are stored as plain days (YYYY-MM-DD), which JavaScript reads as UTC, so show them in UTC too
   function formatDate(dateString) {
     if (!dateString) return 'Unknown';
     const date = new Date(dateString);
     if (isNaN(date)) return dateString;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   }
 
   function sortOptions(options, sortType) {
@@ -1761,7 +1761,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (field.key === 'released') {
                 const date = new Date(value);
                 if (!isNaN(date)) {
-                    value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
+                    value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
                 }
             } else if (field.unit && value && !String(value).includes(field.unit)) {
                 value = `${value} ${field.unit}`;

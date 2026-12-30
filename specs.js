@@ -142,16 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       if (DEBUG_DATA) debugLog('data', 'Fetching specs data...');
       
-      // Check cache first
-      const cachedSpecs = getCachedData(CACHE_CONFIG.specsCacheKey);
-      if (cachedSpecs) {
-        if (DEBUG_CACHE) debugLog('cache', 'Using cached specs data');
-        specsData = cachedSpecs.filter(s => s && s.model && String(s.model).trim() !== '');
-        return;
-      }
-
-      // Fetch fresh data if cache is invalid or missing
-      const resp = await fetch(CONFIG.specsDataUrl);
+      const resp = await fetch(CONFIG.specsDataUrl, { cache: 'no-cache' });
+      if (!resp.ok) throw new Error(`HTTP error! status: ${resp.status}`);
       specsData = await resp.json();
       specsData = specsData.filter(s => s && s.model && String(s.model).trim() !== '');
       
@@ -161,6 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (DEBUG_DATA) debugLog('data', 'Loaded specs:', specsData, 'Count:', specsData.length);
     } catch (err) {
       console.error('Error fetching specs data:', err);
+      // Offline or failed: use the last saved copy
+      specsData = getCachedData(CACHE_CONFIG.specsCacheKey) || [];
     }
   }
 
@@ -510,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (field.key === 'released' && value) {
             const date = new Date(value);
             if (!isNaN(date)) {
-              value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
+              value = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
             }
           }
         }

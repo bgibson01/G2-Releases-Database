@@ -14,6 +14,8 @@ const ASSETS_TO_CACHE = [
   './specs.html',
   './specs.js',
   './config.js',
+  './data/yoyos.json',
+  './data/specs.json',
   './manifest.json',
   './assets/G2logo.png',
   './assets/placeholder.png',

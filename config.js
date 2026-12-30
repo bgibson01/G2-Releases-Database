@@ -1,6 +1,6 @@
 // G2 Releases Database Configuration
 const CONFIG = {
-  VERSION: '2.2.25',
+  VERSION: '2.3.0',
   APP_NAME: 'G2 Releases Database',
   CACHE: {
     EXPIRATION: 24 * 60 * 60 * 1000, // 24 hours in milliseconds
@@ -10,8 +10,8 @@ const CONFIG = {
     }
   },
   API: {
-    YOYOS_URL: 'REMOVED?sheet=yoyos',
-    SPECS_URL: 'REMOVED?sheet=specs'
+    YOYOS_URL: 'data/yoyos.json',
+    SPECS_URL: 'data/specs.json'
   },
   ASSETS: {
     PLACEHOLDER_IMAGE: 'assets/placeholder.png'
