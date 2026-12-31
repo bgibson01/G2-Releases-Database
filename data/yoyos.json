@@ -7063,13 +7063,13 @@
     "type": null,
     "quantity": null,
     "image_url": "assets/brass-herdsman/brass-herdsman_unicorn-storm.jpg",
-    "additional_images": "assets/brass-herdsman/brass-herdsman_unicorn-storm_2.jpg",
+    "additional_images": "assets/brass-herdsman/brass-herdsman_unicorn-storm_2.jpg, assets/brass-herdsman/brass-herdsman_unicorn-storm_3.jpg",
     "description": null,
     "is_prototype": false,
     "is_glitch": false,
     "og_caption": null,
     "created_at": "5-14-25 02:46 PM",
-    "last_modified": "5-14-25 04:34 PM"
+    "last_modified": "12-30-26 11:30 PM"
   },
   {
     "slug": "al7-banshee-22_oil-slick",
@@ -9375,13 +9375,13 @@
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/wraith/wraith_h20-prizm.jpg",
-    "additional_images": null,
+    "additional_images": "assets/wraith/wraith_h20-prizm_2.jpg, assets/wraith/wraith_h20-prizm_3.jpg",
     "description": null,
     "is_prototype": false,
     "is_glitch": false,
     "og_caption": null,
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 11:30 PM"
   },
   {
     "slug": "al7-banshee-22_cherry-blossom",
@@ -10497,13 +10497,13 @@
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/al7-arbiter-x-ss/al7-arbiter-x-ss_mystery.jpg",
-    "additional_images": null,
+    "additional_images": "assets/al7-arbiter-x-ss/al7-arbiter-x-ss_mystery_2.jpg",
     "description": "Mystery Birthday Bimetal Drop 2025",
     "is_prototype": false,
     "is_glitch": false,
     "og_caption": null,
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": "5-5-25 10:49 PM"
+    "last_modified": "12-30-26 11:30 PM"
   },
   {
     "slug": "loadout-sr_blackout-swirl",
@@ -11122,8 +11122,8 @@
     "sort_key": "decade_0",
     "model": "Decade",
     "colorway": "Nebula",
-    "release_date": null,
-    "type": null,
+    "release_date": "2022-02-22",
+    "type": "Preorder",
     "quantity": null,
     "image_url": "assets/decade/decade_nebula.jpg",
     "additional_images": "assets/decade/decade_nebula_2.jpg",
@@ -11132,7 +11132,7 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "5-14-25 12:49 AM",
-    "last_modified": "5-14-25 08:19 AM"
+    "last_modified": "12-30-26 11:30 PM"
   },
   {
     "slug": "loadout_unicorn-blood",
@@ -11142,14 +11142,14 @@
     "release_date": "2025-04-15",
     "type": "G2 Store",
     "quantity": null,
-    "image_url": null,
-    "additional_images": null,
+    "image_url": "assets/loadout/loadout_unicorn-blood.jpg",
+    "additional_images": "assets/loadout/loadout_unicorn-blood_2.jpg, assets/loadout/loadout_unicorn-blood_3.jpg, assets/loadout/loadout_unicorn-blood_4.jpg, assets/loadout/loadout_unicorn-blood_5.jpg",
     "description": null,
     "is_prototype": false,
     "is_glitch": false,
     "og_caption": null,
     "created_at": "5-28-25 09:00 PM",
-    "last_modified": "6-3-25 05:22 PM"
+    "last_modified": "12-30-26 11:30 PM"
   },
   {
     "slug": "nessie-24_berry-storm",
