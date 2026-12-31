@@ -470,12 +470,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const RENAMED = [
     ['Pelican', 'Bubbleyum', 'Bubble Yum'],
     ['Marvel', 'BubbleYum', 'Bubble Yum'],
-    ['AL7 Arbiter X SS', 'Gum Drop', 'Gumdrop']
+    ['AL7 Arbiter X SS', 'Gum Drop', 'Gumdrop'],
+    ['Casefile 004', null, 'Raw'],
+    ['AL7 Wraith', 'Brass - Island Bliss', 'Island Bliss', 'AL7 Brass Wraith'] // Last one: new model
   ];
-  RENAMED.forEach(([model, from, to]) => ['wishlist', 'owned'].forEach(mark => {
+  RENAMED.forEach(([model, from, to, toModel = model]) => ['wishlist', 'owned'].forEach(mark => {
     const saved = localStorage.getItem(`${mark}_${model}_${from}`);
     if (!saved) return;
-    localStorage.setItem(`${mark}_${model}_${to}`, saved);
+    localStorage.setItem(`${mark}_${toModel}_${to}`, saved);
     localStorage.removeItem(`${mark}_${model}_${from}`);
   }));
 

@@ -27,3 +27,6 @@ build/
 /manual_entry_tools/
 # Python
 __pycache__/
+
+# Pictures and lists for the owner to look over
+/review/

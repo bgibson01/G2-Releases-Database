@@ -3941,7 +3941,7 @@
   },
   {
     "id": "c26489",
-    "status": "added",
+    "status": "skipped",
     "first_seen": "2026-12-31",
     "model": "Ghost",
     "colorway": "Trick or Treat",
@@ -3953,7 +3953,7 @@
     "price": 65.0,
     "link": "https://www.gsquaredyoyos.com/releases/?g2pc_releases_item=26489",
     "specs": null,
-    "note": null,
+    "note": "Group photo of the Ghost colors, not a colorway",
     "images": [
       "https://www.gsquaredyoyos.com/wp-content/uploads/2017/10/IMG_9543.jpg"
     ],
@@ -5796,10 +5796,8 @@
     "price": 65.0,
     "link": "https://www.gsquaredyoyos.com/releases/?g2pc_releases_item=25805",
     "specs": null,
-    "note": null,
-    "images": [
-      "https://www.gsquaredyoyos.com/wp-content/uploads/2024/06/6N6A0352-scaled.jpeg"
-    ],
+    "note": "G2's listing photos show a Loadout, not a Nessie 24",
+    "images": [],
     "title": "Nessie 24 - Snozberries (Preorder)"
   },
   {
@@ -5816,10 +5814,8 @@
     "price": 65.0,
     "link": "https://www.gsquaredyoyos.com/releases/?g2pc_releases_item=25803",
     "specs": null,
-    "note": null,
-    "images": [
-      "https://www.gsquaredyoyos.com/wp-content/uploads/2024/06/6N6A0351-scaled.jpeg"
-    ],
+    "note": "G2's listing photos show a Loadout, not a Nessie 24",
+    "images": [],
     "title": "Nessie 24 - Ness Depths (Preorder)"
   },
   {
@@ -5836,10 +5832,8 @@
     "price": 65.0,
     "link": "https://www.gsquaredyoyos.com/releases/?g2pc_releases_item=25801",
     "specs": null,
-    "note": null,
-    "images": [
-      "https://www.gsquaredyoyos.com/wp-content/uploads/2024/06/6N6A0348-scaled.jpeg"
-    ],
+    "note": "G2's listing photos show a Loadout, not a Nessie 24",
+    "images": [],
     "title": "Nessie 24 - Plasmaberries (Preorder)"
   }
 ]
