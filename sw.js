@@ -94,7 +94,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => {
         // If network request fails, try to serve from cache
-        return caches.match(event.request)
+        return caches.match(event.request, { ignoreSearch: event.request.mode === 'navigate' })
           .then((cachedResponse) => {
             if (cachedResponse) {
               return cachedResponse;

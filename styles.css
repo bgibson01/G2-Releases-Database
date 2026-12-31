@@ -748,10 +748,6 @@ footer a:hover {
   }
 
   /* Cards */
-  .card {
-    max-height: 320px;
-  }
-
   .card-image-container {
     aspect-ratio: 1.1;
   }
@@ -779,18 +775,6 @@ footer a:hover {
   .card-description {
     font-size: 0.7rem !important;
     line-height: 1.1 !important;
-  }
-
-  .card-actions {
-    min-height: 1rem !important;
-    padding: 0.15rem 0 !important;
-    gap: 2rem !important;
-  }
-
-  .wishlist-btn,
-  .owned-btn {
-    font-size: 0.9rem !important;
-    padding: 0.1rem !important;
   }
 
   /* Footer */
@@ -1230,7 +1214,6 @@ input:focus-visible {
   border: none;
   position: relative;
   text-align: center;
-  max-height: 400px;
   width: 100%;
 }
 
@@ -1315,47 +1298,141 @@ input:focus-visible {
   line-height: 1.2;
 }
 
-.card-actions {
-  border-top: 1px solid var(--border-color);
-  background: rgba(0, 0, 0, 0.1);
+/* Sale type, Prototype and Glitch */
+.card-tags {
   display: flex;
-  gap: 4rem;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  min-height: 1.25rem;
-  margin-top: auto;
-  width: 100%;
-  padding: 0.25rem 0;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
 }
 
-.wishlist-btn,
-.owned-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 1.1rem;
-  padding: 0.15rem;
+.card-tag {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  padding: 0.15rem 0.45rem;
   border-radius: 9999px;
+  border: 1px solid #4b5563;
+  color: #d1d5db;
+}
+
+/* Want / Own */
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.mark-btn {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  position: relative;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  color: #d1d5db;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.wishlist-btn:hover,
-.owned-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: scale(1.1);
+.mark-btn + .mark-btn {
+  border-left: 1px solid var(--border-color);
+}
+
+.mark-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mark-btn:focus-visible {
+  outline-offset: -2px; /* The card clips anything outside it */
+}
+
+.mark-btn.active {
+  font-weight: 600;
 }
 
 .wishlist-btn.active {
-  color: var(--primary-color);
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.14);
+}
+
+.wishlist-btn.active svg {
+  fill: currentColor;
 }
 
 .owned-btn.active {
-  color: var(--secondary-color);
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+}
+
+/* Detail view actions */
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-actions .card-actions {
+  margin-top: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.share-btn {
+  min-height: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.share-btn:hover {
+  border-color: var(--primary-color);
+}
+
+/* Short messages, such as "Link copied" */
+.notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--footer-height) + 3.5rem);
+  transform: translateX(-50%);
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #f9fafb;
+  color: #111827;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 1100;
+}
+
+.notice.visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 .loading-spinner {

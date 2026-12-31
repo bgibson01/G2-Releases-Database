@@ -67,7 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 60 * 60 * 1000);
 
           // Handle service worker updates
-          let refreshing = false;
+          // (a first visit has no older version to replace, so it must not reload)
+          let refreshing = !navigator.serviceWorker.controller;
           navigator.serviceWorker.addEventListener('controllerchange', () => {
             if (!refreshing) {
               debugLog('pwa', 'New service worker activated, reloading...');
@@ -458,6 +459,109 @@ document.addEventListener('DOMContentLoaded', () => {
   let colorwaySortType = 'alpha';
   let colorwaySortDesc = false;
 
+  // Links: ?yoyo= opens a release; ?model= ?colorway= ?q= ?sort=oldest restore a filtered view
+  const link = new URLSearchParams(window.location.search);
+  let linkApplied = false;
+  let openSlug = null;
+  let backPending = false; // Closing goes back one step, which the browser finishes a moment later
+  let openAfterBack = null;
+
+  function escapeHtml(text) {
+    return String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  }
+
+  function addressFor(slug) {
+    const params = new URLSearchParams();
+    if (searchTerm) params.set('q', searchTerm);
+    if (selectedModel) params.set('model', selectedModel);
+    if (selectedColorway) params.set('colorway', selectedColorway);
+    if (!sortDateDesc) params.set('sort', 'oldest');
+    if (slug) params.set('yoyo', slug);
+    const query = params.toString();
+    return window.location.pathname + (query ? `?${query}` : '');
+  }
+
+  // Apply the link once the data can satisfy it. Saved data may be too old to include
+  // the release, so an unmatched link waits for the fresh copy before giving up.
+  function applyLink(isFresh) {
+    if (linkApplied || yoyoData.length === 0) return;
+    const has = (field, value) => !value || yoyoData.some(y => String(y[field]) === value);
+    const model = link.get('model') || '';
+    const colorway = link.get('colorway') || '';
+    const slug = link.get('yoyo');
+    if (!isFresh && !(has('model', model) && has('colorway', colorway) && has('slug', slug))) return;
+    linkApplied = true;
+
+    if (has('model', model)) selectedModel = model;
+    if (has('colorway', colorway)) selectedColorway = colorway;
+    searchTerm = (link.get('q') || '').toLowerCase();
+    sortDateDesc = link.get('sort') !== 'oldest';
+    document.getElementById('model-filter').value = selectedModel;
+    document.getElementById('colorway-filter').value = selectedColorway;
+    document.getElementById('search').value = searchTerm;
+    document.getElementById('sort-date').setAttribute('data-active', String(!sortDateDesc));
+    updateClearFiltersButton();
+    currentPage = 1;
+    displayYoyoCards(true);
+
+    const yoyo = slug && yoyoData.find(y => y.slug === slug);
+    if (yoyo) {
+      openModal(yoyo, 'replace');
+    } else if (!has('slug', slug) || !has('model', model) || !has('colorway', colorway)) {
+      showNotice("That link doesn't match anything here, so this is the full list.");
+    }
+  }
+
+  // Back and Forward open and close the detail view
+  window.addEventListener('popstate', () => {
+    if (backPending) {
+      backPending = false;
+      const next = openAfterBack;
+      openAfterBack = null;
+      if (next) openModal(next);
+      return;
+    }
+    const slug = new URLSearchParams(window.location.search).get('yoyo');
+    if (slug === openSlug) return;
+    const yoyo = slug && yoyoData.find(y => y.slug === slug);
+    if (yoyo) {
+      openModal(yoyo, 'none');
+    } else {
+      hideModal();
+    }
+  });
+
+  let noticeTimer;
+  function showNotice(message) {
+    const notice = document.getElementById('notice');
+    notice.textContent = message;
+    notice.classList.add('visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('visible'), 4000);
+  }
+
+  // The y/ pages give Discord a title and photo, then send people on to the release
+  async function shareYoyo(yoyo) {
+    const url = `${window.location.origin}/y/${yoyo.slug}/`;
+    const details = { model: yoyo.model, colorway: yoyo.colorway };
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title: [yoyo.model, yoyo.colorway].filter(Boolean).join(' - '), url });
+        trackEvent('Engagement', 'share_link', 'share menu', null, details);
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return; // They closed the share menu
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showNotice('Link copied');
+    } catch (err) {
+      window.prompt('Copy this link:', url);
+    }
+    trackEvent('Engagement', 'share_link', 'copy', null, details);
+  }
+
   function getItemsPerPage() {
     const width = window.innerWidth;
     if (width >= 1680) return 24;
@@ -561,6 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
       populateColorwayFilter();
       displayYoyoCards();
       updateFavoritesAndOwnedCounts();
+      applyLink(false);
       if (DEBUG_DATA) debugLog('data', 'Loaded yoyos:', yoyoData, 'Count:', yoyoData.length);
     }
 
@@ -616,6 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
         displayYoyoCards();
         updateFavoritesAndOwnedCounts();
       }
+      applyLink(true);
     }
   }
 
@@ -997,7 +1103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateClearFiltersButton();
     scrollToTopSmooth();
     displayYoyoCards(true);
-    trackEvent('Engagement', 'Search', searchTerm);
+    if (searchTerm) trackEvent('Engagement', 'Search', searchTerm, null, { search_term: searchTerm });
   }, 300));
 
   document.getElementById('clear-search').addEventListener('click', () => {
@@ -1142,6 +1248,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Keep the address in step with the filters, so it can be shared
+    if (linkApplied) {
+      window.history.replaceState(window.history.state, '', addressFor(openSlug));
+    }
+
     // Get filtered yoyos
     let filtered = filterYoyos(yoyoData);
 
@@ -1214,6 +1325,60 @@ document.addEventListener('DOMContentLoaded', () => {
     currentPage = loadedPages;
   }
 
+  // Want / Own buttons, used on the cards and in the detail view.
+  // The storage keys hold visitors' existing marks, so never change their format.
+  const MARKS = [
+    {
+      prefix: 'wishlist', label: 'Want', add: 'Add to Wishlist', remove: 'Remove from Wishlist',
+      icon: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'
+    },
+    {
+      prefix: 'owned', label: 'Own', add: 'Mark as Owned', remove: 'Remove from Owned',
+      icon: '<path d="M20 6 9 17l-5-5"/>'
+    }
+  ];
+
+  function createMarkButtons(yoyo) {
+    const row = document.createElement('div');
+    row.classList.add('card-actions');
+    MARKS.forEach(mark => {
+      const key = `${mark.prefix}_${yoyo.model}_${yoyo.colorway}`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.classList.add('mark-btn', `${mark.prefix}-btn`);
+      button.dataset.markKey = key;
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${mark.icon}</svg><span>${mark.label}</span>`;
+      const show = () => {
+        const active = Boolean(localStorage.getItem(key));
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+        button.title = active ? mark.remove : mark.add;
+      };
+      show();
+      button.addEventListener('marks-changed', show);
+      button.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent modal from opening
+        const adding = !localStorage.getItem(key);
+        if (adding) {
+          localStorage.setItem(key, '1');
+        } else {
+          localStorage.removeItem(key);
+        }
+        trackEvent('Engagement', adding ? mark.add.replace('Mark as', 'Add to') : mark.remove, yoyo.model, null,
+          { model: yoyo.model, colorway: yoyo.colorway });
+        // The same release can be on screen twice: its card and the detail view
+        document.querySelectorAll('.mark-btn').forEach(other => {
+          if (other.dataset.markKey === key) other.dispatchEvent(new Event('marks-changed'));
+        });
+        updateFavoritesAndOwnedCounts();
+      });
+      // Enter and Space on a button must not also open the card
+      button.addEventListener('keydown', e => e.stopPropagation());
+      row.appendChild(button);
+    });
+    return row;
+  }
+
   function createYoyoCard(yoyo) {
     const card = document.createElement('div');
     card.classList.add('card');
@@ -1228,31 +1393,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const image = document.createElement('img');
     image.classList.add('card-image');
 
-    image.src = CONFIG.placeholderImage; // Start with placeholder
     image.alt = `${yoyo.model} - ${yoyo.colorway}`;
-    image.loading = 'lazy'; // Enable native lazy loading
+    image.loading = 'lazy'; // Must be set before src
     
     // Add loading spinner for image
     const imageSpinner = document.createElement('div');
     imageSpinner.classList.add('loading-spinner');
     imageContainer.appendChild(imageSpinner);
 
-    // Handle image load
+    // Small copy first, then the full photo, then the placeholder
+    const full = yoyo.image_url;
+    const sources = full
+      ? [full.replace('assets/', 'thumbs/').replace(/\.\w+$/, '.jpg'), full, CONFIG.placeholderImage]
+      : [CONFIG.placeholderImage];
     image.onload = () => {
       imageSpinner.style.display = 'none';
     };
+    image.onerror = () => {
+      if (sources.length > 0) {
+        image.src = sources.shift();
+      } else {
+        imageSpinner.style.display = 'none';
+      }
+    };
+    image.src = sources.shift();
     imageContainer.appendChild(image);
     card.appendChild(imageContainer);
-
-    // Load the actual image
-    if (yoyo.image_url) {
-      const actualImage = new Image();
-      actualImage.onload = () => {
-        image.src = yoyo.image_url;
-        imageSpinner.style.display = 'none';
-      };
-      actualImage.src = yoyo.image_url;
-    }
 
     // Card content
     const content = document.createElement('div');
@@ -1294,82 +1460,20 @@ document.addEventListener('DOMContentLoaded', () => {
       content.appendChild(cardDesc);
     }
 
-    // Add actions container for wishlist and owned buttons
-    const actions = document.createElement('div');
-    actions.classList.add('card-actions');
-
-    // Generate unique keys for localStorage
-    const wishlistKey = `wishlist_${yoyo.model}_${yoyo.colorway}`;
-    const ownedKey = `owned_${yoyo.model}_${yoyo.colorway}`;
-
-    // Wishlist button
-    const wishlistBtn = document.createElement('button');
-    wishlistBtn.classList.add('wishlist-btn');
-    wishlistBtn.setAttribute('aria-label', 'Add to Wishlist');
-    wishlistBtn.setAttribute('data-tooltip', 'Add to Wishlist');
-    wishlistBtn.innerHTML = localStorage.getItem(wishlistKey) ? '💖' : '🤍';
-    if (localStorage.getItem(wishlistKey)) {
-      wishlistBtn.classList.add('active');
-      wishlistBtn.setAttribute('data-tooltip', 'Remove from Wishlist');
+    const tags = [yoyo.type, yoyo.is_prototype && 'Prototype', yoyo.is_glitch && 'Glitch'].filter(Boolean);
+    if (tags.length > 0) {
+      const tagRow = document.createElement('div');
+      tagRow.classList.add('card-tags');
+      tags.forEach(text => {
+        const tag = document.createElement('span');
+        tag.classList.add('card-tag');
+        tag.textContent = text;
+        tagRow.appendChild(tag);
+      });
+      content.appendChild(tagRow);
     }
-    
-    wishlistBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // Prevent modal from opening
-      const isAdding = !wishlistBtn.classList.contains('active');
-      
-      if (isAdding) {
-        localStorage.setItem(wishlistKey, '1');
-        wishlistBtn.innerHTML = '💖';
-        wishlistBtn.classList.add('active');
-        wishlistBtn.setAttribute('data-tooltip', 'Remove from Wishlist');
-        trackEvent('Engagement', 'Add to Wishlist', yoyo.model);
-      } else {
-        localStorage.removeItem(wishlistKey);
-        wishlistBtn.innerHTML = '🤍';
-        wishlistBtn.classList.remove('active');
-        wishlistBtn.setAttribute('data-tooltip', 'Add to Wishlist');
-        trackEvent('Engagement', 'Remove from Wishlist', yoyo.model);
-      }
-      
-      // Update the counts immediately after changing the wishlist status
-      updateFavoritesAndOwnedCounts();
-    });
 
-    // Owned button
-    const ownedBtn = document.createElement('button');
-    ownedBtn.classList.add('owned-btn');
-    ownedBtn.setAttribute('aria-label', 'Mark as Owned');
-    ownedBtn.setAttribute('data-tooltip', 'Mark as Owned');
-    ownedBtn.innerHTML = localStorage.getItem(ownedKey) ? '✅' : '🛒';
-    if (localStorage.getItem(ownedKey)) {
-      ownedBtn.classList.add('active');
-      ownedBtn.setAttribute('data-tooltip', 'Remove from Owned');
-    }
-    
-    ownedBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // Prevent modal from opening
-      const isAdding = !ownedBtn.classList.contains('active');
-      
-      if (isAdding) {
-        localStorage.setItem(ownedKey, '1');
-        ownedBtn.innerHTML = '✅';
-        ownedBtn.classList.add('active');
-        ownedBtn.setAttribute('data-tooltip', 'Remove from Owned');
-        trackEvent('Engagement', 'Add to Owned', yoyo.model);
-      } else {
-        localStorage.removeItem(ownedKey);
-        ownedBtn.innerHTML = '🛒';
-        ownedBtn.classList.remove('active');
-        ownedBtn.setAttribute('data-tooltip', 'Mark as Owned');
-        trackEvent('Engagement', 'Remove from Owned', yoyo.model);
-      }
-      
-      // Update the counts immediately after changing the owned status
-      updateFavoritesAndOwnedCounts();
-    });
-
-    actions.appendChild(wishlistBtn);
-    actions.appendChild(ownedBtn);
+    const actions = createMarkButtons(yoyo);
     card.appendChild(content);
     card.appendChild(actions);
 
@@ -1406,6 +1510,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeModal() {
+    const cameFromList = window.history.state && window.history.state.modal;
+    hideModal();
+    if (cameFromList) {
+      backPending = true;
+      window.history.back(); // Undo the step added when it was opened
+    } else {
+      window.history.replaceState(null, '', addressFor(null));
+    }
+  }
+
+  function hideModal() {
+    openSlug = null;
     const modal = document.getElementById('modal');
     const modalMainImage = document.getElementById('modal-main-image');
     const modalImages = document.getElementById('modal-images');
@@ -1586,7 +1702,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function openModal(yoyo) {
+  // history: 'push' from a click, 'replace' from a link, 'none' for Back/Forward
+  function openModal(yoyo, history = 'push') {
+    if (backPending && history === 'push') {
+      openAfterBack = yoyo;
+      return;
+    }
+    openSlug = yoyo.slug;
+    if (history === 'push') {
+      window.history.pushState({ modal: true }, '', addressFor(openSlug));
+    } else if (history === 'replace') {
+      window.history.replaceState(null, '', addressFor(openSlug));
+    }
+
     const modal = document.getElementById('modal');
     const modalMainImage = document.getElementById('modal-main-image');
     const modalImages = document.getElementById('modal-images');
@@ -1605,7 +1733,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     // Create array of all images
-    const images = [yoyo.image_url];
+    const images = [yoyo.image_url || CONFIG.placeholderImage];
     if (yoyo.additional_images) {
       const additionalImages = yoyo.additional_images
         .split(',')
@@ -1643,9 +1771,11 @@ document.addEventListener('DOMContentLoaded', () => {
     modalDetails.innerHTML = `
       <div class="modal-details-content">
         <div class="modal-header">
-          <h2 class="modal-title">${yoyo.model}</h2>
-          <p class="modal-subtitle">${yoyo.colorway}</p>
+          <h2 class="modal-title">${escapeHtml(yoyo.model)}</h2>
+          <p class="modal-subtitle">${escapeHtml(yoyo.colorway)}</p>
         </div>
+
+        <div class="modal-actions"></div>
 
         <div class="modal-info">
           ${yoyo.release_date && formatDate(yoyo.release_date) !== 'Unknown' ? `
@@ -1657,7 +1787,13 @@ document.addEventListener('DOMContentLoaded', () => {
           ${yoyo.quantity ? `
             <p class="modal-info-row">
               <span class="modal-label">Quantity:</span>
-              <span class="modal-value">${yoyo.quantity}</span>
+              <span class="modal-value">${escapeHtml(yoyo.quantity)}</span>
+            </p>
+          ` : ''}
+          ${yoyo.type ? `
+            <p class="modal-info-row">
+              <span class="modal-label">Sold through:</span>
+              <span class="modal-value">${escapeHtml(yoyo.type)}</span>
             </p>
           ` : ''}
         </div>
@@ -1665,7 +1801,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ${yoyo.description ? `
           <div class="modal-description">
             <h3 class="modal-section-title">Description</h3>
-            <p class="modal-description-text">${yoyo.description}</p>
+            <p class="modal-description-text">${escapeHtml(yoyo.description)}</p>
           </div>
         ` : ''}
 
@@ -1680,6 +1816,16 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
+    const modalActions = modalDetails.querySelector('.modal-actions');
+    modalActions.appendChild(createMarkButtons(yoyo));
+    const shareButton = document.createElement('button');
+    shareButton.type = 'button';
+    shareButton.classList.add('share-btn');
+    shareButton.textContent = 'Copy link';
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) shareButton.textContent = 'Share';
+    shareButton.addEventListener('click', () => shareYoyo(yoyo));
+    modalActions.appendChild(shareButton);
+
     // Load specs data if not already loaded
     if (!specsData || specsData.length === 0) {
       fetchSpecsData().then(() => {
@@ -1690,7 +1836,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Track modal view
-    trackEvent('Content', 'View Yoyo Details', `${yoyo.model} - ${yoyo.colorway}`);
+    trackEvent('Content', 'View Yoyo Details', `${yoyo.model} - ${yoyo.colorway}`, null,
+      { model: yoyo.model, colorway: yoyo.colorway });
 
     // Add swipe indicator only on mobile devices
     if (window.innerWidth <= 768) {
@@ -2000,12 +2147,13 @@ function scrollToTopSmooth() {
   }
 
   // Analytics helper function
-  function trackEvent(category, action, label = null, value = null) {
+  function trackEvent(category, action, label = null, value = null, details = {}) {
     if (typeof gtag === 'function') {
       gtag('event', action, {
         'event_category': category,
         'event_label': label,
-        'value': value
+        'value': value,
+        ...details
       });
     }
   }

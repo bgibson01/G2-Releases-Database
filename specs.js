@@ -27,21 +27,7 @@ function trackEvent(category, action, label = null, value = null) {
   }
 }
 
-// Track page views with additional parameters
-function trackPageView(pageTitle = document.title) {
-  if (typeof gtag === 'function') {
-    gtag('config', 'G-E9G3FZFQCX', {
-      'page_title': pageTitle,
-      'page_location': window.location.href,
-      'page_path': window.location.pathname,
-      'page_type': 'specs_comparison'
-    });
-  }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-  trackPageView();
-
   // Ensure APP_CONFIG is loaded
   if (!window.APP_CONFIG) {
     console.error('APP_CONFIG not loaded. Make sure config.js is loaded before specs.js');

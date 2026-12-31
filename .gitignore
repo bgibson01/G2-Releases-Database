@@ -25,3 +25,5 @@ build/
 
 # Local Only Tools
 /manual_entry_tools/
+# Python
+__pycache__/

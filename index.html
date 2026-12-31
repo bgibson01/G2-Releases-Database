@@ -6,6 +6,12 @@
   <meta name="description" content="G² Releases Database - Community Project">
   <title>G2 Releases Database</title>
   
+  <meta property="og:site_name" content="G2 Releases Database">
+  <meta property="og:title" content="G2 Releases Database">
+  <meta property="og:description" content="Every G Squared yoyo release: colorways, dates, quantities and photos.">
+  <meta property="og:url" content="https://g2releases.info/">
+  <meta property="og:image" content="https://g2releases.info/assets/icon-512.png">
+  
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,6 +35,7 @@
     
     // Configure GA with specific settings for GitHub Pages
     gtag('config', 'G-E9G3FZFQCX', {
+      'page_location': window.location.href, // Fixed now, before script.js tidies the address
       'cookie_domain': window.location.hostname,
       'cookie_flags': 'SameSite=None;Secure',
       'allow_google_signals': false,
@@ -147,6 +154,9 @@
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
     </svg>
   </button>
+
+  <!-- Short messages, such as "Link copied" -->
+  <div id="notice" class="notice" role="status"></div>
 
   <!-- Modal -->
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
