@@ -20,6 +20,8 @@ const ASSETS_TO_CACHE = [
   './config.js',
   './data/yoyos.json',
   './data/specs.json',
+  './data/colors.json',
+  './fonts/archivo.woff2',
   './manifest.json',
   './assets/G2logo.png',
   './assets/placeholder.png',

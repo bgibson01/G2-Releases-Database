@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const CONFIG = {
     yoyosDataUrl: window.APP_CONFIG.API.YOYOS_URL,
     specsDataUrl: window.APP_CONFIG.API.SPECS_URL,
+    colorsDataUrl: window.APP_CONFIG.API.COLORS_URL,
     placeholderImage: window.APP_CONFIG.ASSETS.PLACEHOLDER_IMAGE
   };
 
@@ -116,18 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const installButton = document.createElement('div');
   installButton.style.display = DISPLAY_NONE; // Start hidden
   installButton.className = 'install-button';
-  installButton.style.position = 'fixed';
-  installButton.style.bottom = '20px';
-  installButton.style.left = '20px';
-  installButton.style.padding = '10px';
-  installButton.style.backgroundColor = '#4CAF50';
-  installButton.style.color = 'white';
-  installButton.style.border = 'none';
-  installButton.style.borderRadius = '5px';
-  installButton.style.cursor = 'pointer';
-  installButton.style.zIndex = '1000';
-  installButton.style.alignItems = 'center';
-  installButton.style.gap = '10px';
 
   // Create the install text
   const installText = document.createElement('span');
@@ -188,8 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     .install-confirm-content {
-      background: var(--bg-color);
-      border-radius: 8px;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
       padding: 1rem;
       width: 90%;
       max-width: 320px;
@@ -227,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cursor: pointer;
       font-size: 0.9rem;
       transition: all 0.2s;
-      color: white;
+      color: var(--text-color);
     }
     
     .install-confirm-actions button:hover {
@@ -236,12 +226,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     #remind-later {
-      background-color: #FFD700;
-      color: #333;
+      background: var(--primary-color);
+      color: var(--on-primary);
     }
 
     #never-show {
-      background-color: #FF4444;
+      background: var(--border-color);
     }
     
     @media (max-width: 640px) {
@@ -460,6 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let sortBy = window.SizeFilter.DEFAULT_SORT; // One of the values in SORTS (size-filter.js)
   let sizeFilter = window.SizeFilter.empty();
   let specsByModel = new Map();
+  let releaseColors = {};
   let showWishlist = false;
   let showOwned = false;
   let isLoading = true;
@@ -797,11 +788,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Dates are stored as plain days (YYYY-MM-DD), which JavaScript reads as UTC, so show them in UTC too
-  function formatDate(dateString) {
+  function formatDate(dateString, month = 'long') {
     if (!dateString) return 'Unknown';
     const date = new Date(dateString);
     if (isNaN(date)) return dateString;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    return date.toLocaleDateString('en-US', { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' });
   }
 
   // Call when the data or any filter changes
@@ -1341,12 +1332,37 @@ document.addEventListener('DOMContentLoaded', () => {
     return row;
   }
 
+  // Give a card or the detail view its release's own two colors (tools/make_colors.py)
+  function paint(element, slug) {
+    element.dataset.paint = slug;
+    const colors = releaseColors[slug] || [];
+    ['--c1', '--c2'].forEach((name, i) => {
+      if (colors[i]) element.style.setProperty(name, colors[i]);
+      else element.style.removeProperty(name);
+    });
+  }
+
+  // Only decoration: without it, everything keeps the plain metal tone
+  async function loadColors() {
+    try {
+      const response = await fetch(CONFIG.colorsDataUrl, { cache: 'no-cache' });
+      if (!response.ok) return;
+      releaseColors = await response.json();
+      document.querySelectorAll('[data-paint]').forEach(element => paint(element, element.dataset.paint));
+    } catch (error) {
+      debugLog('data', 'Colors not loaded', error);
+    }
+  }
+
   function createYoyoCard(yoyo) {
+    const name = [yoyo.model, yoyo.colorway].filter(Boolean).join(' - ');
     const card = document.createElement('div');
     card.classList.add('card');
+    if (!yoyo.colorway) card.classList.add('no-colorway');
+    paint(card, yoyo.slug);
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `${yoyo.model} - ${yoyo.colorway}`);
+    card.setAttribute('aria-label', name);
 
     // Add loading state for image with a uniform square container
     const imageContainer = document.createElement('div');
@@ -1355,7 +1371,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const image = document.createElement('img');
     image.classList.add('card-image');
 
-    image.alt = `${yoyo.model} - ${yoyo.colorway}`;
+    image.alt = name;
     image.loading = 'lazy'; // Must be set before src
     
     // Add loading spinner for image
@@ -1393,17 +1409,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const details = document.createElement('div');
     details.classList.add('card-details');
     
-    const formattedDate = formatDate(yoyo.release_date);
-    if (yoyo.release_date && formattedDate !== 'Unknown') {
-      const date = document.createElement('p');
-      date.textContent = `Released: ${formattedDate}`;
-      details.appendChild(date);
-    }
-
-    if (yoyo.quantity) {
-      const quantity = document.createElement('p');
-      quantity.textContent = `Quantity: ${yoyo.quantity}`;
-      details.appendChild(quantity);
+    const facts = [
+      yoyo.release_date && formatDate(yoyo.release_date, 'short'),
+      yoyo.quantity && `${yoyo.quantity} made`,
+      yoyo.type
+    ].filter(Boolean);
+    if (facts.length > 0) {
+      const line = document.createElement('p');
+      line.classList.add('card-facts');
+      facts.forEach(text => {
+        const fact = document.createElement('span');
+        fact.textContent = text;
+        line.appendChild(fact);
+      });
+      details.appendChild(line);
     }
 
     // Only while sizes matter, to keep the cards short
@@ -1425,7 +1444,7 @@ document.addEventListener('DOMContentLoaded', () => {
       content.appendChild(cardDesc);
     }
 
-    const tags = [yoyo.type, yoyo.is_prototype && 'Prototype', yoyo.is_glitch && 'Glitch'].filter(Boolean);
+    const tags = [yoyo.is_prototype && 'Prototype', yoyo.is_glitch && 'Glitch'].filter(Boolean);
     if (tags.length > 0) {
       const tagRow = document.createElement('div');
       tagRow.classList.add('card-tags');
@@ -1686,6 +1705,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalDetails = document.getElementById('modal-details');
     const modalContent = modal.querySelector('.modal-content');
   
+    paint(modal, yoyo.slug);
+
     // Show modal and set focus
     modal.classList.remove('hidden');
     modal.setAttribute('aria-hidden', 'false');
@@ -1953,6 +1974,7 @@ function scrollToTopSmooth() {
 
   // Now fetch data (after Choices.js is ready)
   async function initializeApp() {
+    loadColors();
     await Promise.all([fetchYoyoData(), fetchSpecsData()]);
   }
   // Call the new initializer
