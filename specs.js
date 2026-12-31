@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const rims = spec.rims;
           if (body && body !== 'N/A' && body !== '-') {
             if (rims && rims !== 'N/A' && rims !== '-') {
-              value = `${body} with ${rims} rims`;
+              value = `${body} with ${rims} rings`;
             } else {
               value = body;
             }

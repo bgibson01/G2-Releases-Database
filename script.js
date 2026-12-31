@@ -442,6 +442,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalImages = document.getElementById('modal-images');
   const paginationContainer = document.getElementById('pagination-container');
 
+  // The filter bar wraps onto more rows on narrower screens, so start the cards below its real height
+  const controls = document.querySelector('.controls-wrapper');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--controls-total-height', `${controls.offsetHeight}px`);
+  }).observe(controls);
+
   // Initialize state variables
   let currentPage = 1;
   let itemsPerPage = getItemsPerPage(); // Dynamically determine items per page
@@ -451,7 +457,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let selectedModel = '';
   let selectedFamily = ''; // Every model in a family, such as all Banshees
   let selectedColorway = '';
-  let sortDateDesc = true; // Default to newest first
+  let sortBy = window.SizeFilter.DEFAULT_SORT; // One of the values in SORTS (size-filter.js)
+  let sizeFilter = window.SizeFilter.empty();
+  let specsByModel = new Map();
   let showWishlist = false;
   let showOwned = false;
   let isLoading = true;
@@ -471,7 +479,8 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.removeItem(`${mark}_${model}_${from}`);
   }));
 
-  // Links: ?yoyo= opens a release; ?model= ?family= ?colorway= ?q= ?sort=oldest restore a filtered view
+  // Links: ?yoyo= opens a release; ?model= ?family= ?colorway= ?q= ?sort= and
+  // the sizes in size-filter.js restore a filtered view
   const link = new URLSearchParams(window.location.search);
   let linkApplied = false;
   let openSlug = null;
@@ -488,7 +497,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (selectedModel) params.set('model', selectedModel);
     if (selectedFamily) params.set('family', selectedFamily);
     if (selectedColorway) params.set('colorway', selectedColorway);
-    if (!sortDateDesc) params.set('sort', 'oldest');
+    window.SizeFilter.toParams(sizeFilter, params);
+    if (sortBy !== window.SizeFilter.DEFAULT_SORT) params.set('sort', sortBy);
     if (slug) params.set('yoyo', slug);
     const query = params.toString();
     return window.location.pathname + (query ? `?${query}` : '');
@@ -511,9 +521,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hasFamily && !selectedModel) selectedFamily = family;
     if (has('colorway', colorway)) selectedColorway = colorway;
     searchTerm = (link.get('q') || '').toLowerCase();
-    sortDateDesc = link.get('sort') !== 'oldest';
+    sizeFilter = window.SizeFilter.fromParams(link);
+    sortBy = window.SizeFilter.isSort(link.get('sort')) ? link.get('sort') : window.SizeFilter.DEFAULT_SORT;
     document.getElementById('search').value = searchTerm;
-    document.getElementById('sort-date').setAttribute('data-active', String(!sortDateDesc));
     populateFilters();
     updateClearFiltersButton();
     currentPage = 1;
@@ -737,13 +747,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function useSpecs(specs) {
+    specsData = specs.filter(s => s && s.model && String(s.model).trim() !== '');
+    specsByModel = new Map(specsData.map(s => [s.model, s]));
+    // A link can ask for sizes before they have arrived
+    if (linkApplied && (window.SizeFilter.isActive(sizeFilter) || sortField())) {
+      populateFilters();
+      redrawLoadedCards();
+    }
+  }
+
+  // The size being sorted by, or '' when sorting by date
+  function sortField() {
+    const [field, direction] = sortBy.split('-');
+    return direction ? field : '';
+  }
+
   async function fetchSpecsData() {
     // 1) Render cached specs if any
     const cacheKey    = CACHE_CONFIG.specsCacheKey;
     const cachedSpecs = getCachedData(cacheKey);
     if (cachedSpecs) {
       if (DEBUG_CACHE) debugLog('cache', 'Using cached specs data');
-      specsData = cachedSpecs.filter(s => s && s.model && String(s.model).trim() !== '');
+      useSpecs(cachedSpecs);
       if (DEBUG_DATA) debugLog('data', 'Loaded specs:', specsData, 'Count:', specsData.length);
     }
 
@@ -756,7 +782,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // 3) If no cache, or data changed, update cache & UI
       if (!cachedSpecs || JSON.stringify(fresh) !== JSON.stringify(cachedSpecs)) {
         if (DEBUG_DATA) debugLog('data', 'New specs data received, updating cache & UI');
-        specsData = fresh.filter(s => s && s.model && String(s.model).trim() !== '');
+        useSpecs(fresh);
         setCachedData(cacheKey, specsData);
         if (DEBUG_DATA) debugLog('data', 'Loaded specs:', specsData, 'Count:', specsData.length);
       } else {
@@ -783,7 +809,12 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePickerButton('model-filter', modelLabel(), 'Models', countBy(filterYoyos(yoyoData, 'model'), 'model').size);
     updatePickerButton('colorway-filter', selectedColorway, 'Colorways',
       countBy(filterYoyos(yoyoData, 'colorway').filter(y => y.colorway), 'colorway').size);
+    document.getElementById('size-filter').setAttribute('data-active', String(window.SizeFilter.isActive(sizeFilter) || isSorted()));
     showActiveFilters();
+  }
+
+  function isSorted() {
+    return sortBy !== window.SizeFilter.DEFAULT_SORT;
   }
 
   function modelLabel() {
@@ -793,7 +824,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updatePickerButton(id, selected, plural, total) {
     const button = document.getElementById(id);
-    button.querySelector('.picker-button-label').textContent = selected || `All ${plural} (${total})`;
+    button.querySelector('.picker-button-label').textContent = selected || `${plural} (${total})`;
     button.setAttribute('data-active', String(Boolean(selected)));
   }
 
@@ -804,8 +835,11 @@ document.addEventListener('DOMContentLoaded', () => {
       [searchTerm && `"${searchTerm}"`, () => { searchTerm = ''; document.getElementById('search').value = ''; }],
       [modelLabel(), () => { selectedModel = ''; selectedFamily = ''; }],
       [selectedColorway, () => { selectedColorway = ''; }],
+      ...window.SizeFilter.tags(sizeFilter).map(({ key, label }) =>
+        [label, () => { sizeFilter[key] = window.SizeFilter.empty()[key]; }]),
       [showWishlist && 'Wishlist', () => { showWishlist = false; }],
-      [showOwned && 'Owned', () => { showOwned = false; }]
+      [showOwned && 'Owned', () => { showOwned = false; }],
+      [isSorted() && window.SizeFilter.sortLabel(sortBy), () => { sortBy = window.SizeFilter.DEFAULT_SORT; }]
     ].filter(([label]) => label);
 
     container.innerHTML = '';
@@ -825,6 +859,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       container.appendChild(tag);
     });
+
+    if (window.SizeFilter.isActive(sizeFilter)) {
+      const { unknown } = sizeInfo(sizeFilter);
+      if (unknown > 0) {
+        const note = document.createElement('p');
+        note.className = 'filter-note';
+        note.textContent = `${unknown} more might fit, but their details aren't listed yet.`;
+        container.appendChild(note);
+      }
+    }
+  }
+
+  // How many releases a size filter leaves, and how many can't be checked
+  function sizeInfo(filter) {
+    const results = filterYoyos(yoyoData, 'size')
+      .map(y => window.SizeFilter.matches(filter, y.model, specsByModel.get(y.model)));
+    return { count: results.filter(r => r === true).length, unknown: results.filter(r => r === null).length };
   }
 
   function countBy(yoyos, field) {
@@ -930,7 +981,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Date(dateString);
   }
 
-  // skip leaves out the model or colorway filter, to work out what that dropdown can offer
+  // skip leaves out one filter, to work out what its panel can offer
   function filterYoyos(yoyos, skip = '') {
     if (!yoyos) return [];
     
@@ -945,6 +996,11 @@ document.addEventListener('DOMContentLoaded', () => {
         (skip !== 'model' && selectedFamily && familyOf.get(yoyo.model) !== selectedFamily) ||
         (skip !== 'colorway' && selectedColorway && String(yoyo.colorway) !== selectedColorway)
       ) {
+        return false;
+      }
+
+      if (skip !== 'size' && specsByModel.size > 0
+        && window.SizeFilter.matches(sizeFilter, yoyo.model, specsByModel.get(yoyo.model)) !== true) {
         return false;
       }
       
@@ -998,7 +1054,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateClearFiltersButton() {
     const clearFiltersBtn = document.getElementById('clear-filters');
-    const hasActiveFilters = searchTerm || selectedModel || selectedFamily || selectedColorway || showWishlist || showOwned || !sortDateDesc;
+    const hasActiveFilters = searchTerm || selectedModel || selectedFamily || selectedColorway || showWishlist || showOwned || window.SizeFilter.isActive(sizeFilter) || isSorted();
     
     if (hasActiveFilters) {
       clearFiltersBtn.classList.add('active');
@@ -1053,6 +1109,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('model-filter').addEventListener('click', () => openPicker('model'));
   document.getElementById('colorway-filter').addEventListener('click', () => openPicker('colorway'));
 
+  const openSizePanel = window.SizeFilter.createPanel({
+    getInfo: sizeInfo,
+    getRange(key) {
+      const sizes = yoyoData.map(y => specsByModel.get(y.model)?.[key]).filter(size => typeof size === 'number');
+      return sizes.length > 0 ? [Math.min(...sizes), Math.max(...sizes)] : [];
+    },
+    onApply(filter, sort) {
+      const before = window.SizeFilter.tags(sizeFilter).map(({ label }) => label);
+      const sortChanged = sort !== sortBy;
+      sizeFilter = filter;
+      sortBy = sort;
+      filtersChanged();
+      window.SizeFilter.tags(filter).filter(({ label }) => !before.includes(label))
+        .forEach(({ label }) => trackEvent('Engagement', 'Filter Size', label));
+      if (sortChanged) trackEvent('Engagement', sortField() ? 'Sort Size' : 'Sort Date', window.SizeFilter.sortLabel(sort));
+    }
+  });
+  document.getElementById('size-filter').addEventListener('click', () => openSizePanel(sizeFilter, sortBy));
+
   // From the detail view: show everything with the same model or colorway
   function showAllLike(field, value) {
     const show = () => {
@@ -1066,27 +1141,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backPending) afterBack = show;
     else show();
   }
-
-  // Date sort button click handler
-  document.getElementById('sort-date').addEventListener('click', function() {
-    const button = this;
-    sortDateDesc = !sortDateDesc;
-    currentPage = 1;
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-    
-    button.style.transition = 'none';
-    button.setAttribute('data-active', !sortDateDesc);
-    
-    button.offsetHeight;
-    
-    setTimeout(() => {
-      button.style.transition = '';
-    }, 50);
-    
-    displayYoyoCards(true);
-    trackEvent('Engagement', 'Sort Date', sortDateDesc ? 'Newest First' : 'Oldest First');
-  });
 
   function createSkeletonCard() {
     const card = document.createElement('div');
@@ -1157,12 +1211,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Get filtered yoyos
     let filtered = filterYoyos(yoyoData);
 
-    // Sort by release date
-    filtered.sort((a, b) => {
-      const dateA = parseDate(a.release_date);
-      const dateB = parseDate(b.release_date);
-      return sortDateDesc ? dateB - dateA : dateA - dateB;
-    });
+    const byNewest = (a, b) => parseDate(b.release_date) - parseDate(a.release_date);
+    const field = sortField();
+    if (field) {
+      // Releases with no size listed go last either way
+      const direction = sortBy.endsWith('-asc') ? 1 : -1;
+      const size = y => specsByModel.get(y.model)?.[field] ?? null;
+      filtered.sort((a, b) => (size(a) === null) - (size(b) === null)
+        || direction * (size(a) - size(b)) || byNewest(a, b));
+    } else {
+      filtered.sort(sortBy === 'oldest' ? (a, b) => byNewest(b, a) : byNewest);
+    }
 
     // Update results counter
     updateResultsCounter(filtered.length);
@@ -1343,6 +1402,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const quantity = document.createElement('p');
       quantity.textContent = `Quantity: ${yoyo.quantity}`;
       details.appendChild(quantity);
+    }
+
+    // Only while sizes matter, to keep the cards short
+    if (window.SizeFilter.isActive(sizeFilter) || sortField()) {
+      const size = document.createElement('p');
+      size.textContent = window.SizeFilter.describe(specsByModel.get(yoyo.model)) || 'Size not listed';
+      details.appendChild(size);
     }
 
     content.appendChild(model);
@@ -1777,7 +1843,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rims = specs['rims'];
     if (body && body !== 'N/A' && body !== '-') {
         if (rims && rims !== 'N/A' && rims !== '-') {
-            composition = `${body} with ${rims} rims`;
+            composition = `${body} with ${rims} rings`;
         } else {
             composition = body;
         }
@@ -1866,8 +1932,8 @@ function scrollToTopSmooth() {
     selectedColorway = '';
     showWishlist = false;
     showOwned = false;
-    sortDateDesc = true;
-    document.getElementById('sort-date').setAttribute('data-active', 'false');
+    sizeFilter = window.SizeFilter.empty();
+    sortBy = window.SizeFilter.DEFAULT_SORT;
   }
 
   function clearAllFilters() {
@@ -1885,8 +1951,7 @@ function scrollToTopSmooth() {
 
   // Now fetch data (after Choices.js is ready)
   async function initializeApp() {
-    await fetchYoyoData();
-    await fetchSpecsData();
+    await Promise.all([fetchYoyoData(), fetchSpecsData()]);
   }
   // Call the new initializer
   initializeApp();

@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
   './script.js',
   './models.js',
   './picker.js',
+  './size-filter.js',
   './specs.html',
   './specs.js',
   './config.js',

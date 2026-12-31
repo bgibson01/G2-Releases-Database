@@ -71,29 +71,28 @@
           <!-- Filters and Sort -->
           <div class="filter-group">
             <button type="button" id="model-filter" class="picker-button" aria-haspopup="dialog" data-active="false">
-              <span class="picker-button-label">All Models</span>
+              <span class="picker-button-label">Models</span>
             </button>
           </div>
           
           <div class="filter-group">
             <button type="button" id="colorway-filter" class="picker-button" aria-haspopup="dialog" data-active="false">
-              <span class="picker-button-label">All Colorways</span>
+              <span class="picker-button-label">Colorways</span>
             </button>
           </div>
           
+          <div class="filter-group">
+            <button type="button" id="size-filter" class="picker-button" aria-haspopup="dialog" data-active="false">
+              <span class="picker-button-label">Sort &amp; size</span>
+            </button>
+          </div>
+
           <button id="show-wishlist" class="filter-button" data-active="false" data-tooltip="Show only wishlist">
             <span class="filter-text">Wishlist</span>
           </button>
           
           <button id="show-owned" class="filter-button" data-active="false" data-tooltip="Show only owned">
             <span class="filter-text">Owned</span>
-          </button>
-          
-          <button id="sort-date" class="sort-button" data-active="false" data-tooltip="Toggle between newest and oldest first">
-            <span class="sort-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-            </span>
           </button>
           
           <button id="clear-filters" class="clear-filters-button" data-active="false" data-tooltip="Clear all filters">
@@ -131,6 +130,22 @@
       <p id="picker-status" class="picker-status" role="status"></p>
       <div id="picker-body" class="picker-body"></div>
     </div>
+  </dialog>
+
+  <!-- Sort, size and material (size-filter.js) -->
+  <dialog id="size-panel" class="picker size-panel" aria-labelledby="size-title">
+    <form id="size-form" class="picker-inner" novalidate>
+      <div class="picker-header">
+        <h2 id="size-title" tabindex="-1">Sort, size and material</h2>
+        <button type="button" id="size-close" class="picker-icon" aria-label="Close">×</button>
+      </div>
+      <div id="size-fields" class="picker-body"></div>
+      <p id="size-note" class="picker-status" role="status"></p>
+      <div class="size-actions">
+        <button type="button" id="size-reset" class="size-reset">Reset</button>
+        <button type="submit" id="size-submit" class="size-submit">Show yoyos</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Footer -->
@@ -193,6 +208,7 @@
 
   <script src="models.js"></script>
   <script src="picker.js"></script>
+  <script src="size-filter.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -351,7 +351,8 @@ footer a:hover {
 }
 
 .picker-button {
-  width: 200px;
+  appearance: none;
+  width: 165px;
   height: 2rem;
   padding: 0 1.75rem 0 0.75rem;
   border: 1px solid var(--border-color);
@@ -412,6 +413,13 @@ footer a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.filter-note {
+  align-self: center;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
 }
 
 /* Model and colorway picker */
@@ -619,52 +627,9 @@ body:has(.picker[open]) {
   }
 }
 
-/* Regular sort buttons (date sort, etc) */
-.sort-button {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-color);
-  color: var(--text-color);
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.sort-button:hover {
-  background-color: rgba(255, 107, 0, 0.1);
-  border-color: var(--primary-color);
-  transform: translateY(-1px);
-}
-
-.sort-button[data-active="true"] {
-  background-color: var(--primary-color);
-  color: white;
-  border-color: var(--primary-color);
-}
-
-.sort-button .sort-icon {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-}
-
-.sort-button svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-}
-
 /* Filter buttons (wishlist, owned) */
 .filter-button {
+  justify-content: center;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -696,6 +661,7 @@ body:has(.picker[open]) {
 
 /* Clear filters button */
 .clear-filters-button {
+  justify-content: center;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -729,6 +695,7 @@ body:has(.picker[open]) {
 @media (max-width: 1150px) and (min-width: 641px) {
   .controls-flex {
     flex-wrap: wrap;
+    padding: 0 0.5rem;
     gap: 0.5rem;
   }
 
@@ -743,16 +710,11 @@ body:has(.picker[open]) {
   }
 
   .filter-button,
-  .sort-button,
   .clear-filters-button {
     min-width: 120px;
     flex: 1;
     font-size: 0.875rem;
     padding: 0.375rem 0.5rem;
-  }
-
-  #sort-date {
-    min-width: 140px;
   }
 
   #show-wishlist,
@@ -822,7 +784,7 @@ body:has(.picker[open]) {
   .controls-flex {
     display: grid;
     grid-template-rows: auto auto auto;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(12, 1fr);
     gap: var(--mobile-controls-gap);
     width: 100%;
     justify-items: center;
@@ -853,12 +815,16 @@ body:has(.picker[open]) {
 
   /* Model filter group */
   .filter-group:has(#model-filter) {
-    grid-column: 1 / 3;
+    grid-column: 1 / 5;
   }
 
   /* Colorway filter group */
   .filter-group:has(#colorway-filter) {
-    grid-column: 3 / 5;
+    grid-column: 5 / 9;
+  }
+
+  .filter-group:has(#size-filter) {
+    grid-column: 9 / 13;
   }
 
   .picker-button {
@@ -886,41 +852,15 @@ body:has(.picker[open]) {
   }
 
   #show-wishlist {
-    grid-column: 1;
+    grid-column: 1 / 5;
   }
 
   #show-owned {
-    grid-column: 2;
-  }
-
-  #sort-date {
-    grid-column: 3;
-    width: 100%;
-    min-width: 0;
-    padding: 0.25rem 0.375rem;
-    font-size: 0.75rem;
-    height: 1.75rem;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  #sort-date .sort-icon {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  #sort-date .sort-icon svg {
-    width: 12px;
-    height: 12px;
+    grid-column: 5 / 9;
   }
 
   #clear-filters {
-    grid-column: 4;
+    grid-column: 9 / 13;
   }
 
   /* Content Area */
@@ -1279,6 +1219,160 @@ body:has(.picker[open]) {
 .modal-details p:has(.modal-subtitle) {
   margin: 0;
   line-height: 1.2;
+}
+
+/* Size and material panel, on top of the picker styles */
+.size-panel {
+  width: min(28rem, calc(100vw - 2rem));
+  height: fit-content;
+  max-height: calc(100vh - 4rem);
+}
+
+.size-panel .picker-inner {
+  height: auto;
+  max-height: calc(100vh - 4rem - 2px);
+}
+
+.size-panel fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.size-panel legend {
+  padding: 0;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.size-row label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.size-row input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.625rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.sort-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.sort-row + .sort-row {
+  margin-top: 0.5rem;
+}
+
+.sort-row label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* The whole box shows the choice, so the dot is hidden but still works with a keyboard */
+.sort-row input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sort-row label:has(:focus-visible) {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+.material-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.material-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color);
+  cursor: pointer;
+}
+
+.sort-row label:has(:checked),
+.material-row label:has(:checked) {
+  border-color: var(--primary-color);
+  background: rgba(96, 165, 250, 0.2);
+}
+
+.size-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.25rem 0 1rem;
+}
+
+.size-actions button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.size-actions .size-submit {
+  flex: 1;
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #0b1220;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .size-panel {
+    width: 100vw;
+    max-height: 100dvh;
+    margin: auto 0 0;
+  }
+
+  .size-panel .picker-inner {
+    max-height: 100dvh;
+  }
 }
 
 /* The names are buttons that show everything with the same model or colorway */
@@ -1835,6 +1929,7 @@ input:focus-visible {
 @media (max-width: 1150px) and (min-width: 641px) {
   .controls-flex {
     flex-wrap: wrap;
+    padding: 0 0.5rem;
     gap: 0.5rem;
   }
 
@@ -1849,16 +1944,11 @@ input:focus-visible {
   }
 
   .filter-button,
-  .sort-button,
   .clear-filters-button {
     min-width: 120px;
     flex: 1;
     font-size: 0.875rem;
     padding: 0.375rem 0.5rem;
-  }
-
-  #sort-date {
-    min-width: 140px;
   }
 
   #show-wishlist,
@@ -1872,49 +1962,6 @@ input:focus-visible {
 }
 
 /* Date Sort Button Styles */
-#sort-date {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--surface-color);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-  will-change: background-color, border-color, transform, color, box-shadow;
-}
-
-#sort-date .sort-icon {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform 0.3s ease;
-  will-change: transform;
-}
-
-#sort-date[data-active="true"] {
-  background-color: var(--primary-color);
-  color: white;
-  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.3);
-}
-
-#sort-date[data-active="true"] .sort-icon {
-  transform: translateX(4px);
-}
-
-#sort-date:hover {
-  background-color: rgba(255, 107, 0, 0.1);
-  border-color: var(--primary-color);
-  transform: translateY(-1px);
-}
-
-#sort-date[data-active="true"]:hover {
-  background: linear-gradient(135deg, var(--primary-color), #ff8533);
-  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.4);
-}
-
-#sort-date:active {
-  transform: translateY(0);
-}
-
 /* Add gradient text styles */
 .gradient-text {
   font-weight: 700;
@@ -2228,58 +2275,10 @@ input:focus-visible {
   padding: 1rem;
 }
 
-/* Desktop sort date button */
-#sort-date .sort-icon::after {
-  content: "Newest First";
-}
-
-#sort-date[data-active="true"] .sort-icon::after {
-  content: "Oldest First";
-}
-
 /* Mobile sort date button */
-@media (max-width: 640px) {
-  #sort-date .sort-icon::after {
-    content: "New → Old";
-  }
-
-  #sort-date[data-active="true"] .sort-icon::after {
-    content: "Old → New";
-  }
-
-  #sort-date .sort-icon {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-
-  #sort-date .sort-icon svg:last-child {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-  }
-}
 
 /* Hide the arrow on desktop */
-#sort-date .sort-icon svg:last-child {
-  display: none;
-}
-
 /* Ensure calendar icon is always visible */
-#sort-date .sort-icon svg:first-child {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-}
-
-@media (max-width: 640px) {
-  #sort-date .sort-icon svg:first-child {
-    width: 12px;
-    height: 12px;
-  }
-}
 
 /* Specs Comparison Page Styles */
 .specs-page .controls-wrapper {

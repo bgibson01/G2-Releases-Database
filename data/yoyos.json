@@ -3185,7 +3185,7 @@
     "colorway": "Purple",
     "release_date": "2020-02-07",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 5,
     "image_url": "assets/respawn/respawn_purple.jpg",
     "additional_images": "assets/respawn/respawn_purple_2.jpg, assets/respawn/respawn_purple_3.jpg",
     "description": null,
@@ -3193,7 +3193,7 @@
     "is_glitch": false,
     "og_caption": "Purple Respawn - Friday 2/7/20 at 8pm est in the G2 Store. Limited to 5 pieces. #g2yoyos #g2respawn #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "respawn_andromeda",
@@ -3321,7 +3321,7 @@
     "colorway": "Nebula",
     "release_date": "2020-04-17",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 8,
     "image_url": "assets/life/life_nebula.jpg",
     "additional_images": "assets/life/life_nebula_2.jpg",
     "description": null,
@@ -3329,7 +3329,7 @@
     "is_glitch": false,
     "og_caption": "Nebula Life - 4/17/20 Friday - 7pm eastern in the G2 Store #g2yoyos #g2life #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "respawn_nebula",
@@ -3508,7 +3508,7 @@
     "colorway": "Indigo Dreams",
     "release_date": "2020-06-13",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 22,
     "image_url": "assets/arbiter/arbiter_indigo-dreams.jpg",
     "additional_images": "assets/arbiter/arbiter_indigo-dreams_2.jpg, assets/arbiter/arbiter_indigo-dreams_3.jpg, assets/arbiter/arbiter_indigo-dreams_4.jpg",
     "description": null,
@@ -3516,7 +3516,7 @@
     "is_glitch": false,
     "og_caption": "Indigo Dreams Arbiter - 6/13/20 12 noon est in the G2 Store. #g2yoyos #g2arbiter #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "respawn_higby",
@@ -4001,7 +4001,7 @@
     "colorway": "Reverse Rainbow Road",
     "release_date": "2020-12-11",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 18,
     "image_url": "assets/covenant/covenant_reverse-rainbow-road.jpg",
     "additional_images": "assets/covenant/covenant_reverse-rainbow-road_2.jpg, assets/covenant/covenant_reverse-rainbow-road_3.jpg, assets/covenant/covenant_reverse-rainbow-road_4.jpg",
     "description": null,
@@ -4009,7 +4009,7 @@
     "is_glitch": false,
     "og_caption": "Covenant - Reverse Rainbow Road - Friday 12/11/20 7pm eastern in the G2 Store. #g2yoyos #g2covenant #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "arbiter_black-forest",
@@ -4018,7 +4018,7 @@
     "colorway": "Black Forest",
     "release_date": "2020-12-26",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 9,
     "image_url": "assets/arbiter/arbiter_black-forest.jpg",
     "additional_images": "assets/arbiter/arbiter_black-forest_2.jpg, assets/arbiter/arbiter_black-forest_3.jpg, assets/arbiter/arbiter_black-forest_4.jpg",
     "description": null,
@@ -4026,7 +4026,7 @@
     "is_glitch": false,
     "og_caption": "Black Forest Arbiter - Saturday 12/26/20 - 6pm est in the G2 Store. #g2yoyos #g2arbiter #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "life_reverse-rainbow-road",
@@ -4103,7 +4103,7 @@
     "colorway": "Miami Fade",
     "release_date": "2021-02-26",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 11,
     "image_url": "assets/arbiter/arbiter_miami-fade.jpg",
     "additional_images": "assets/arbiter/arbiter_miami-fade_2.jpg, assets/arbiter/arbiter_miami-fade_3.jpg, assets/arbiter/arbiter_miami-fade_4.jpg, assets/arbiter/arbiter_miami-fade_5.jpg",
     "description": null,
@@ -4111,7 +4111,7 @@
     "is_glitch": false,
     "og_caption": "Miami Fade Arbiter - Friday 2/26/21 6pm eastern in the G2 Store & Patreon page. #g2yoyos #g2arbiter #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "banshee-18_unicorn-road",
@@ -4273,7 +4273,7 @@
     "colorway": "Reverse Rainbow Road",
     "release_date": "2021-06-25",
     "type": "Patreon",
-    "quantity": null,
+    "quantity": 14,
     "image_url": "assets/pelican-19/pelican-19_reverse-rainbow-road.jpg",
     "additional_images": "assets/pelican-19/pelican-19_reverse-rainbow-road_2.jpg, assets/pelican-19/pelican-19_reverse-rainbow-road_3.jpg, assets/pelican-19/pelican-19_reverse-rainbow-road_4.jpg",
     "description": null,
@@ -4281,7 +4281,7 @@
     "is_glitch": false,
     "og_caption": "Reverse Rainbow Road - Pelican 19 - Friday 6/25/21 at 7pm eastern in the G2 Store. 1 held for silent auction and 3 for a raffle on patreon.com/g2jake 14 total passed QC. #g2yoyos #g2pelican #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "banshee-ss_cherry-bomb",
@@ -5208,7 +5208,7 @@
     "colorway": "Interstellar",
     "release_date": "2022-04-22",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 13,
     "image_url": "assets/reaper/reaper_interstellar.jpg",
     "additional_images": "assets/reaper/reaper_interstellar_2.jpg, assets/reaper/reaper_interstellar_3.jpg",
     "description": null,
@@ -5216,7 +5216,7 @@
     "is_glitch": false,
     "og_caption": "Interstellar Reaper - Friday 4/22/22 8pm eastern in the G2 store. #g2yoyos #g2reaper #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "brass-valhalla_washed-lilac",
@@ -5310,7 +5310,7 @@
     "colorway": "Mystic Sea",
     "release_date": "2022-07-28",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 22,
     "image_url": "assets/al7-banshee-ss/al7-banshee-ss_mystic-sea-.jpg",
     "additional_images": "assets/al7-banshee-ss/al7-banshee-ss_mystic-sea-_2.jpg, assets/al7-banshee-ss/al7-banshee-ss_mystic-sea-_3.jpg",
     "description": null,
@@ -5318,7 +5318,7 @@
     "is_glitch": false,
     "og_caption": "Mystic Sea AL7 Banshee SS - Thursday 7/28/22 8pm eastern in the G2 Store #g2yoyos #g2banshee #bansheeSS #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "pilgrim_aquamarine-agent-001",
@@ -6126,7 +6126,7 @@
     "colorway": "Rainforest",
     "release_date": "2023-04-28",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 15,
     "image_url": "assets/al7-pelican-19/al7-pelican-19_rainforest.jpg",
     "additional_images": "assets/al7-pelican-19/al7-pelican-19_rainforest_2.jpg, assets/al7-pelican-19/al7-pelican-19_rainforest_3.jpg, assets/al7-pelican-19/al7-pelican-19_rainforest_4.jpg",
     "description": null,
@@ -6134,7 +6134,7 @@
     "is_glitch": false,
     "og_caption": "Rainforest AL7 Pelican 19 4.28.23 8pm eastern in the G2 Store #g2yoyos #g2pelican19 #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "banshee-22_toxic-flames",
@@ -6891,7 +6891,7 @@
     "colorway": "Weapon X",
     "release_date": "2023-09-29",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 15,
     "image_url": "assets/elite-23/elite-23_weapon-x.jpg",
     "additional_images": "assets/elite-23/elite-23_weapon-x_2.jpg, assets/elite-23/elite-23_weapon-x_3.jpg, assets/elite-23/elite-23_weapon-x_4.jpg",
     "description": null,
@@ -6899,7 +6899,7 @@
     "is_glitch": false,
     "og_caption": "Wolverine Elite 23 - Friday 9.29.23 10pm eastern in the G2 Store. #g2yoyos #g2elite23 #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": "5-15-25 11:10 PM"
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "tsunami_pacific-rage",
@@ -9696,7 +9696,7 @@
     "colorway": "Unicorn Storm",
     "release_date": "2024-12-26",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 16,
     "image_url": "assets/mongoose-1.5/mongoose-1.5_unicorn-storm.jpg",
     "additional_images": "assets/mongoose-1.5/mongoose-1.5_unicorn-storm_2.jpg, assets/mongoose-1.5/mongoose-1.5_unicorn-storm_3.jpg, assets/mongoose-1.5/mongoose-1.5_unicorn-storm_4.jpg, assets/mongoose-1.5/mongoose-1.5_unicorn-storm_5.jpg, assets/mongoose-1.5/mongoose-1.5_unicorn-storm_6.jpg",
     "description": null,
@@ -9704,7 +9704,7 @@
     "is_glitch": false,
     "og_caption": "Unicorn Storm Mongoose 1.5 - Available now in the G2 store. 12.26.24. #g2yoyos",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "12-30-26 10:30 PM"
   },
   {
     "slug": "wraith_pacific-storm",
