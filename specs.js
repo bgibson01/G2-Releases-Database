@@ -145,183 +145,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function populateModelSelects() {
-    const models = Array.from(new Set(specsData.map(s => s.model))).sort();
-    const modelCounts = {};
-    models.forEach(model => {
-      modelCounts[model] = specsData.filter(s => s.model === model).length;
-    });
+    const selects = [model1Select, model2Select, model3Select];
+    const chosen = selects.map(select => select.value);
+    const families = window.groupModels(specsData);
 
-    // Debug logging
-    if (DEBUG_DATA) {
-      console.log('All models:', models);
-      console.log('First few specs with sort_key:', specsData.slice(0, 3).map(s => ({
-        model: s.model,
-        sort_key: s.sort_key
-      })));
-    }
-
-    // Group models by their sort_key base name (part before underscore or space)
-    const modelGroups = {};
-    models.forEach(model => {
-      const spec = specsData.find(s => s.model === model);
-      if (!spec) {
-        console.warn(`No spec found for model: ${model}`);
-        return;
-      }
-
-      // Get the base name from sort_key (part before underscore or space)
-      let baseName = null;
-      if (spec.sort_key) {
-        // Split by underscore first to get the full name before it
-        const parts = spec.sort_key.split('_');
-        const nameBeforeUnderscore = parts[0];
-        
-        // Special case for Loadout
-        if (nameBeforeUnderscore.includes('Loadout')) {
-          baseName = 'Loadout';
-        } else {
-          // Check if there are other models with similar names
-          const hasSimilarModels = models.some(m => {
-            if (m === model) return false;
-            const otherSpec = specsData.find(s => s.model === m);
-            if (!otherSpec || !otherSpec.sort_key) return false;
-            
-            const otherWords = otherSpec.sort_key.split('_')[0].split(' ');
-            const thisWords = nameBeforeUnderscore.split(' ');
-            
-            // Check if they share any significant words (excluding common prefixes/suffixes)
-            const skipWords = ['Mini', 'Wide', 'T52', 'SR', 'AL6', 'AL7', 'AL7075', 'Brass', 'Ti', 'SS'];
-            const thisSignificantWords = thisWords.filter(w => !skipWords.includes(w));
-            const otherSignificantWords = otherWords.filter(w => !skipWords.includes(w));
-            
-            return thisSignificantWords.some(word => otherSignificantWords.includes(word));
-          });
-
-          if (hasSimilarModels) {
-            // If similar models exist, use the main model name
-            const words = nameBeforeUnderscore.split(' ');
-            const mainModelName = words.find(word => {
-              const skipWords = ['Mini', 'Wide', 'T52', 'SR', 'AL6', 'AL7', 'AL7075', 'Brass', 'Ti', 'SS'];
-              return !skipWords.includes(word);
-            });
-            baseName = mainModelName || words[0];
-          } else {
-            // If no similar models, use the full name before underscore
-            baseName = nameBeforeUnderscore;
-          }
-        }
-      }
-      
-      if (DEBUG_DATA) {
-        console.log(`Processing model: ${model}`);
-        console.log(`- sort_key: ${spec.sort_key}`);
-        console.log(`- base name: ${baseName}`);
-      }
-      
-      if (!baseName) {
-        console.warn(`No valid sort_key for model: ${model}`);
-        return;
-      }
-
-      if (!modelGroups[baseName]) {
-        modelGroups[baseName] = [];
-      }
-      modelGroups[baseName].push(model);
-    });
-
-    // Sort base names alphabetically
-    const sortedBaseNames = Object.keys(modelGroups).sort((a, b) => a.localeCompare(b));
-    
-    if (DEBUG_DATA) {
-      console.log('Model Groups:', modelGroups);
-      console.log('Sorted Base Names:', sortedBaseNames);
-    }
-
-    [model1Select, model2Select, model3Select].forEach((select, index) => {
-      // Store current value
-      const currentValue = select.value;
-      
-      // Clear the select
+    selects.forEach((select, index) => {
       select.innerHTML = '';
-      
-      // Add default option
       const defaultOption = document.createElement('option');
       defaultOption.value = '';
-      defaultOption.textContent = currentValue || `Select Model ${index + 1}${index === 2 ? ' (Optional)' : ''}`;
+      defaultOption.textContent = chosen[index] || `Select Model ${index + 1}${index === 2 ? ' (Optional)' : ''}`;
       select.appendChild(defaultOption);
-      
-      // Add top separator
-      const topSeparator = document.createElement('option');
-      topSeparator.disabled = true;
-      topSeparator.textContent = '────────── Models ──────────';
-      select.appendChild(topSeparator);
-      
-      // Add grouped models
-      sortedBaseNames.forEach(baseName => {
-        const variants = modelGroups[baseName];
-        
-        // Always add a group header, even for single models
-        const groupHeader = document.createElement('option');
-        groupHeader.disabled = true;
-        // Convert base name to uppercase
-        const capitalizedName = baseName.toUpperCase();
-        groupHeader.textContent = `── ${capitalizedName} ──`;
-        groupHeader.className = 'group-header';
-        select.appendChild(groupHeader);
-        
-        // Add all variants of this base model
-        variants.forEach(model => {
+
+      families.forEach(family => {
+        let parent = select;
+        if (family.models.length > 1) {
+          parent = document.createElement('optgroup');
+          parent.label = family.name;
+          select.appendChild(parent);
+        }
+        family.models.forEach(model => {
           const opt = document.createElement('option');
           opt.value = model;
           opt.textContent = model;
-          
-          // Check if this model is selected in any other dropdown
-          const isSelectedElsewhere = [model1Select, model2Select, model3Select].some(
-            (otherSelect, otherIndex) => otherIndex !== index && otherSelect.value === model
-          );
-          
-          if (isSelectedElsewhere) {
-            opt.disabled = true;
-            opt.style.color = 'var(--text-secondary)';
-          }
-          
-          select.appendChild(opt);
+          // Already picked in another dropdown
+          opt.disabled = chosen.some((other, i) => i !== index && other === model);
+          parent.appendChild(opt);
         });
       });
 
-      // Restore the selected value
-      if (currentValue) {
-        select.value = currentValue;
-      }
+      select.value = chosen[index];
     });
-  }
-
-  function sortOptions(options, sortType) {
-    const optionsArray = Array.from(options);
-    const firstOption = optionsArray.shift(); // Remove "Select Model" option
-
-    optionsArray.sort((a, b) => {
-      if (sortType === 'quantity') {
-        // Extract numbers from parentheses and sort highest to lowest
-        const countA = parseInt(a.textContent.match(/\((\d+)\)/)[1]);
-        const countB = parseInt(b.textContent.match(/\((\d+)\)/)[1]);
-        return countB - countA;
-      } else {
-        // Alpha sort A-Z by text content without the count
-        const textA = a.textContent.replace(/\s*\(\d+\)$/, '');
-        const textB = b.textContent.replace(/\s*\(\d+\)$/, '');
-        
-        // Remove prefixes for sorting
-        const cleanTextA = textA.replace(/^(AL[0-9]|Brass|Ti|Titanium)\s+/i, '');
-        const cleanTextB = textB.replace(/^(AL[0-9]|Brass|Ti|Titanium)\s+/i, '');
-        
-        return cleanTextA.localeCompare(cleanTextB);
-      }
-    });
-
-    // Add back "Select Model" option at the beginning
-    optionsArray.unshift(firstOption);
-    return optionsArray;
   }
 
   function setupEventListeners() {

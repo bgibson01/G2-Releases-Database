@@ -364,53 +364,20 @@ footer a:hover {
   -moz-appearance: none;
 }
 
-/* Filter group sort buttons */
-.filter-group .sort-button {
-  position: absolute;
-  right: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  opacity: 0.7;
-  transition: all 0.2s ease;
-  z-index: 2;
+.filter-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.4rem center;
+  background-size: 0.875rem;
+  text-overflow: ellipsis;
 }
 
-.filter-group .sort-button:hover {
-  opacity: 1;
-  background-color: rgba(255, 107, 0, 0.1);
-  color: var(--primary-color);
-}
-
-.filter-group .sort-button[data-active="true"] {
-  color: var(--primary-color);
-  opacity: 1;
-}
-
-.filter-group .sort-button .sort-icon {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.75rem;
-}
-
-.filter-group .sort-button svg {
-  width: 12px;
-  height: 12px;
-  stroke: currentColor;
+.filter-group select[data-active="true"] {
+  border-color: var(--primary-color);
 }
 
 /* Regular sort buttons (date sort, etc) */
-.sort-button:not(.filter-group .sort-button) {
+.sort-button {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -428,26 +395,26 @@ footer a:hover {
   flex-shrink: 0;
 }
 
-.sort-button:not(.filter-group .sort-button):hover {
+.sort-button:hover {
   background-color: rgba(255, 107, 0, 0.1);
   border-color: var(--primary-color);
   transform: translateY(-1px);
 }
 
-.sort-button:not(.filter-group .sort-button)[data-active="true"] {
+.sort-button[data-active="true"] {
   background-color: var(--primary-color);
   color: white;
   border-color: var(--primary-color);
 }
 
-.sort-button:not(.filter-group .sort-button) .sort-icon {
+.sort-button .sort-icon {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
 }
 
-.sort-button:not(.filter-group .sort-button) svg {
+.sort-button svg {
   width: 14px;
   height: 14px;
   stroke: currentColor;
@@ -533,7 +500,7 @@ footer a:hover {
   }
 
   .filter-button,
-  .sort-button:not(.filter-group .sort-button),
+  .sort-button,
   .clear-filters-button {
     min-width: 120px;
     flex: 1;
@@ -654,28 +621,12 @@ footer a:hover {
   .filter-group select {
     flex: 1;
     font-size: 0.75rem;
-    padding: 0.25rem 1.75rem 0.25rem 0.375rem;
+    padding: 0.25rem 1.25rem 0.25rem 0.375rem;
     height: 1.75rem;
     min-width: 0;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-  }
-
-  .filter-group .sort-button {
-    position: absolute;
-    right: 0.15rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1.25rem;
-    height: 1.25rem;
-    flex-shrink: 0;
-    z-index: 2;
-  }
-
-  .filter-group .sort-button svg {
-    width: 10px;
-    height: 10px;
   }
 
   /* Row 3: Action buttons */
@@ -1634,7 +1585,7 @@ input:focus-visible {
   }
 
   .filter-button,
-  .sort-button:not(.filter-group .sort-button),
+  .sort-button,
   .clear-filters-button {
     min-width: 120px;
     flex: 1;
@@ -2333,12 +2284,6 @@ input:focus-visible {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
   }
-}
-
-.specs-page .model-select option.group-header {
-  color: var(--primary-color);
-  font-weight: 500;
-  padding: 0.5rem;
 }
 
 /* Override disabled state color */

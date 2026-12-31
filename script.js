@@ -449,17 +449,29 @@ document.addEventListener('DOMContentLoaded', () => {
   let specsData = [];
   let searchTerm = '';
   let selectedModel = '';
+  let selectedFamily = ''; // Every model in a family, such as all Banshees
   let selectedColorway = '';
   let sortDateDesc = true; // Default to newest first
   let showWishlist = false;
   let showOwned = false;
   let isLoading = true;
-  let modelSortType = 'alpha'; // 'alpha' or 'quantity'
-  let modelSortDesc = false;
-  let colorwaySortType = 'alpha';
-  let colorwaySortDesc = false;
+  let modelFamilies = []; // From groupModels() in models.js
+  let familyOf = new Map();
 
-  // Links: ?yoyo= opens a release; ?model= ?colorway= ?q= ?sort=oldest restore a filtered view
+  // Colorways that were corrected after release. Moves visitors' Want and Own marks to the new name.
+  const RENAMED = [
+    ['Pelican', 'Bubbleyum', 'Bubble Yum'],
+    ['Marvel', 'BubbleYum', 'Bubble Yum'],
+    ['AL7 Arbiter X SS', 'Gum Drop', 'Gumdrop']
+  ];
+  RENAMED.forEach(([model, from, to]) => ['wishlist', 'owned'].forEach(mark => {
+    const saved = localStorage.getItem(`${mark}_${model}_${from}`);
+    if (!saved) return;
+    localStorage.setItem(`${mark}_${model}_${to}`, saved);
+    localStorage.removeItem(`${mark}_${model}_${from}`);
+  }));
+
+  // Links: ?yoyo= opens a release; ?model= ?family= ?colorway= ?q= ?sort=oldest restore a filtered view
   const link = new URLSearchParams(window.location.search);
   let linkApplied = false;
   let openSlug = null;
@@ -474,6 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams();
     if (searchTerm) params.set('q', searchTerm);
     if (selectedModel) params.set('model', selectedModel);
+    if (selectedFamily) params.set('family', selectedFamily);
     if (selectedColorway) params.set('colorway', selectedColorway);
     if (!sortDateDesc) params.set('sort', 'oldest');
     if (slug) params.set('yoyo', slug);
@@ -487,19 +500,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (linkApplied || yoyoData.length === 0) return;
     const has = (field, value) => !value || yoyoData.some(y => String(y[field]) === value);
     const model = link.get('model') || '';
+    const family = link.get('family') || '';
+    const hasFamily = !family || modelFamilies.some(f => f.id === family);
     const colorway = link.get('colorway') || '';
     const slug = link.get('yoyo');
-    if (!isFresh && !(has('model', model) && has('colorway', colorway) && has('slug', slug))) return;
+    if (!isFresh && !(has('model', model) && hasFamily && has('colorway', colorway) && has('slug', slug))) return;
     linkApplied = true;
 
     if (has('model', model)) selectedModel = model;
+    if (hasFamily && !selectedModel) selectedFamily = family;
     if (has('colorway', colorway)) selectedColorway = colorway;
     searchTerm = (link.get('q') || '').toLowerCase();
     sortDateDesc = link.get('sort') !== 'oldest';
-    document.getElementById('model-filter').value = selectedModel;
-    document.getElementById('colorway-filter').value = selectedColorway;
     document.getElementById('search').value = searchTerm;
     document.getElementById('sort-date').setAttribute('data-active', String(!sortDateDesc));
+    populateFilters();
     updateClearFiltersButton();
     currentPage = 1;
     displayYoyoCards(true);
@@ -507,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const yoyo = slug && yoyoData.find(y => y.slug === slug);
     if (yoyo) {
       openModal(yoyo, 'replace');
-    } else if (!has('slug', slug) || !has('model', model) || !has('colorway', colorway)) {
+    } else if (!has('slug', slug) || !has('model', model) || !hasFamily || !has('colorway', colorway)) {
       showNotice("That link doesn't match anything here, so this is the full list.");
     }
   }
@@ -661,8 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (DEBUG_CACHE) debugLog('cache', 'Using cached yoyo data');
       isLoading = false;
       yoyoData   = cachedYoyos.filter(y => y && y.model && String(y.model).trim() !== '');
-      populateModelFilter();
-      populateColorwayFilter();
+      populateFilters();
       displayYoyoCards();
       updateFavoritesAndOwnedCounts();
       applyLink(false);
@@ -696,12 +710,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setCachedData(cacheKey, freshYoyos);
       if (!hasCache) {
         yoyoData = freshYoyos;
-        populateModelFilter();
-        populateColorwayFilter();
+        populateFilters();
       } else if (JSON.stringify(freshYoyos) !== JSON.stringify(cachedYoyos)) {
         yoyoData = freshYoyos;
-        populateModelFilter();
-        populateColorwayFilter();
+        populateFilters();
         redrawLoadedCards();
       }
     } catch (err) {
@@ -732,8 +744,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cachedSpecs) {
       if (DEBUG_CACHE) debugLog('cache', 'Using cached specs data');
       specsData = cachedSpecs.filter(s => s && s.model && String(s.model).trim() !== '');
-      populateModelFilter();
-      populateColorwayFilter();
       if (DEBUG_DATA) debugLog('data', 'Loaded specs:', specsData, 'Count:', specsData.length);
     }
 
@@ -748,8 +758,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (DEBUG_DATA) debugLog('data', 'New specs data received, updating cache & UI');
         specsData = fresh.filter(s => s && s.model && String(s.model).trim() !== '');
         setCachedData(cacheKey, specsData);
-        populateModelFilter();
-        populateColorwayFilter();
         if (DEBUG_DATA) debugLog('data', 'Loaded specs:', specsData, 'Count:', specsData.length);
       } else {
         if (DEBUG_DATA) debugLog('data', 'Specs data unchanged');
@@ -768,241 +776,80 @@ document.addEventListener('DOMContentLoaded', () => {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   }
 
-  function sortOptions(options, sortType) {
-    const optionsArray = Array.from(options);
-    const firstOption = optionsArray.shift(); // Remove "All" option
-
-    optionsArray.sort((a, b) => {
-      if (sortType === 'quantity') {
-        // Extract numbers from parentheses and sort highest to lowest
-        const countA = parseInt(a.textContent.match(/\((\d+)\)/)[1]);
-        const countB = parseInt(b.textContent.match(/\((\d+)\)/)[1]);
-        return countB - countA;
-      } else {
-        // Alpha sort A-Z by text content without the count
-        const textA = a.textContent.replace(/\s*\(\d+\)$/, '');
-        const textB = b.textContent.replace(/\s*\(\d+\)$/, '');
-        
-        // Remove prefixes for sorting
-        const cleanTextA = textA.replace(/^(AL[0-9]|Brass|Ti|Titanium)\s+/i, '');
-        const cleanTextB = textB.replace(/^(AL[0-9]|Brass|Ti|Titanium)\s+/i, '');
-        
-        return cleanTextA.localeCompare(cleanTextB);
-      }
-    });
-
-    // Add back "All" option at the beginning
-    optionsArray.unshift(firstOption);
-    return optionsArray;
+  // Each dropdown lists only what the other filters leave, so every choice has results
+  function populateFilters() {
+    modelFamilies = window.groupModels(yoyoData);
+    familyOf = new Map(modelFamilies.flatMap(f => f.models.map(model => [model, f.id])));
+    populateModelFilter();
+    populateColorwayFilter();
   }
 
-  function updateSortButton(button, sortType) {
-    const icon = button.querySelector('.sort-icon');
-    if (sortType === 'alpha') {
-      icon.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-        A-Z
-      `;
-    } else {
-      icon.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-        #↓
-      `;
-    }
-    button.dataset.sort = sortType;
-    
-    // Set active state
-    if (sortType === 'quantity') {
-      button.setAttribute('data-active', 'true');
-    } else {
-      button.setAttribute('data-active', 'false');
-    }
+  function addOption(parent, value, text) {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = text;
+    parent.appendChild(opt);
+  }
+
+  function addGroup(select, label) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    select.appendChild(group);
+    return group;
+  }
+
+  function countBy(yoyos, field) {
+    const counts = new Map();
+    yoyos.forEach(y => counts.set(y[field], (counts.get(y[field]) || 0) + 1));
+    return counts;
   }
 
   function populateModelFilter() {
-    const modelSelect = document.getElementById('model-filter');
-    const models = Array.from(new Set(yoyoData.map(y => y.model))).sort();
-    
-    // Count colorways per model
-    const modelCounts = {};
-    models.forEach(model => {
-      modelCounts[model] = yoyoData.filter(y => y.model === model).length;
-    });
+    const select = document.getElementById('model-filter');
+    const counts = countBy(filterYoyos(yoyoData, 'model'), 'model');
+    const count = model => counts.get(model) || 0;
 
-    // Debug logging
-    if (DEBUG_DATA) {
-      console.log('All models:', models);
-      console.log('First few yoyos with sort_key:', yoyoData.slice(0, 3).map(y => ({
-        model: y.model,
-        sort_key: y.sort_key
-      })));
-    }
-
-    // Group models by their sort_key base name
-    const modelGroups = {};
-    models.forEach(model => {
-      const yoyo = yoyoData.find(y => y.model === model);
-      if (!yoyo) {
-        console.warn(`No yoyo found for model: ${model}`);
+    select.innerHTML = '';
+    addOption(select, '', `All Models (${counts.size})`);
+    modelFamilies.forEach(family => {
+      const isSelected = family.id === selectedFamily;
+      const models = family.models.filter(model => count(model) || model === selectedModel);
+      const addModel = parent => model => addOption(parent, model, `${model} (${count(model)})`);
+      if (models.length < 2 && !isSelected) {
+        models.forEach(addModel(select));
         return;
       }
-
-      // Get the base name from sort_key (part before underscore or space)
-      let baseName = null;
-      if (yoyo.sort_key) {
-        // Split by underscore first to get the full name before it
-        const parts = yoyo.sort_key.split('_');
-        const nameBeforeUnderscore = parts[0];
-        
-        // Special case for Loadout
-        if (nameBeforeUnderscore.includes('Loadout')) {
-          baseName = 'Loadout';
-        } else {
-          // Check if there are other models with similar names
-          const hasSimilarModels = models.some(m => {
-            if (m === model) return false;
-            const otherYoyo = yoyoData.find(y => y.model === m);
-            if (!otherYoyo || !otherYoyo.sort_key) return false;
-            
-            const otherWords = otherYoyo.sort_key.split('_')[0].split(' ');
-            const thisWords = nameBeforeUnderscore.split(' ');
-            
-            // Check if they share any significant words (excluding common prefixes/suffixes)
-            const skipWords = ['Mini', 'Wide', 'T52', 'SR', 'AL6', 'AL7', 'AL7075', 'Brass', 'Ti', 'SS'];
-            const thisSignificantWords = thisWords.filter(w => !skipWords.includes(w));
-            const otherSignificantWords = otherWords.filter(w => !skipWords.includes(w));
-            
-            return thisSignificantWords.some(word => otherSignificantWords.includes(word));
-          });
-
-          if (hasSimilarModels) {
-            // If similar models exist, use the main model name
-            const words = nameBeforeUnderscore.split(' ');
-            const mainModelName = words.find(word => {
-              const skipWords = ['Mini', 'Wide', 'T52', 'SR', 'AL6', 'AL7', 'AL7075', 'Brass', 'Ti', 'SS'];
-              return !skipWords.includes(word);
-            });
-            baseName = mainModelName || words[0];
-          } else {
-            // If no similar models, use the full name before underscore
-            baseName = nameBeforeUnderscore;
-          }
-        }
-      }
-      
-      if (DEBUG_DATA) {
-        console.log(`Processing model: ${model}`);
-        console.log(`- sort_key: ${yoyo.sort_key}`);
-        console.log(`- base name: ${baseName}`);
-      }
-      
-      if (!baseName) {
-        console.warn(`No valid sort_key for model: ${model}`);
-        return;
-      }
-
-      if (!modelGroups[baseName]) {
-        modelGroups[baseName] = [];
-      }
-      modelGroups[baseName].push(model);
+      const group = addGroup(select, family.name);
+      const total = models.reduce((sum, model) => sum + count(model), 0);
+      addOption(group, `family:${family.id}`, `All ${family.name} (${total})`);
+      models.forEach(addModel(group));
     });
-
-    // Sort base names alphabetically
-    const sortedBaseNames = Object.keys(modelGroups).sort((a, b) => a.localeCompare(b));
-    
-    if (DEBUG_DATA) {
-      console.log('Model Groups:', modelGroups);
-      console.log('Sorted Base Names:', sortedBaseNames);
-    }
-
-    // Store current value
-    const currentValue = modelSelect.value;
-    
-    // Clear the select
-    modelSelect.innerHTML = '';
-    
-    // Add default option with total count
-    const defaultOption = document.createElement('option');
-    defaultOption.value = '';
-    defaultOption.textContent = `All Models (${models.length})`;
-    modelSelect.appendChild(defaultOption);
-    
-    // Add top separator
-    const topSeparator = document.createElement('option');
-    topSeparator.disabled = true;
-    topSeparator.textContent = '────────── Models ──────────';
-    modelSelect.appendChild(topSeparator);
-    
-    const addModelOption = model => {
-      const opt = document.createElement('option');
-      opt.value = model;
-      opt.textContent = `${model} (${modelCounts[model]})`;
-      modelSelect.appendChild(opt);
-    };
-
-    if (modelSortType === 'quantity') {
-      // Most releases first, in one flat list
-      [...models]
-        .sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))
-        .forEach(addModelOption);
-    } else {
-      // Grouped by base model, with a header for each group
-      sortedBaseNames.forEach(baseName => {
-        const groupHeader = document.createElement('option');
-        groupHeader.disabled = true;
-        groupHeader.textContent = `── ${baseName.toUpperCase()} ──`;
-        groupHeader.className = 'group-header';
-        modelSelect.appendChild(groupHeader);
-
-        modelGroups[baseName].forEach(addModelOption);
-      });
-    }
-
-    // Restore the selected value
-    if (currentValue) {
-      modelSelect.value = currentValue;
-    }
+    select.value = selectedFamily ? `family:${selectedFamily}` : selectedModel;
+    select.setAttribute('data-active', String(Boolean(selectedModel || selectedFamily)));
   }
 
   function populateColorwayFilter() {
-    const colorwayFilter = document.getElementById('colorway-filter');
+    const select = document.getElementById('colorway-filter');
+    const available = filterYoyos(yoyoData, 'colorway');
+    const counts = countBy(available.filter(y => y.colorway), 'colorway');
+    if (selectedColorway && !counts.has(selectedColorway)) counts.set(selectedColorway, 0);
+    const colorways = [...counts.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const addColorway = parent => colorway =>
+      addOption(parent, colorway, counts.get(colorway) === 1 ? colorway : `${colorway} (${counts.get(colorway)})`);
 
-    // Get unique colorways from all yoyos, not filtered by model
-    const colorways = Array.from(new Set(yoyoData.map(y => y.colorway))).sort();
-    const colorwayCounts = {};
-    colorways.forEach(colorway => {
-      colorwayCounts[colorway] = yoyoData.filter(y => y.colorway === colorway).length;
-    });
-
-    // Store current selection
-    const currentSelection = colorwayFilter.value;
-
-    colorwayFilter.innerHTML = `<option value="">All Colorways (${colorways.length})</option>`;
-    colorways.forEach(colorway => {
-      const opt = document.createElement('option');
-      opt.value = colorway;
-      // Only show count if there's more than one
-      opt.textContent = colorwayCounts[colorway] > 1 ? 
-        `${colorway} (${colorwayCounts[colorway]})` : 
-        colorway;
-      colorwayFilter.appendChild(opt);
-    });
-
-    // Sort options based on current sort settings
-    const sortedOptions = sortOptions(colorwayFilter.options, colorwaySortType);
-    colorwayFilter.innerHTML = '';
-    sortedOptions.forEach(opt => colorwayFilter.appendChild(opt));
-    
-    // Restore selection if it still exists
-    if (currentSelection && colorways.includes(currentSelection)) {
-      colorwayFilter.value = currentSelection;
+    select.innerHTML = '';
+    addOption(select, '', `All Colorways (${colorways.length})`);
+    if (available.length === yoyoData.length) {
+      // Most colorways were only made once, so list the ones that come back first
+      const repeated = colorways.filter(c => counts.get(c) > 1);
+      const oneOffs = colorways.filter(c => counts.get(c) === 1);
+      repeated.forEach(addColorway(addGroup(select, 'On several yoyos')));
+      oneOffs.forEach(addColorway(addGroup(select, 'One-offs')));
     } else {
-      colorwayFilter.selectedIndex = 0;
+      colorways.forEach(addColorway(select));
     }
+    select.value = selectedColorway;
+    select.setAttribute('data-active', String(Boolean(selectedColorway)));
   }
 
   function parseDate(dateString) {
@@ -1020,7 +867,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Date(dateString);
   }
 
-  function filterYoyos(yoyos) {
+  // skip leaves out the model or colorway filter, to work out what that dropdown can offer
+  function filterYoyos(yoyos, skip = '') {
     if (!yoyos) return [];
     
     return yoyos.filter(yoyo => {
@@ -1030,8 +878,9 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Single-select filter logic
       if (
-        (selectedModel && yoyo.model !== selectedModel) ||
-        (selectedColorway && String(yoyo.colorway) !== selectedColorway)
+        (skip !== 'model' && selectedModel && yoyo.model !== selectedModel) ||
+        (skip !== 'model' && selectedFamily && familyOf.get(yoyo.model) !== selectedFamily) ||
+        (skip !== 'colorway' && selectedColorway && String(yoyo.colorway) !== selectedColorway)
       ) {
         return false;
       }
@@ -1086,7 +935,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateClearFiltersButton() {
     const clearFiltersBtn = document.getElementById('clear-filters');
-    const hasActiveFilters = searchTerm || selectedModel || selectedColorway || showWishlist || showOwned || !sortDateDesc;
+    const hasActiveFilters = searchTerm || selectedModel || selectedFamily || selectedColorway || showWishlist || showOwned || !sortDateDesc;
     
     if (hasActiveFilters) {
       clearFiltersBtn.classList.add('active');
@@ -1097,73 +946,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.getElementById('search').addEventListener('input', debounce((e) => {
-    searchTerm = e.target.value.toLowerCase();
+  // Call after changing any filter. Filters add up; each one only clears itself.
+  function filtersChanged() {
+    ['wishlist', 'owned'].forEach(name => {
+      const on = name === 'wishlist' ? showWishlist : showOwned;
+      const button = document.getElementById(`show-${name}`);
+      button.classList.toggle('active', on);
+      button.setAttribute('data-active', String(on));
+    });
     currentPage = 1;
+    populateFilters();
     updateClearFiltersButton();
     scrollToTopSmooth();
     displayYoyoCards(true);
+  }
+
+  document.getElementById('search').addEventListener('input', debounce((e) => {
+    searchTerm = e.target.value.toLowerCase();
+    filtersChanged();
     if (searchTerm) trackEvent('Engagement', 'Search', searchTerm, null, { search_term: searchTerm });
   }, 300));
 
   document.getElementById('clear-search').addEventListener('click', () => {
-    if (selectedModel || selectedColorway || modelSortDesc || colorwaySortDesc || !sortDateDesc) {
-      clearAllFilters();
-    } else {
-      searchTerm = '';
-      document.getElementById('search').value = '';
-      currentPage = 1;
-      scrollToTopSmooth();
-      displayYoyoCards(true);
-    }
+    searchTerm = '';
+    document.getElementById('search').value = '';
+    filtersChanged();
   });
 
   document.getElementById('model-filter').addEventListener('change', (e) => {
-    selectedModel = e.target.value;
-    // If manually selecting "All", clear all filters
-    if (!selectedModel) {
-      clearAllFilters();
-      return;
-    }
-    // Clear search term if it exists
-    if (searchTerm) {
-      searchTerm = '';
-      document.getElementById('search').value = '';
-    }
-    // Clear colorway filter
-    selectedColorway = "";
-    const colorwayFilter = document.getElementById('colorway-filter');
-    colorwayFilter.value = "";
-    populateColorwayFilter(); // Repopulate to restore counts
-    currentPage = 1;
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-    displayYoyoCards(true);
-    trackEvent('Engagement', 'Filter Model', selectedModel);
+    const { value } = e.target;
+    selectedFamily = value.startsWith('family:') ? value.slice('family:'.length) : '';
+    selectedModel = selectedFamily ? '' : value;
+    const label = e.target.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '');
+    filtersChanged();
+    if (value) trackEvent('Engagement', 'Filter Model', label);
   });
 
   document.getElementById('colorway-filter').addEventListener('change', (e) => {
     selectedColorway = e.target.value;
-    // If manually selecting "All", clear all filters
-    if (!selectedColorway) {
-      clearAllFilters();
-      return;
-    }
-    // Clear search term if it exists
-    if (searchTerm) {
-      searchTerm = '';
-      document.getElementById('search').value = '';
-    }
-    // Clear model filter
-    selectedModel = "";
-    const modelFilter = document.getElementById('model-filter');
-    modelFilter.value = "";
-    populateModelFilter(); // Repopulate to restore counts
-    currentPage = 1;
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-    displayYoyoCards(true);
-    trackEvent('Engagement', 'Filter Colorway', selectedColorway);
+    filtersChanged();
+    if (selectedColorway) trackEvent('Engagement', 'Filter Colorway', selectedColorway);
   });
 
   // Date sort button click handler
@@ -1273,7 +1095,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filtered.length === 0) {
       const noResults = document.createElement('div');
       noResults.classList.add('col-span-full', 'text-center', 'py-8', 'text-gray-400');
-      noResults.textContent = 'No yoyos found matching your search criteria';
+      noResults.textContent = 'No yoyos match these filters. Try removing one, or use Clear Filters.';
       yoyoGrid.innerHTML = '';
       yoyoGrid.appendChild(noResults);
       return;
@@ -1938,95 +1760,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function addFilterControls() {
-    // Remove this function as we're using the buttons in the HTML
-    // The event listeners are added in the DOMContentLoaded event
-  }
-
-  // Add event listeners for sort buttons
-  document.getElementById('sort-model-filter').addEventListener('click', () => {
-    modelSortType = modelSortType === 'alpha' ? 'quantity' : 'alpha';
-    updateSortButton(document.getElementById('sort-model-filter'), modelSortType);
-    populateModelFilter();
-    trackEvent('Engagement', 'Sort Model', modelSortType);
-  });
-
-  document.getElementById('sort-colorway-filter').addEventListener('click', () => {
-    colorwaySortType = colorwaySortType === 'alpha' ? 'quantity' : 'alpha';
-    updateSortButton(document.getElementById('sort-colorway-filter'), colorwaySortType);
-    populateColorwayFilter();
-    trackEvent('Engagement', 'Sort Colorway', colorwaySortType);
-  });
-  
-  // Add event listeners for show wishlist and show owned buttons
+  // Wishlist and Owned replace each other, and combine with the other filters
   document.getElementById('show-wishlist').addEventListener('click', () => {
     showWishlist = !showWishlist;
-    const wishlistBtn = document.getElementById('show-wishlist');
-    const ownedBtn = document.getElementById('show-owned');
-    
-    // Clear all other filters
-    searchTerm = '';
-    document.getElementById('search').value = '';
-    selectedModel = '';
-    document.getElementById('model-filter').value = '';
-    selectedColorway = '';
-    document.getElementById('colorway-filter').value = '';
-    sortDateDesc = true;
-    document.getElementById('sort-date').setAttribute('data-active', 'false');
-    
-    // If wishlist is being activated, deactivate owned
-    if (showWishlist) {
-      showOwned = false;
-      ownedBtn.classList.remove('active');
-      ownedBtn.setAttribute('data-active', 'false');
-      wishlistBtn.classList.add('active');
-      wishlistBtn.setAttribute('data-active', 'true');
-      trackEvent('Engagement', 'Filter', 'Show Wishlist');
-    } else {
-      wishlistBtn.classList.remove('active');
-      wishlistBtn.setAttribute('data-active', 'false');
-      trackEvent('Engagement', 'Filter', 'Hide Wishlist');
-    }
-    
-    currentPage = 1;
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-    displayYoyoCards();
+    showOwned = false;
+    filtersChanged();
+    trackEvent('Engagement', 'Filter', showWishlist ? 'Show Wishlist' : 'Hide Wishlist');
   });
 
   document.getElementById('show-owned').addEventListener('click', () => {
     showOwned = !showOwned;
-    const ownedBtn = document.getElementById('show-owned');
-    const wishlistBtn = document.getElementById('show-wishlist');
-    
-    // Clear all other filters
-    searchTerm = '';
-    document.getElementById('search').value = '';
-    selectedModel = '';
-    document.getElementById('model-filter').value = '';
-    selectedColorway = '';
-    document.getElementById('colorway-filter').value = '';
-    sortDateDesc = true;
-    document.getElementById('sort-date').setAttribute('data-active', 'false');
-    
-    // If owned is being activated, deactivate wishlist
-    if (showOwned) {
-      showWishlist = false;
-      wishlistBtn.classList.remove('active');
-      wishlistBtn.setAttribute('data-active', 'false');
-      ownedBtn.classList.add('active');
-      ownedBtn.setAttribute('data-active', 'true');
-      trackEvent('Engagement', 'Filter', 'Show Owned');
-    } else {
-      ownedBtn.classList.remove('active');
-      ownedBtn.setAttribute('data-active', 'false');
-      trackEvent('Engagement', 'Filter', 'Hide Owned');
-    }
-    
-    currentPage = 1;
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-    displayYoyoCards();
+    showWishlist = false;
+    filtersChanged();
+    trackEvent('Engagement', 'Filter', showOwned ? 'Show Owned' : 'Hide Owned');
   });
 
 // Add helper for smooth scroll-to-top
@@ -2035,79 +1781,16 @@ function scrollToTopSmooth() {
 }
 
   function clearAllFilters() {
-    // Reset search
     document.getElementById('search').value = '';
     searchTerm = '';
-
-    // Reset model filter
     selectedModel = '';
-    const modelFilter = document.getElementById('model-filter');
-    modelFilter.value = '';
-    modelFilter.selectedIndex = 0;
-    modelFilter.setAttribute('data-active', 'false');
-
-    // Reset colorway filter
+    selectedFamily = '';
     selectedColorway = '';
-    const colorwayFilter = document.getElementById('colorway-filter');
-    colorwayFilter.value = '';
-    colorwayFilter.selectedIndex = 0;
-    colorwayFilter.setAttribute('data-active', 'false');
-    
-    // Reset filter display flags
     showWishlist = false;
     showOwned = false;
-    
-    // Reset sort orders
-    modelSortType = 'alpha';
-    modelSortDesc = false;
-    colorwaySortType = 'alpha';
-    colorwaySortDesc = false;
     sortDateDesc = true;
-
-    // Update sort button icons
-    const modelSortButton = document.getElementById('sort-model-filter');
-    const colorwaySortButton = document.getElementById('sort-colorway-filter');
-    const dateSortButton = document.getElementById('sort-date');
-    
-    if (modelSortButton) {
-      updateSortButton(modelSortButton, 'alpha');
-    }
-    
-    if (colorwaySortButton) {
-      updateSortButton(colorwaySortButton, 'alpha');
-    }
-    
-    if (dateSortButton) {
-      dateSortButton.setAttribute('data-active', 'false');
-    }
-    
-    // Reset filter buttons
-    const wishlistBtn = document.getElementById('show-wishlist');
-    const ownedBtn = document.getElementById('show-owned');
-    
-    if (wishlistBtn) {
-      wishlistBtn.classList.remove('bg-yellow-900');
-      wishlistBtn.classList.add('bg-gray-800');
-      wishlistBtn.setAttribute('data-active', 'false');
-    }
-    
-    if (ownedBtn) {
-      ownedBtn.classList.remove('bg-blue-900');
-      ownedBtn.classList.add('bg-gray-800');
-      ownedBtn.setAttribute('data-active', 'false');
-    }
-
-    // Repopulate filters with default sorting
-    populateModelFilter();
-    populateColorwayFilter();
-
-    // Update clear filters button state
-    updateClearFiltersButton();
-    scrollToTopSmooth();
-
-    // Update display
-    currentPage = 1;
-    displayYoyoCards();
+    document.getElementById('sort-date').setAttribute('data-active', 'false');
+    filtersChanged();
   }
 
   // Add event listener for clear filters button
@@ -2117,7 +1800,6 @@ function scrollToTopSmooth() {
   });
 
   setupModalListeners();
-  addFilterControls();
 
   // Now fetch data (after Choices.js is ready)
   async function initializeApp() {

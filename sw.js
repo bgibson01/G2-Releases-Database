@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './index.html',
   './styles.css',
   './script.js',
+  './models.js',
   './specs.html',
   './specs.js',
   './config.js',
