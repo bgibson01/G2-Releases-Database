@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let linkApplied = false;
   let openSlug = null;
   let backPending = false; // Closing goes back one step, which the browser finishes a moment later
-  let openAfterBack = null;
+  let afterBack = null;
 
   function escapeHtml(text) {
     return String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -531,9 +531,9 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('popstate', () => {
     if (backPending) {
       backPending = false;
-      const next = openAfterBack;
-      openAfterBack = null;
-      if (next) openModal(next);
+      const next = afterBack;
+      afterBack = null;
+      if (next) next();
       return;
     }
     const slug = new URLSearchParams(window.location.search).get('yoyo');
@@ -776,26 +776,55 @@ document.addEventListener('DOMContentLoaded', () => {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   }
 
-  // Each dropdown lists only what the other filters leave, so every choice has results
+  // Call when the data or any filter changes
   function populateFilters() {
     modelFamilies = window.groupModels(yoyoData);
     familyOf = new Map(modelFamilies.flatMap(f => f.models.map(model => [model, f.id])));
-    populateModelFilter();
-    populateColorwayFilter();
+    updatePickerButton('model-filter', modelLabel(), 'Models', countBy(filterYoyos(yoyoData, 'model'), 'model').size);
+    updatePickerButton('colorway-filter', selectedColorway, 'Colorways',
+      countBy(filterYoyos(yoyoData, 'colorway').filter(y => y.colorway), 'colorway').size);
+    showActiveFilters();
   }
 
-  function addOption(parent, value, text) {
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = text;
-    parent.appendChild(opt);
+  function modelLabel() {
+    const family = modelFamilies.find(f => f.id === selectedFamily);
+    return family ? `All ${family.name}` : selectedModel;
   }
 
-  function addGroup(select, label) {
-    const group = document.createElement('optgroup');
-    group.label = label;
-    select.appendChild(group);
-    return group;
+  function updatePickerButton(id, selected, plural, total) {
+    const button = document.getElementById(id);
+    button.querySelector('.picker-button-label').textContent = selected || `All ${plural} (${total})`;
+    button.setAttribute('data-active', String(Boolean(selected)));
+  }
+
+  // One removable tag per filter in use
+  function showActiveFilters() {
+    const container = document.getElementById('active-filters');
+    const filters = [
+      [searchTerm && `"${searchTerm}"`, () => { searchTerm = ''; document.getElementById('search').value = ''; }],
+      [modelLabel(), () => { selectedModel = ''; selectedFamily = ''; }],
+      [selectedColorway, () => { selectedColorway = ''; }],
+      [showWishlist && 'Wishlist', () => { showWishlist = false; }],
+      [showOwned && 'Owned', () => { showOwned = false; }]
+    ].filter(([label]) => label);
+
+    container.innerHTML = '';
+    container.hidden = filters.length === 0;
+    filters.forEach(([label, remove]) => {
+      const tag = document.createElement('button');
+      tag.type = 'button';
+      tag.className = 'filter-tag';
+      tag.setAttribute('aria-label', `Remove filter: ${label}`);
+      const text = document.createElement('span');
+      text.textContent = label;
+      tag.append(text, '×');
+      tag.addEventListener('click', () => {
+        remove();
+        filtersChanged();
+        (container.querySelector('button') || document.getElementById('model-filter')).focus();
+      });
+      container.appendChild(tag);
+    });
   }
 
   function countBy(yoyos, field) {
@@ -804,52 +833,86 @@ document.addEventListener('DOMContentLoaded', () => {
     return counts;
   }
 
-  function populateModelFilter() {
-    const select = document.getElementById('model-filter');
-    const counts = countBy(filterYoyos(yoyoData, 'model'), 'model');
-    const count = model => counts.get(model) || 0;
-
-    select.innerHTML = '';
-    addOption(select, '', `All Models (${counts.size})`);
-    modelFamilies.forEach(family => {
-      const isSelected = family.id === selectedFamily;
-      const models = family.models.filter(model => count(model) || model === selectedModel);
-      const addModel = parent => model => addOption(parent, model, `${model} (${count(model)})`);
-      if (models.length < 2 && !isSelected) {
-        models.forEach(addModel(select));
-        return;
-      }
-      const group = addGroup(select, family.name);
-      const total = models.reduce((sum, model) => sum + count(model), 0);
-      addOption(group, `family:${family.id}`, `All ${family.name} (${total})`);
-      models.forEach(addModel(group));
-    });
-    select.value = selectedFamily ? `family:${selectedFamily}` : selectedModel;
-    select.setAttribute('data-active', String(Boolean(selectedModel || selectedFamily)));
+  // Small copy first, then the full photo, then the placeholder
+  function photoSources(yoyo) {
+    const full = yoyo && yoyo.image_url;
+    return full
+      ? [full.replace('assets/', 'thumbs/').replace(/\.\w+$/, '.jpg'), full, CONFIG.placeholderImage]
+      : [CONFIG.placeholderImage];
   }
 
-  function populateColorwayFilter() {
-    const select = document.getElementById('colorway-filter');
-    const available = filterYoyos(yoyoData, 'colorway');
-    const counts = countBy(available.filter(y => y.colorway), 'colorway');
-    if (selectedColorway && !counts.has(selectedColorway)) counts.set(selectedColorway, 0);
-    const colorways = [...counts.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    const addColorway = parent => colorway =>
-      addOption(parent, colorway, counts.get(colorway) === 1 ? colorway : `${colorway} (${counts.get(colorway)})`);
+  function setPhoto(image, yoyo) {
+    const sources = photoSources(yoyo);
+    image.onerror = () => {
+      if (sources.length > 0) image.src = sources.shift();
+    };
+    image.src = sources.shift();
+  }
 
-    select.innerHTML = '';
-    addOption(select, '', `All Colorways (${colorways.length})`);
-    if (available.length === yoyoData.length) {
-      // Most colorways were only made once, so list the ones that come back first
-      const repeated = colorways.filter(c => counts.get(c) > 1);
-      const oneOffs = colorways.filter(c => counts.get(c) === 1);
-      repeated.forEach(addColorway(addGroup(select, 'On several yoyos')));
-      oneOffs.forEach(addColorway(addGroup(select, 'One-offs')));
-    } else {
-      colorways.forEach(addColorway(select));
-    }
-    select.value = selectedColorway;
-    select.setAttribute('data-active', String(Boolean(selectedColorway)));
+  // The picker offers only what the other filters leave, so every choice has results
+  function getChoices(field) {
+    return field === 'model' ? modelChoices() : colorwayChoices();
+  }
+
+  // One item per value, with its newest photo. Prototypes only stand in when there is nothing else.
+  function itemsBy(field, yoyos) {
+    const groups = new Map();
+    yoyos.forEach(y => {
+      if (!groups.has(y[field])) groups.set(y[field], []);
+      groups.get(y[field]).push(y);
+    });
+    const rank = y => `${y.image_url ? 1 : 0}${y.is_prototype ? 0 : 1}${y.release_date || ''}`;
+    return new Map([...groups].map(([value, group]) => [value, {
+      value,
+      label: value,
+      count: group.length,
+      yoyo: group.reduce((best, y) => (rank(y) > rank(best) ? y : best))
+    }]));
+  }
+
+  function modelChoices() {
+    const items = itemsBy('model', filterYoyos(yoyoData, 'model'));
+    const tiles = [];
+    const searchable = [];
+    modelFamilies.forEach(family => {
+      const models = family.models.filter(model => items.has(model)).map(model => items.get(model));
+      if (models.length > 1) {
+        const all = {
+          value: `family:${family.id}`,
+          label: `All ${family.name}`,
+          count: models.reduce((sum, item) => sum + item.count, 0),
+          yoyo: models.reduce((most, item) => (item.count > most.count ? item : most)).yoyo
+        };
+        tiles.push({ ...all, label: family.name, children: [all, ...models] });
+        searchable.push(all);
+      } else {
+        tiles.push(...models);
+      }
+      searchable.push(...models);
+    });
+    return {
+      title: 'Pick a model', placeholder: 'Type to find, like "ban 18"', allLabel: 'Show all models',
+      selected: selectedFamily ? `family:${selectedFamily}` : selectedModel,
+      sections: [{ items: tiles }], searchable
+    };
+  }
+
+  function colorwayChoices() {
+    const available = filterYoyos(yoyoData, 'colorway');
+    const byName = [...itemsBy('colorway', available.filter(y => y.colorway)).values()]
+      .sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
+    const mostFirst = [...byName].sort((a, b) => b.count - a.count);
+    // Most colorways were only made once, so show the ones that come back first
+    const sections = available.length === yoyoData.length
+      ? [
+        { heading: 'On several yoyos', items: mostFirst.filter(item => item.count > 1) },
+        { heading: 'One-offs', plain: true, items: byName.filter(item => item.count === 1) }
+      ]
+      : [{ items: mostFirst }];
+    return {
+      title: 'Pick a colorway', placeholder: 'Type to find a colorway', allLabel: 'Show all colorways',
+      selected: selectedColorway, sections, searchable: mostFirst
+    };
   }
 
   function parseDate(dateString) {
@@ -973,20 +1036,36 @@ document.addEventListener('DOMContentLoaded', () => {
     filtersChanged();
   });
 
-  document.getElementById('model-filter').addEventListener('change', (e) => {
-    const { value } = e.target;
-    selectedFamily = value.startsWith('family:') ? value.slice('family:'.length) : '';
-    selectedModel = selectedFamily ? '' : value;
-    const label = e.target.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '');
-    filtersChanged();
-    if (value) trackEvent('Engagement', 'Filter Model', label);
+  const openPicker = window.createPicker({
+    getChoices,
+    setPhoto,
+    onPick(field, value, label) {
+      if (field === 'model') {
+        selectedFamily = value.startsWith('family:') ? value.slice('family:'.length) : '';
+        selectedModel = selectedFamily ? '' : value;
+      } else {
+        selectedColorway = value;
+      }
+      filtersChanged();
+      if (value) trackEvent('Engagement', field === 'model' ? 'Filter Model' : 'Filter Colorway', label);
+    }
   });
+  document.getElementById('model-filter').addEventListener('click', () => openPicker('model'));
+  document.getElementById('colorway-filter').addEventListener('click', () => openPicker('colorway'));
 
-  document.getElementById('colorway-filter').addEventListener('change', (e) => {
-    selectedColorway = e.target.value;
-    filtersChanged();
-    if (selectedColorway) trackEvent('Engagement', 'Filter Colorway', selectedColorway);
-  });
+  // From the detail view: show everything with the same model or colorway
+  function showAllLike(field, value) {
+    const show = () => {
+      if (field === 'model') selectedModel = value;
+      else selectedColorway = value;
+      filtersChanged();
+      trackEvent('Engagement', field === 'model' ? 'Filter Model' : 'Filter Colorway', value);
+    };
+    closeModal();
+    resetFilters();
+    if (backPending) afterBack = show;
+    else show();
+  }
 
   // Date sort button click handler
   document.getElementById('sort-date').addEventListener('click', function() {
@@ -1223,11 +1302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     imageSpinner.classList.add('loading-spinner');
     imageContainer.appendChild(imageSpinner);
 
-    // Small copy first, then the full photo, then the placeholder
-    const full = yoyo.image_url;
-    const sources = full
-      ? [full.replace('assets/', 'thumbs/').replace(/\.\w+$/, '.jpg'), full, CONFIG.placeholderImage]
-      : [CONFIG.placeholderImage];
+    const sources = photoSources(yoyo);
     image.onload = () => {
       imageSpinner.style.display = 'none';
     };
@@ -1431,11 +1506,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       switch (e.key) {
         case 'ArrowLeft':
-          const prevThumb = document.querySelector('.modal-thumbnail.active').previousElementSibling;
+          const prevThumb = document.querySelector('.modal-thumbnail.active')?.previousElementSibling;
           if (prevThumb) prevThumb.click();
           break;
         case 'ArrowRight':
-          const nextThumb = document.querySelector('.modal-thumbnail.active').nextElementSibling;
+          const nextThumb = document.querySelector('.modal-thumbnail.active')?.nextElementSibling;
           if (nextThumb) nextThumb.click();
           break;
       }
@@ -1527,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // history: 'push' from a click, 'replace' from a link, 'none' for Back/Forward
   function openModal(yoyo, history = 'push') {
     if (backPending && history === 'push') {
-      openAfterBack = yoyo;
+      afterBack = () => openModal(yoyo);
       return;
     }
     openSlug = yoyo.slug;
@@ -1593,8 +1668,8 @@ document.addEventListener('DOMContentLoaded', () => {
     modalDetails.innerHTML = `
       <div class="modal-details-content">
         <div class="modal-header">
-          <h2 class="modal-title">${escapeHtml(yoyo.model)}</h2>
-          <p class="modal-subtitle">${escapeHtml(yoyo.colorway)}</p>
+          <h2><button type="button" class="modal-title" title="See every ${escapeHtml(yoyo.model)}">${escapeHtml(yoyo.model)}</button></h2>
+          ${yoyo.colorway ? `<p><button type="button" class="modal-subtitle" title="See every yoyo in ${escapeHtml(yoyo.colorway)}">${escapeHtml(yoyo.colorway)}</button></p>` : ''}
         </div>
 
         <div class="modal-actions"></div>
@@ -1637,6 +1712,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
+    modalDetails.querySelector('.modal-title').addEventListener('click', () => showAllLike('model', yoyo.model));
+    const colorwayButton = modalDetails.querySelector('.modal-subtitle');
+    if (colorwayButton) colorwayButton.addEventListener('click', () => showAllLike('colorway', String(yoyo.colorway)));
 
     const modalActions = modalDetails.querySelector('.modal-actions');
     modalActions.appendChild(createMarkButtons(yoyo));
@@ -1780,7 +1858,7 @@ function scrollToTopSmooth() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-  function clearAllFilters() {
+  function resetFilters() {
     document.getElementById('search').value = '';
     searchTerm = '';
     selectedModel = '';
@@ -1790,6 +1868,10 @@ function scrollToTopSmooth() {
     showOwned = false;
     sortDateDesc = true;
     document.getElementById('sort-date').setAttribute('data-active', 'false');
+  }
+
+  function clearAllFilters() {
+    resetFilters();
     filtersChanged();
   }
 
