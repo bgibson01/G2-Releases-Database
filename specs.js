@@ -244,8 +244,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTable();
         updateHeaders();
         populateModelSelects(); // Repopulate to update disabled states
-
-        trackEvent('Specs Comparison', 'Clear Model', `Model ${modelNum}`);
       });
     });
 
@@ -260,8 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
       updateTable();
       updateHeaders();
       populateModelSelects(); // Repopulate to update disabled states
-
-      trackEvent('Specs Comparison', 'Clear All Models');
     });
   }
 
@@ -356,9 +352,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     specsTable.querySelector('tbody').innerHTML = tableHtml;
-
-    // Track successful specs load
-    trackEvent('Specs Comparison', 'Load Specs', 'Success');
   }
 
   // Track when specs fail to load

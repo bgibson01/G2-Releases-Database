@@ -134,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
   closeButton.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent event from bubbling up to install button
     confirmModal.classList.remove('hidden'); // Show the confirmation modal
-    trackEvent('Engagement', 'Dismiss Install Prompt', 'Show Confirm');
   });
 
   // Create the confirmation modal
@@ -283,7 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(INSTALL_PROMPT_DISMISSED_KEY, timestamp.toString());
       installButton.style.display = DISPLAY_NONE;
       confirmModal.classList.add('hidden');
-      trackEvent('Engagement', 'Dismiss Install Prompt', 'Remind Later');
     });
   }
 
@@ -293,7 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(INSTALL_PROMPT_DISMISSED_KEY, 'never');
       installButton.style.display = DISPLAY_NONE;
       confirmModal.classList.add('hidden');
-      trackEvent('Engagement', 'Dismiss Install Prompt', 'Never Show');
     });
   }
 
@@ -301,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelDismissBtn.addEventListener('click', () => {
       if (DEBUG_PWA) debugLog('pwa', 'Cancelled dismissal');
       confirmModal.classList.add('hidden');
-      trackEvent('Engagement', 'Dismiss Install Prompt', 'Cancelled');
     });
   }
 
@@ -396,10 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deferredPrompt.prompt();
     // Wait for the user to respond to the prompt
     deferredPrompt.userChoice.then((choiceResult) => {
-      if (choiceResult.outcome === 'accepted') {
-        trackEvent('Engagement', 'Install App', 'Accepted');
-      } else {
-        trackEvent('Engagement', 'Install App', 'Declined');
+      if (choiceResult.outcome !== 'accepted') {
         // Only store dismissal if they explicitly click "Not now" or similar
         // Clicking X on the prompt should not count as a dismissal
         if (choiceResult.outcome === 'dismissed' && choiceResult.platform === 'web') {
@@ -1077,11 +1070,23 @@ document.addEventListener('DOMContentLoaded', () => {
     displayYoyoCards(true);
   }
 
-  document.getElementById('search').addEventListener('input', debounce((e) => {
+  const searchBox = document.getElementById('search');
+  searchBox.addEventListener('input', debounce((e) => {
     searchTerm = e.target.value.toLowerCase();
     filtersChanged();
-    if (searchTerm) trackEvent('Engagement', 'Search', searchTerm, null, { search_term: searchTerm });
   }, 300));
+
+  // Record a search once it is finished, not each pause while typing: after 2 quiet seconds,
+  // or right away on Enter or leaving the box ("change")
+  let lastSearch = '';
+  function recordSearch() {
+    const term = searchBox.value.trim().toLowerCase();
+    if (!term || term === lastSearch) return;
+    lastSearch = term;
+    trackEvent('Engagement', 'Search', term, null, { search_term: term });
+  }
+  searchBox.addEventListener('input', debounce(recordSearch, 2000));
+  searchBox.addEventListener('change', recordSearch);
 
   document.getElementById('clear-search').addEventListener('click', () => {
     searchTerm = '';
@@ -1936,14 +1941,14 @@ document.addEventListener('DOMContentLoaded', () => {
     showWishlist = !showWishlist;
     showOwned = false;
     filtersChanged();
-    trackEvent('Engagement', 'Filter', showWishlist ? 'Show Wishlist' : 'Hide Wishlist');
+    if (showWishlist) trackEvent('Engagement', 'Filter', 'Show Wishlist');
   });
 
   document.getElementById('show-owned').addEventListener('click', () => {
     showOwned = !showOwned;
     showWishlist = false;
     filtersChanged();
-    trackEvent('Engagement', 'Filter', showOwned ? 'Show Owned' : 'Hide Owned');
+    if (showOwned) trackEvent('Engagement', 'Filter', 'Show Owned');
   });
 
 // Add helper for smooth scroll-to-top
@@ -1971,7 +1976,6 @@ function scrollToTopSmooth() {
   // Add event listener for clear filters button
   document.getElementById('clear-filters').addEventListener('click', () => {
     clearAllFilters();
-    trackEvent('Engagement', 'Clear Filters');
   });
 
   setupModalListeners();
@@ -1999,7 +2003,6 @@ function scrollToTopSmooth() {
     // wire click to your smooth-scroll helper
     scrollBtn.addEventListener('click', () => {
       scrollToTopSmooth();
-      trackEvent('Engagement', 'Scroll To Top');
     });
   }
 
@@ -2014,12 +2017,6 @@ function scrollToTopSmooth() {
       });
     }
   }
-
-  document.querySelectorAll('.gradient-button').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      trackEvent('Engagement', 'Footer Link Click', btn.textContent.trim());
-    });
-  });
 
   // Update scroll event listener for infinite scroll
   let isLoadingMore = false;
