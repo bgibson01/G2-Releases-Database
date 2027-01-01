@@ -30,3 +30,8 @@ __pycache__/
 
 # Pictures and lists for the owner to look over
 /review/
+
+# Kept on the owner's computer only
+/tools/
+/PLAN.md
+/CLAUDE.md
