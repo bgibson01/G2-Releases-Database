@@ -2466,6 +2466,23 @@ body.identify-page .content-scroll-area {
   font-size: 0.9375rem;
 }
 
+/* Keeps the heading clear of the fixed header after the jump */
+#identify-unknown-heading {
+  scroll-margin-top: 8rem;
+}
+
+#identify-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#identify-jump button {
+  margin-left: 0;
+}
+
+#identify-jump[hidden],
 .identify-picked[hidden] {
   display: none;
 }

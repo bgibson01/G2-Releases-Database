@@ -69,6 +69,16 @@
     describe(false);
   }
 
+  // With both kinds on the page, the second kind starts below the screen and is easy to miss
+  function showJump(unknownCount) {
+    const jump = document.getElementById('identify-jump');
+    const [text, button] = jump.children;
+    text.textContent = `${known.length + unknownCount} yoyos on this page: ${known.length} we think we know, then ${unknownCount} we can't identify.`;
+    button.textContent = `Go to the ${unknownCount} below`;
+    button.addEventListener('click', () => document.getElementById('identify-unknown-heading').scrollIntoView());
+    jump.hidden = false;
+  }
+
   function update() {
     const count = answerLines().length;
     const filled = shown.filter(isAnswered).length;
@@ -211,6 +221,7 @@
       document.getElementById('identify-known').hidden = false;
       document.getElementById('identify-unknown-heading').hidden = chosen.length === 0;
       knownList.append(...known.map(makeCard));
+      if (chosen.length > 0) showJump(chosen.length);
     }
     if (chosen.length > 0 && chosen.length < items.length) showPicked(chosen);
     else show(known.length > 0 ? chosen : items);
