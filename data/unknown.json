@@ -104,24 +104,6 @@
     ]
   },
   {
-    "id": 8,
-    "model": "Titanium Banshee",
-    "looks": "The copper one",
-    "photos": [
-      "assets/unknown/08.jpg"
-    ],
-    "photo_date": "February 2024",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": "Which Banshee is it?",
-    "colors": [
-      "#a8683c",
-      "#63391f"
-    ]
-  },
-  {
     "id": 9,
     "model": "Campaign",
     "looks": "Purple and silver",
@@ -130,10 +112,9 @@
     ],
     "photo_date": "February 2024",
     "ask": [
-      "model",
       "colorway"
     ],
-    "hint": "Which version: Easy, Normal, Heroic or Legendary?",
+    "hint": "The ring count says purple is the Easy and silver is the Legendary. What are the colorways called?",
     "colors": [
       "#8b4fc4",
       "#c3c9d1"
@@ -141,17 +122,16 @@
   },
   {
     "id": 10,
-    "model": "Campaign",
+    "model": "Campaign (Heroic)",
     "looks": "Red",
     "photos": [
       "assets/unknown/10.jpg"
     ],
     "photo_date": "July 2024",
     "ask": [
-      "model",
       "colorway"
     ],
-    "hint": "Which version: Easy, Normal, Heroic or Legendary?",
+    "hint": null,
     "colors": [
       "#d0343c",
       "#7c2026"
@@ -187,7 +167,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a Covenant?",
     "colors": [
       "#2f9a72",
       "#c85fd0"
@@ -205,7 +185,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a Covenant?",
     "colors": [
       "#8a2f86",
       "#4fa8e0"
@@ -223,7 +203,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a Banshee 18 or Banshee 22, or a custom?",
     "colors": [
       "#a82a3c",
       "#f050a8"
@@ -241,7 +221,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a custom?",
     "colors": [
       "#3f8fd6",
       "#8a4a34"
@@ -259,7 +239,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a custom?",
     "colors": [
       "#2fa39a",
       "#e0b02f"
@@ -277,7 +257,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a custom?",
     "colors": [
       "#3f9fe0",
       "#1d4f7a"
@@ -357,7 +337,7 @@
       "model",
       "colorway"
     ],
-    "hint": "Posted as \"YYE Edition\". Which model is it?",
+    "hint": "Posted as \"YYE Edition\". Is this a Marvel?",
     "colors": [
       "#5a2a5f",
       "#c9c4cf"
@@ -443,23 +423,6 @@
       "assets/unknown/44.jpg"
     ],
     "photo_date": "June 2024"
-  },
-  {
-    "id": 55,
-    "model": "Albatross",
-    "looks": "Blue with red and cream splash",
-    "photos": [
-      "assets/unknown/55.jpg"
-    ],
-    "photo_date": "April 2026",
-    "ask": [
-      "colorway"
-    ],
-    "hint": "Could this be Freedom?",
-    "colors": [
-      "#2f6fc0",
-      "#d83a45"
-    ]
   },
   {
     "id": 59,
@@ -555,108 +518,6 @@
     "link_only": true
   },
   {
-    "id": 64,
-    "model": "Brass Allegiance",
-    "looks": "Silver",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/64.jpg"
-    ],
-    "photo_date": "December 2026",
-    "hint": null,
-    "colors": [
-      "#cb6e26",
-      "#b5c700"
-    ],
-    "link_only": true
-  },
-  {
-    "id": 65,
-    "model": null,
-    "looks": "White, purple and orange camo",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/65.jpg"
-    ],
-    "photo_date": "August 2025",
-    "hint": null,
-    "colors": [
-      "#9e3fbd",
-      "#f77200"
-    ],
-    "link_only": true
-  },
-  {
-    "id": 67,
-    "model": "AL7 Banshee 18",
-    "colorway": "Clear",
-    "photos": [
-      "assets/unknown/67.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": "Your post said 7068. Is this the AL7 (7075) version?",
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 68,
-    "model": "Ti Hawk",
-    "colorway": "Blasted",
-    "photos": [
-      "assets/unknown/68.jpg"
-    ],
-    "photo_date": "October 2024",
-    "hint": "Is this a raw blasted Ti Hawk, or a prototype?",
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 70,
-    "model": null,
-    "looks": "Silver with red and blue splash",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/70.jpg",
-      "assets/unknown/70_2.jpg"
-    ],
-    "photo_date": "February 2025",
-    "hint": "Posted as \"Shield\". Which model is it?",
-    "colors": [
-      "#ca2a39",
-      "#822b2e"
-    ]
-  },
-  {
-    "id": 71,
-    "model": null,
-    "looks": "Yellow and purple camo with black splash",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/71.jpg"
-    ],
-    "photo_date": "October 2024",
-    "hint": null,
-    "colors": [
-      "#dad455",
-      "#7f76c7"
-    ]
-  },
-  {
     "id": 72,
     "model": null,
     "looks": "Red, white and blue swirl",
@@ -668,7 +529,7 @@
       "assets/unknown/72.jpg"
     ],
     "photo_date": "November 2024",
-    "hint": "Posted as \"Alternate Freedom Swirl\". Which model is it?",
+    "hint": "Posted as \"Alternate Freedom Swirl\". Is this a Pelican 19?",
     "colors": [
       "#b8283a",
       "#3f6f9a"
@@ -704,7 +565,7 @@
       "assets/unknown/74.jpg"
     ],
     "photo_date": "November 2024",
-    "hint": "Is this the same as your Encore, #75?",
+    "hint": "Is this the same as the Encore, #75?",
     "colors": [
       "#e07a1f",
       "#d8c02a"
@@ -740,27 +601,10 @@
       "assets/unknown/76.jpg"
     ],
     "photo_date": "May 2024",
-    "hint": null,
+    "hint": "Could this be an AfterLife, or a custom?",
     "colors": [
       "#2fae5a",
       "#a04fc0"
-    ]
-  },
-  {
-    "id": 79,
-    "model": "Triton",
-    "looks": "Purple with yellow splash, engraved",
-    "photos": [
-      "assets/unknown/79.jpg"
-    ],
-    "photo_date": "May 2024",
-    "ask": [
-      "colorway"
-    ],
-    "hint": null,
-    "colors": [
-      "#9a4f9c",
-      "#d6e02e"
     ]
   },
   {
@@ -781,40 +625,6 @@
     ]
   },
   {
-    "id": 81,
-    "model": "Aftershock",
-    "looks": "Black with blue and silver splash",
-    "photos": [
-      "assets/unknown/81.jpg"
-    ],
-    "photo_date": "December 2023",
-    "ask": [
-      "colorway"
-    ],
-    "hint": null,
-    "colors": [
-      "#2f78d0",
-      "#c3c9d1"
-    ]
-  },
-  {
-    "id": 82,
-    "model": "Covenant",
-    "looks": "Purple with teal splash",
-    "photos": [
-      "assets/unknown/82.jpg"
-    ],
-    "photo_date": "May 2024",
-    "ask": [
-      "colorway"
-    ],
-    "hint": "Is this Plasmaberries, or a darker version of it?",
-    "colors": [
-      "#8a3fa8",
-      "#2fb0c9"
-    ]
-  },
-  {
     "id": 83,
     "model": "Banshee",
     "looks": "Black with pink and blue speckle",
@@ -829,131 +639,6 @@
     "colors": [
       "#d8408f",
       "#4f6fb0"
-    ]
-  },
-  {
-    "id": 84,
-    "model": "Nessie",
-    "looks": "Silver with green and yellow splash",
-    "photos": [
-      "assets/unknown/84.jpg"
-    ],
-    "photo_date": "December 2024",
-    "ask": [
-      "colorway"
-    ],
-    "hint": "Could this be Loco Leprechaun?",
-    "colors": [
-      "#5fae4a",
-      "#e0a52e"
-    ]
-  },
-  {
-    "id": 85,
-    "model": null,
-    "looks": "Green prototype with steel rims",
-    "photos": [
-      "assets/unknown/85.jpg",
-      "assets/unknown/85_2.jpg"
-    ],
-    "photo_date": "August 2024",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": "The label says 6061-SS, August 2024, limited to 25.",
-    "colors": [
-      "#1f8a63",
-      "#c3c9d1"
-    ]
-  },
-  {
-    "id": 86,
-    "model": null,
-    "looks": "Green with purple splash",
-    "photos": [
-      "assets/unknown/86.jpg"
-    ],
-    "photo_date": "November 2024",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": null,
-    "colors": [
-      "#5f9a3f",
-      "#9a4fd0"
-    ]
-  },
-  {
-    "id": 89,
-    "model": null,
-    "looks": "Navy with teal splash and gold speckle",
-    "photos": [
-      "assets/unknown/89.jpg"
-    ],
-    "photo_date": "December 2025",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": "Is this a G2?",
-    "colors": [
-      "#2f6f9a",
-      "#4fc9a8"
-    ]
-  },
-  {
-    "id": 91,
-    "model": "Aftershock",
-    "looks": "Silver with blue, purple and pink splash",
-    "photos": [
-      "assets/unknown/91.jpg"
-    ],
-    "photo_date": "July 2026",
-    "ask": [
-      "colorway"
-    ],
-    "hint": "Could this be Unicorn Splatter?",
-    "colors": [
-      "#3f5fc0",
-      "#c04f9a"
-    ]
-  },
-  {
-    "id": 92,
-    "model": "Encore",
-    "looks": "Teal with pink splash",
-    "photos": [
-      "assets/unknown/92.jpg",
-      "assets/unknown/92_2.jpg"
-    ],
-    "photo_date": "October 2023",
-    "ask": [
-      "colorway"
-    ],
-    "hint": null,
-    "colors": [
-      "#1f9ac0",
-      "#d06fc0"
-    ]
-  },
-  {
-    "id": 96,
-    "model": null,
-    "looks": "Navy and black with pink splash",
-    "photos": [
-      "assets/unknown/96.jpg"
-    ],
-    "photo_date": "December 2023",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": null,
-    "colors": [
-      "#2f4f8f",
-      "#e87f95"
     ]
   },
   {
@@ -1026,63 +711,10 @@
     ]
   },
   {
-    "id": 113,
-    "model": null,
-    "looks": "Blue and purple with orange and gold swirl",
-    "photos": [
-      "assets/unknown/113.jpg"
-    ],
-    "photo_date": "February 2026",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": "Could this be a Warthog?",
-    "colors": [
-      "#4a48b8",
-      "#e0a03a"
-    ]
-  },
-  {
-    "id": 136,
-    "model": "AL7 Reaper",
-    "looks": "Green galaxy",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/136.jpg"
-    ],
-    "photo_date": "October 2024",
-    "hint": null,
-    "colors": [
-      "#268742",
-      "#005e24"
-    ]
-  },
-  {
-    "id": 137,
-    "model": "Wraith",
-    "looks": "Green galaxy, silver rims",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/137.jpg"
-    ],
-    "photo_date": "October 2024",
-    "hint": null,
-    "colors": [
-      "#319841",
-      "#15846d"
-    ]
-  },
-  {
     "id": 138,
-    "model": null,
+    "model": "Encore",
     "looks": "Green with blue splash",
     "ask": [
-      "model",
       "colorway"
     ],
     "photos": [
@@ -1097,10 +729,9 @@
   },
   {
     "id": 139,
-    "model": null,
+    "model": "Reaper",
     "looks": "Blue and white wash",
     "ask": [
-      "model",
       "colorway"
     ],
     "photos": [
@@ -1114,22 +745,8 @@
     ]
   },
   {
-    "id": 140,
-    "model": "Jackal",
-    "colorway": "Gold",
-    "photos": [
-      "assets/unknown/140.jpg"
-    ],
-    "photo_date": "February 2026",
-    "hint": "Is this a prototype?",
-    "colors": [
-      "#c08202",
-      "#724000"
-    ]
-  },
-  {
     "id": 141,
-    "model": "Construct",
+    "model": "Mongoose 1.5",
     "looks": "Purple, blue and orange speckle",
     "ask": [
       "colorway"
@@ -1142,24 +759,6 @@
     "colors": [
       "#c74cb9",
       "#8e5ee8"
-    ]
-  },
-  {
-    "id": 146,
-    "model": null,
-    "looks": "Silver with blue swirl",
-    "photos": [
-      "assets/unknown/146.jpg"
-    ],
-    "photo_date": "March 2026",
-    "ask": [
-      "model",
-      "colorway"
-    ],
-    "hint": "Could this be a Wolf, Icebreaker?",
-    "colors": [
-      "#3f78b8",
-      "#c3c9d1"
     ]
   },
   {
@@ -1192,167 +791,6 @@
     "colors": [
       "#189e28",
       "#066ee6"
-    ]
-  },
-  {
-    "id": 177,
-    "model": "Triton",
-    "colorway": "Poison Arrow",
-    "photos": [
-      "assets/unknown/177.jpg",
-      "assets/unknown/177_2.jpg"
-    ],
-    "photo_date": "February 2026",
-    "hint": null,
-    "colors": [
-      "#c9ae4f",
-      "#5f6f80"
-    ]
-  },
-  {
-    "id": 178,
-    "model": "Triton",
-    "colorway": "Lava Lamp",
-    "photos": [
-      "assets/unknown/178.jpg",
-      "assets/unknown/178_2.jpg"
-    ],
-    "photo_date": "November 2026",
-    "hint": null,
-    "colors": [
-      "#d6b53a",
-      "#e08a2e"
-    ]
-  },
-  {
-    "id": 179,
-    "model": "Mongoose",
-    "colorway": "Mystic Shard",
-    "photos": [
-      "assets/unknown/179.jpg"
-    ],
-    "photo_date": "April 2025",
-    "hint": "Your post called it Midnight's Sky. Which is right?",
-    "colors": [
-      "#8a4fd0",
-      "#4fb0e8"
-    ]
-  },
-  {
-    "id": 180,
-    "model": "Aftershock",
-    "colorway": "Maelstrom Swirl",
-    "photos": [
-      "assets/unknown/180.jpg",
-      "assets/unknown/180_2.jpg"
-    ],
-    "photo_date": "April 2025",
-    "hint": "Maelstrom Swirl came in AL6 and AL7. Which is this?",
-    "colors": [
-      "#1fa0b8",
-      "#8fb03a"
-    ]
-  },
-  {
-    "id": 181,
-    "model": "Aftershock",
-    "colorway": "Groovy Gobstopper Swirl",
-    "photos": [
-      "assets/unknown/181.jpg",
-      "assets/unknown/181_2.jpg"
-    ],
-    "photo_date": "December 2026",
-    "hint": null,
-    "colors": [
-      "#d9b53a",
-      "#2f9ad0"
-    ]
-  },
-  {
-    "id": 182,
-    "model": "Warthog",
-    "colorway": "Thrower's Swirl",
-    "photos": [
-      "assets/unknown/182.jpg",
-      "assets/unknown/182_2.jpg"
-    ],
-    "photo_date": "November 2024",
-    "hint": null,
-    "colors": [
-      "#2f8fd0",
-      "#e8a52e"
-    ]
-  },
-  {
-    "id": 183,
-    "model": "Wolf",
-    "colorway": "Gravel Road",
-    "photos": [
-      "assets/unknown/183.jpg",
-      "assets/unknown/183_2.jpg"
-    ],
-    "photo_date": "November 2024",
-    "hint": null,
-    "colors": [
-      "#8f8f98",
-      "#5f5f66"
-    ]
-  },
-  {
-    "id": 184,
-    "model": "Wolf",
-    "colorway": "Warpath Swirl",
-    "photos": [
-      "assets/unknown/184.jpg",
-      "assets/unknown/184_2.jpg"
-    ],
-    "photo_date": "December 2025",
-    "hint": null,
-    "colors": [
-      "#c83a45",
-      "#c9c4b8"
-    ]
-  },
-  {
-    "id": 185,
-    "model": "Encore",
-    "colorway": "Peppermint Punchline",
-    "photos": [
-      "assets/unknown/185.jpg"
-    ],
-    "photo_date": "October 2023",
-    "hint": null,
-    "colors": [
-      "#d8303a",
-      "#e8e4dc"
-    ]
-  },
-  {
-    "id": 186,
-    "model": "Scorpion",
-    "colorway": "Prototype V1",
-    "photos": [
-      "assets/unknown/186.jpg"
-    ],
-    "photo_date": "April 2024",
-    "hint": null,
-    "colors": [
-      "#9a948a",
-      "#6f6f76"
-    ]
-  },
-  {
-    "id": 187,
-    "model": "Banshee",
-    "colorway": "Unicorn Splatter",
-    "photos": [
-      "assets/unknown/187.jpg"
-    ],
-    "photo_date": "July 2026",
-    "hint": null,
-    "colors": [
-      "#5a5fc0",
-      "#2fa8a8"
     ]
   },
   {
@@ -1426,384 +864,9 @@
     ]
   },
   {
-    "id": 193,
-    "model": "AL7 Wraith",
-    "colorway": "Unicorn Storm",
-    "photos": [
-      "assets/unknown/193.jpg"
-    ],
-    "photo_date": "December 2025",
-    "hint": null,
-    "colors": [
-      "#b86fd8",
-      "#4fa8c8"
-    ]
-  },
-  {
-    "id": 194,
-    "model": "Mongoose SS",
-    "colorway": "Unicorn Fade",
-    "photos": [
-      "assets/unknown/194.jpg"
-    ],
-    "photo_date": "October 2026",
-    "hint": null,
-    "colors": [
-      "#e85fa8",
-      "#3f8fd0"
-    ]
-  },
-  {
-    "id": 195,
-    "model": "Loadout SR",
-    "colorway": "Island Bliss",
-    "photos": [
-      "assets/unknown/195.jpg"
-    ],
-    "photo_date": "August 2025",
-    "hint": null,
-    "colors": [
-      "#1fb8a8",
-      "#2f4fb8"
-    ]
-  },
-  {
-    "id": 196,
-    "model": "Ti Pelican 2",
-    "colorway": "Violet Relic",
-    "photos": [
-      "assets/unknown/196.jpg"
-    ],
-    "photo_date": "May 2026",
-    "hint": null,
-    "colors": [
-      "#8a5fb8",
-      "#d8803a"
-    ]
-  },
-  {
-    "id": 197,
-    "model": "Banshee T52",
-    "colorway": "Golden Goose",
-    "photos": [
-      "assets/unknown/197.jpg"
-    ],
-    "photo_date": "September 2026",
-    "hint": null,
-    "colors": [
-      "#e8a52a",
-      "#f0d88a"
-    ]
-  },
-  {
-    "id": 198,
-    "model": "Brass Allegiance",
-    "colorway": "Black",
-    "photos": [
-      "assets/unknown/198.jpg"
-    ],
-    "photo_date": "May 2026",
-    "hint": null,
-    "colors": [
-      "#c0a070",
-      "#6f6f76"
-    ]
-  },
-  {
-    "id": 199,
-    "model": "Loadout 2",
-    "colorway": "Fire Storm",
-    "photos": [
-      "assets/unknown/199.jpg"
-    ],
-    "photo_date": "January 2026",
-    "hint": null,
-    "colors": [
-      "#e8402a",
-      "#e8a52e"
-    ]
-  },
-  {
-    "id": 200,
-    "model": "AL7 Brass Herdsman",
-    "colorway": "Rainbow Galaxy",
-    "photos": [
-      "assets/unknown/200.jpg"
-    ],
-    "photo_date": "December 2026",
-    "hint": null,
-    "colors": [
-      "#5f67bf",
-      "#cc5772"
-    ]
-  },
-  {
-    "id": 201,
-    "model": "Luna",
-    "colorway": "Smoke",
-    "photos": [
-      "assets/unknown/201.jpg",
-      "assets/unknown/201_2.jpg"
-    ],
-    "photo_date": "October 2025",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 202,
-    "model": "Triton",
-    "colorway": "Freedom",
-    "photos": [
-      "assets/unknown/202.jpg"
-    ],
-    "photo_date": "February 2025",
-    "hint": null,
-    "colors": [
-      "#df3c3e",
-      "#4484b5"
-    ]
-  },
-  {
-    "id": 203,
-    "model": "Banshee T52",
-    "colorway": "Golden Goose",
-    "photos": [
-      "assets/unknown/203.jpg"
-    ],
-    "photo_date": "August 2026",
-    "hint": null,
-    "colors": [
-      "#ca6e00",
-      "#793900"
-    ]
-  },
-  {
-    "id": 204,
-    "model": "Construct",
-    "colorway": "Confetti",
-    "photos": [
-      "assets/unknown/204.jpg",
-      "assets/unknown/204_2.jpg"
-    ],
-    "photo_date": "September 2026",
-    "hint": null,
-    "colors": [
-      "#c8940c",
-      "#c0563a"
-    ]
-  },
-  {
-    "id": 205,
-    "model": "Ti Covenant",
-    "looks": "Plain titanium",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/205.jpg"
-    ],
-    "photo_date": "August 2026",
-    "hint": null,
-    "colors": [
-      "#c2984e",
-      "#6b4400"
-    ]
-  },
-  {
-    "id": 206,
-    "model": "Razorback",
-    "colorway": "Prototype V2",
-    "photos": [
-      "assets/unknown/206.jpg"
-    ],
-    "photo_date": "December 2026",
-    "hint": null,
-    "colors": [
-      "#5c6daf",
-      "#3a4786"
-    ]
-  },
-  {
-    "id": 207,
-    "model": "Construct",
-    "colorway": "Off-Road",
-    "photos": [
-      "assets/unknown/207.jpg",
-      "assets/unknown/207_2.jpg"
-    ],
-    "photo_date": "September 2026",
-    "hint": null,
-    "colors": [
-      "#ac524d",
-      "#822c2a"
-    ]
-  },
-  {
-    "id": 208,
-    "model": "Council",
-    "colorway": "Rainbow Galaxy",
-    "photos": [
-      "assets/unknown/208.jpg",
-      "assets/unknown/208_2.jpg"
-    ],
-    "photo_date": "July 2026",
-    "hint": null,
-    "colors": [
-      "#5568c8",
-      "#cb2453"
-    ]
-  },
-  {
-    "id": 209,
-    "model": "Decade",
-    "colorway": "Rainbow Galaxy",
-    "photos": [
-      "assets/unknown/209.jpg",
-      "assets/unknown/209_2.jpg"
-    ],
-    "photo_date": "March 2023",
-    "hint": null,
-    "colors": [
-      "#476dc2",
-      "#007cab"
-    ]
-  },
-  {
-    "id": 210,
-    "model": "Loadout SR",
-    "colorway": "Smoke",
-    "photos": [
-      "assets/unknown/210.jpg",
-      "assets/unknown/210_2.jpg"
-    ],
-    "photo_date": "August 2025",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 211,
-    "model": "AL7 Respawn",
-    "colorway": "Unicorn Storm",
-    "photos": [
-      "assets/unknown/211.jpg"
-    ],
-    "photo_date": "February 2024",
-    "hint": null,
-    "colors": [
-      "#c641a6",
-      "#7f4fd2"
-    ]
-  },
-  {
-    "id": 212,
-    "model": "Mini Covenant",
-    "colorway": "Rainbow Galaxy",
-    "photos": [
-      "assets/unknown/212.jpg",
-      "assets/unknown/212_2.jpg"
-    ],
-    "photo_date": "January 2023",
-    "hint": null,
-    "colors": [
-      "#4670ba",
-      "#ac4f60"
-    ]
-  },
-  {
-    "id": 213,
-    "model": "Mini Banshee",
-    "colorway": "Rainbow Galaxy",
-    "photos": [
-      "assets/unknown/213.jpg",
-      "assets/unknown/213_2.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#4170be",
-      "#ba4449"
-    ]
-  },
-  {
-    "id": 214,
-    "model": "Carbine",
-    "colorway": "Rainbow Ano Tester",
-    "photos": [
-      "assets/unknown/214.jpg"
-    ],
-    "photo_date": "January 2023",
-    "hint": null,
-    "colors": [
-      "#6665bc",
-      "#a75b1b"
-    ]
-  },
-  {
-    "id": 215,
-    "model": "Mongoose 1.5",
-    "colorway": "Ano Tester #1",
-    "photos": [
-      "assets/unknown/215.jpg"
-    ],
-    "photo_date": "September 2025",
-    "hint": null,
-    "colors": [
-      "#cc3c95",
-      "#9842c3"
-    ]
-  },
-  {
-    "id": 216,
-    "model": "Pilgrim",
-    "colorway": "Ano Tester",
-    "photos": [
-      "assets/unknown/216.jpg"
-    ],
-    "photo_date": "April 2023",
-    "hint": null,
-    "colors": [
-      "#0f7da1",
-      "#005679"
-    ]
-  },
-  {
-    "id": 217,
-    "model": "Workhorse",
-    "colorway": "Prototype V2, light blue",
-    "photos": [
-      "assets/unknown/217.jpg"
-    ],
-    "photo_date": "August 2024",
-    "hint": null,
-    "colors": [
-      "#5481c0",
-      "#214d87"
-    ]
-  },
-  {
-    "id": 218,
-    "model": "Razorback",
-    "colorway": "Prototype V1",
-    "photos": [
-      "assets/unknown/218.jpg"
-    ],
-    "photo_date": "June 2026",
-    "hint": null,
-    "colors": [
-      "#4574aa",
-      "#1f4e82"
-    ]
-  },
-  {
     "id": 219,
     "model": "Brass Allegiance",
-    "colorway": "Black",
+    "colorway": "Blacksmith",
     "photos": [
       "assets/unknown/219.jpg"
     ],
@@ -1812,48 +875,6 @@
     "colors": [
       "#d9a655",
       "#2183a5"
-    ]
-  },
-  {
-    "id": 220,
-    "model": "Nessie 24",
-    "colorway": "Unicorn Fade",
-    "photos": [
-      "assets/unknown/220.jpg"
-    ],
-    "photo_date": "April 2025",
-    "hint": null,
-    "colors": [
-      "#c54ebe",
-      "#4b6dc1"
-    ]
-  },
-  {
-    "id": 221,
-    "model": "Brass Allegiance",
-    "colorway": "Black",
-    "photos": [
-      "assets/unknown/221.jpg"
-    ],
-    "photo_date": "November 2026",
-    "hint": null,
-    "colors": [
-      "#5570ac",
-      "#324a83"
-    ]
-  },
-  {
-    "id": 222,
-    "model": "Herdsman",
-    "colorway": "Raw prototype 2",
-    "photos": [
-      "assets/unknown/222.jpg"
-    ],
-    "photo_date": "May 2025",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
     ]
   },
   {
@@ -1898,195 +919,12 @@
       "assets/unknown/225.jpg"
     ],
     "photo_date": "January 2023",
-    "hint": "Could this be a Warthog?",
+    "hint": "Could this be a Hawk, Thrower's Swirl?",
     "colors": [
       "#476dc4",
       "#ac8a1f"
     ],
     "link_only": true
-  },
-  {
-    "id": 226,
-    "model": "AL7 Carbine",
-    "colorway": "Berry Storm",
-    "photos": [
-      "assets/unknown/226.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#b64466",
-      "#802a44"
-    ]
-  },
-  {
-    "id": 227,
-    "model": "Luna",
-    "colorway": "Pacific Storm",
-    "photos": [
-      "assets/unknown/227.jpg",
-      "assets/unknown/227_2.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#426cc9",
-      "#2a498e"
-    ]
-  },
-  {
-    "id": 228,
-    "model": "Arbiter X",
-    "colorway": "Blackout",
-    "photos": [
-      "assets/unknown/228.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 229,
-    "model": "GBP",
-    "colorway": "Plum",
-    "photos": [
-      "assets/unknown/229.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#835cad",
-      "#5c3881"
-    ]
-  },
-  {
-    "id": 230,
-    "model": "Warthog",
-    "colorway": "Interstellar",
-    "photos": [
-      "assets/unknown/230.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 231,
-    "model": "Campaign (Normal)",
-    "colorway": "Strawberry Fade",
-    "photos": [
-      "assets/unknown/231.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c53246",
-      "#a9607c"
-    ]
-  },
-  {
-    "id": 232,
-    "model": "Campaign (Easy)",
-    "colorway": "Pacific Fade",
-    "photos": [
-      "assets/unknown/232.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#4368d5",
-      "#2f488e"
-    ]
-  },
-  {
-    "id": 233,
-    "model": "Campaign (Legendary)",
-    "colorway": "Pacific Fade",
-    "photos": [
-      "assets/unknown/233.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#396ad6",
-      "#29498e"
-    ]
-  },
-  {
-    "id": 234,
-    "model": "Mini Covenant",
-    "colorway": "Blackout",
-    "photos": [
-      "assets/unknown/234.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
-  },
-  {
-    "id": 235,
-    "model": "Marvel",
-    "colorway": "Freedom",
-    "photos": [
-      "assets/unknown/235.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c03d43",
-      "#3872bd"
-    ]
-  },
-  {
-    "id": 236,
-    "model": "Valhalla",
-    "colorway": "Fireball",
-    "photos": [
-      "assets/unknown/236.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#e39c50",
-      "#e37548"
-    ]
-  },
-  {
-    "id": 237,
-    "model": "Luna",
-    "colorway": "Fireball",
-    "photos": [
-      "assets/unknown/237.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": null,
-    "colors": [
-      "#c99924",
-      "#ae571b"
-    ]
-  },
-  {
-    "id": 238,
-    "model": "Ti Hawk",
-    "colorway": "Blasted",
-    "photos": [
-      "assets/unknown/238.jpg"
-    ],
-    "photo_date": "June 2023",
-    "hint": "Is this a raw blasted Ti Hawk, or a prototype?",
-    "colors": [
-      "#c3c9d1",
-      "#767d87"
-    ]
   },
   {
     "id": 239,

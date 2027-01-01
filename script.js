@@ -632,6 +632,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  // When a release joined the database. Written as 04-21-2025 00:01 AM or 1-1-27 06:12 PM.
+  function addedAt(yoyo) {
+    const parts = /^(\d+)-(\d+)-(\d+) (\d+):(\d+) (AM|PM)$/.exec(yoyo.created_at || '');
+    if (!parts) return 0;
+    const [month, day, year, hour, minute] = parts.slice(1, 6).map(Number);
+    return Date.UTC(year % 100 + 2000, month - 1, day, hour % 12 + (parts[6] === 'PM' ? 12 : 0), minute);
+  }
+
   function parseDate(dateString) {
     if (!dateString) return new Date(0);
     
@@ -701,7 +709,8 @@ document.addEventListener('DOMContentLoaded', () => {
         modelText.includes(term) ||
         colorwayText.includes(term) ||
         typeText.includes(term) ||
-        descriptionText.includes(term)
+        descriptionText.includes(term) ||
+        (yoyo.is_custom && term === 'custom')
       );
     });
   }
@@ -897,6 +906,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const size = y => specsByModel.get(y.model)?.[field] ?? null;
       filtered.sort((a, b) => (size(a) === null) - (size(b) === null)
         || direction * (size(a) - size(b)) || byNewest(a, b));
+    } else if (sortBy === 'added') {
+      filtered.sort((a, b) => addedAt(b) - addedAt(a) || byNewest(a, b));
     } else {
       filtered.sort(sortBy === 'oldest' ? (a, b) => byNewest(b, a) : byNewest);
     }
@@ -1129,7 +1140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       content.appendChild(cardDesc);
     }
 
-    const tags = [yoyo.is_prototype && 'Prototype', yoyo.is_glitch && 'Glitch'].filter(Boolean);
+    const tags = [yoyo.is_prototype && 'Prototype', yoyo.is_glitch && 'Glitch', yoyo.is_custom && 'Custom'].filter(Boolean);
     if (tags.length > 0) {
       const tagRow = document.createElement('div');
       tagRow.classList.add('card-tags');
@@ -1449,6 +1460,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="modal-actions"></div>
 
         <div class="modal-info">
+          ${yoyo.is_custom ? `
+            <p class="modal-info-row">
+              <span class="modal-label">Custom:</span>
+              <span class="modal-value">Not a G2 colorway</span>
+            </p>
+          ` : ''}
           ${yoyo.release_date && formatDate(yoyo.release_date) !== 'Unknown' ? `
             <p class="modal-info-row">
               <span class="modal-label">Released:</span>

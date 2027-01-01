@@ -13,7 +13,7 @@ window.SizeFilter = (function () {
 
   // [value, words] for each direction. The value is what goes in links: ?sort=wid-desc
   const SORTS = [
-    { name: 'Date', options: [['newest', 'Newest first'], ['oldest', 'Oldest first']] },
+    { name: 'Date', options: [['newest', 'Newest first'], ['oldest', 'Oldest first'], ['added', 'Recently added']] },
     { name: 'Diameter', options: [['dia-desc', 'Largest first'], ['dia-asc', 'Smallest first']] },
     { name: 'Width', options: [['wid-desc', 'Widest first'], ['wid-asc', 'Narrowest first']] },
     { name: 'Weight', options: [['wt-desc', 'Heaviest first'], ['wt-asc', 'Lightest first']] }
