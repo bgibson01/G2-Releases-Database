@@ -21,7 +21,7 @@
     "sort_key": "wolf_0",
     "model": "Wolf",
     "colorway": "Snozberries Swirl",
-    "release_date": "2017-03-17",
+    "release_date": "2017-03-14",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/wolf/wolf_snozberries-swirl.jpg",
@@ -31,7 +31,7 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "5-14-25 08:21 AM",
-    "last_modified": "5-14-25 08:22 AM"
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "wolf_berries-and-cream",
@@ -1330,7 +1330,7 @@
     "sort_key": "banshee 18_0",
     "model": "Banshee 18",
     "colorway": "Cobalt",
-    "release_date": "2018-08-03",
+    "release_date": "2018-09-03",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/banshee-18/banshee-18_cobalt.jpg",
@@ -1340,7 +1340,7 @@
     "is_glitch": false,
     "og_caption": "Cobalt Banshee 2018 - Some now and some 8/3/18 - 1pm edt #g2yoyos #g2banshee #g2drop #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "brass-elite-18_island-cove",
@@ -1568,7 +1568,7 @@
     "sort_key": "big boi 430_0",
     "model": "Big Boi 430",
     "colorway": "Sunrise Grind",
-    "release_date": "2018-09-13",
+    "release_date": "2018-09-18",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/big-boi-430/big-boi-430_sunrise-grind.jpg",
@@ -1578,7 +1578,7 @@
     "is_glitch": false,
     "og_caption": "Sunrise Grind Big Boi 430 - first half available now in the G2 Store - #g2yoyos #g2bigboi #g2drop #todaysthrow (Yes this is the final Big Boi ever)",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "elite-18_red-vs-blue-with-iridescent-rings",
@@ -2452,7 +2452,7 @@
     "sort_key": "life_0",
     "model": "Life",
     "colorway": "Arkham",
-    "release_date": "2019-04-12",
+    "release_date": "2020-10-13",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/life/life_arkham.jpg",
@@ -2462,7 +2462,7 @@
     "is_glitch": false,
     "og_caption": "Life - Arkham - Tuesday 10/13/20 8pm eastern in the G2 Store. #g2yoyos #g2life #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": "5-14-25 05:30 PM"
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "life_berries-and-cream",
@@ -3115,7 +3115,7 @@
     "sort_key": "banshee_al7/ss",
     "model": "AL7 Banshee SS",
     "colorway": "Gold on Gold",
-    "release_date": "2020-01-02",
+    "release_date": "2021-01-02",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/al7-banshee-ss/al7-banshee-ss_gold-on-gold.jpg",
@@ -3125,7 +3125,7 @@
     "is_glitch": false,
     "og_caption": "AL7 Banshee SS - Gold on Gold. 1/2/20 Live now in the G2 Store. #g2yoyos #g2banshee #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "reaper_cold-brew",
@@ -3217,7 +3217,7 @@
     "sort_key": "banshee_ss",
     "model": "Banshee SS",
     "colorway": "Sunset",
-    "release_date": "2020-02-27",
+    "release_date": "2020-02-28",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/banshee-ss/banshee-ss_sunset.jpg",
@@ -3227,7 +3227,7 @@
     "is_glitch": false,
     "og_caption": "Sunset Banshee SS - Friday 2/27/20 8pm est in the G2 Store #g2yoyos #g2bansheeSS #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "banshee-ss_bap",
@@ -7467,7 +7467,7 @@
     "sort_key": "grunt_0",
     "model": "Grunt",
     "colorway": "Arkham Speckle",
-    "release_date": "2024-02-11",
+    "release_date": "2024-02-10",
     "type": "Patreon Monthly Shipment",
     "quantity": 26,
     "image_url": "assets/grunt/grunt_arkham-speckle.jpg",
@@ -7477,14 +7477,14 @@
     "is_glitch": false,
     "og_caption": "Arkham Speckle Grunt - Patreon Shipment for monthly subscription members. Extras were released there as well. 26 passed QC. #g2yoyos #g2grunt #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "grunt_crimson-glacier",
     "sort_key": "grunt_0",
     "model": "Grunt",
     "colorway": "Crimson Glacier",
-    "release_date": "2024-02-13",
+    "release_date": "2024-02-10",
     "type": "Patreon Lottery",
     "quantity": 14,
     "image_url": "assets/grunt/grunt_crimson-glacier.jpg",
@@ -7494,14 +7494,14 @@
     "is_glitch": false,
     "og_caption": "Crimson Glacier Grunt - patreon lottery release - 14 passed QC #g2grunt #g2yoyos #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "grunt_shadowstone",
     "sort_key": "grunt_0",
     "model": "Grunt",
     "colorway": "Shadowstone",
-    "release_date": "2024-02-15",
+    "release_date": "2024-02-10",
     "type": "Patreon Monthly Shipment",
     "quantity": 27,
     "image_url": "assets/grunt/grunt_shadowstone.jpg",
@@ -7511,7 +7511,7 @@
     "is_glitch": false,
     "og_caption": "Shadowstone Grunt - Patreon Shipment for monthly subscription and extras were listed there. 27 passed QC. #g2yoyos #g2grunt #todaysthrow",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "grunt_caribbean-sea",
@@ -7569,7 +7569,7 @@
     "sort_key": "afterlife_al7",
     "model": "AL7 AfterLife",
     "colorway": "Arctic Combat",
-    "release_date": "2024-03-12",
+    "release_date": "2024-03-03",
     "type": "Patreon Monthly Shipment",
     "quantity": 30,
     "image_url": "assets/al7-afterlife/al7-afterlife_arctic-combat.jpg",
@@ -7579,14 +7579,14 @@
     "is_glitch": false,
     "og_caption": "Arctic Combat AL7 AfterLife - Patreon membership shipment for January members. 30 passed QC. #g2yoyos",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "al7-afterlife_cotton-candy-combat",
     "sort_key": "afterlife_al7",
     "model": "AL7 AfterLife",
     "colorway": "Cotton Candy Combat",
-    "release_date": "2024-03-12",
+    "release_date": "2024-03-03",
     "type": "Patreon Monthly Shipment",
     "quantity": 34,
     "image_url": "assets/al7-afterlife/al7-afterlife_cotton-candy-combat.jpg",
@@ -7596,7 +7596,7 @@
     "is_glitch": false,
     "og_caption": "AL7 AfterLife - Cotton Candy Combat - Patreon shipment for January members. 34 passed QC. #g2yoyos",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "grunt_shamrock",
@@ -7688,7 +7688,7 @@
     "sort_key": "wraith_0",
     "model": "Wraith",
     "colorway": "Silver Assassin",
-    "release_date": "2024-03-28",
+    "release_date": "2023-11-24",
     "type": "Preorder",
     "quantity": 18,
     "image_url": "assets/wraith/wraith_silver-assassin.jpg",
@@ -7698,7 +7698,7 @@
     "is_glitch": false,
     "og_caption": "Silver Assassin Wraith - Part of the initial preorder. Polished rims only. 18 passed QC. #g2yoyos #g2wraith",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "slingshot_blue-pill",
@@ -7756,7 +7756,7 @@
     "sort_key": "wraith_0",
     "model": "Wraith",
     "colorway": "Lucid Dreams",
-    "release_date": "2024-04-04",
+    "release_date": "2023-11-24",
     "type": "Preorder",
     "quantity": null,
     "image_url": "assets/wraith/wraith_lucid-dreams.jpg",
@@ -7766,7 +7766,7 @@
     "is_glitch": false,
     "og_caption": "Lucid Dreams Wraith (Polished and Blasted Rims) Part of the preorder options. #g2yoyos #g2wraith",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "afterlife_totality",
@@ -7910,7 +7910,7 @@
     "model": "Loadout",
     "colorway": "Deep Purple",
     "release_date": "2024-04-22",
-    "type": "G2 Store",
+    "type": "Preorder",
     "quantity": 16,
     "image_url": "assets/loadout/loadout_deep-purple.jpg",
     "additional_images": "assets/loadout/loadout_deep-purple_2.jpg, assets/loadout/loadout_deep-purple_3.jpg, assets/loadout/loadout_deep-purple_4.jpg",
@@ -7919,15 +7919,15 @@
     "is_glitch": false,
     "og_caption": "Loadout - Deep Purple - Preorder from the end of 2023. 16 passed QC #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_mc-armor",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "MC Armor",
-    "release_date": "2024-04-23",
-    "type": "G2 Store",
+    "release_date": "2024-04-22",
+    "type": "Preorder",
     "quantity": 14,
     "image_url": "assets/loadout/loadout_mc-armor.jpg",
     "additional_images": "assets/loadout/loadout_mc-armor_2.jpg, assets/loadout/loadout_mc-armor_3.jpg, assets/loadout/loadout_mc-armor_4.jpg",
@@ -7936,15 +7936,15 @@
     "is_glitch": false,
     "og_caption": "Loadout - MC Armor - Preorder from late 2023. 14 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_party-time",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "Party Time",
-    "release_date": "2024-04-23",
-    "type": "G2 Store",
+    "release_date": "2024-04-22",
+    "type": "Preorder",
     "quantity": 30,
     "image_url": "assets/loadout/loadout_party-time.jpg",
     "additional_images": "assets/loadout/loadout_party-time_2.jpg, assets/loadout/loadout_party-time_3.jpg, assets/loadout/loadout_party-time_4.jpg",
@@ -7953,15 +7953,15 @@
     "is_glitch": false,
     "og_caption": "Loadout - Party Time - From the preorder at the end of 2023. 30 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_rainbow-galaxy",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "Rainbow Galaxy",
-    "release_date": "2024-04-23",
-    "type": "G2 Store",
+    "release_date": "2024-04-22",
+    "type": "Preorder",
     "quantity": 20,
     "image_url": "assets/loadout/loadout_rainbow-galaxy.jpg",
     "additional_images": "assets/loadout/loadout_rainbow-galaxy_2.jpg, assets/loadout/loadout_rainbow-galaxy_3.jpg, assets/loadout/loadout_rainbow-galaxy_4.jpg",
@@ -7970,15 +7970,15 @@
     "is_glitch": false,
     "og_caption": "Loadout - Rainbow Galaxy - Preorder from late 2023. 20 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_artist-edition",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "Artist Edition",
-    "release_date": "2024-04-26",
-    "type": "G2 Store",
+    "release_date": "2024-04-22",
+    "type": "Preorder",
     "quantity": 17,
     "image_url": "assets/loadout/loadout_artist-edition.jpg",
     "additional_images": "assets/loadout/loadout_artist-edition_2.jpg, assets/loadout/loadout_artist-edition_3.jpg, assets/loadout/loadout_artist-edition_4.jpg, assets/loadout/loadout_artist-edition_5.jpg",
@@ -7987,15 +7987,15 @@
     "is_glitch": false,
     "og_caption": "Loadout - Artist Edition - from the preorder in late 2023. 17 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_pacific-fade",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "Pacific Fade",
-    "release_date": "2024-04-26",
-    "type": "G2 Store",
+    "release_date": "2024-04-22",
+    "type": "Preorder",
     "quantity": 18,
     "image_url": "assets/loadout/loadout_pacific-fade.jpg",
     "additional_images": "assets/loadout/loadout_pacific-fade_2.jpg, assets/loadout/loadout_pacific-fade_3.jpg, assets/loadout/loadout_pacific-fade_4.jpg",
@@ -8004,7 +8004,7 @@
     "is_glitch": false,
     "og_caption": "Loadout - Pacific Fade - from the preorder in late 2023. 18 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "grunt_unicorn-storm",
@@ -8334,7 +8334,7 @@
     "sort_key": "council_0",
     "model": "Council",
     "colorway": "Aqua Blossom",
-    "release_date": "2024-07-11",
+    "release_date": "2024-07-10",
     "type": "Patreon Monthly Shipment",
     "quantity": 30,
     "image_url": "assets/council/council_aqua-blossom.jpg",
@@ -8344,14 +8344,14 @@
     "is_glitch": false,
     "og_caption": "Aqua Blossom Council - May Patreon Shipment - 30 passed QC. #g2yoyos #g2council",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "council_cherry-blossom",
     "sort_key": "council_0",
     "model": "Council",
     "colorway": "Cherry Blossom",
-    "release_date": "2024-07-11",
+    "release_date": "2024-07-10",
     "type": "Patreon Monthly Shipment",
     "quantity": 29,
     "image_url": "assets/council/council_cherry-blossom.jpg",
@@ -8361,14 +8361,14 @@
     "is_glitch": false,
     "og_caption": "Council - Cherry Blossom - May Patreon Shipment. 29 passed QC #g2yoyos #g2council",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "lead-balloon_prototype-v1",
     "sort_key": "lead balloon_0",
     "model": "Lead Balloon",
     "colorway": "Prototype V1",
-    "release_date": "2024-07-16",
+    "release_date": "2024-07-12",
     "type": "Patreon",
     "quantity": 19,
     "image_url": "assets/lead-balloon/lead-balloon_prototype.jpg",
@@ -8378,7 +8378,7 @@
     "is_glitch": false,
     "og_caption": "Lead Balloon Prototype - sold via patreon super proto Saturday. 19 passed QC. #g2yoyos",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": "5-14-25 09:32 AM"
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_toxic-bubblegum",
@@ -8589,7 +8589,7 @@
     "sort_key": "tsunami_al7",
     "model": "AL7 Tsunami",
     "colorway": "Oceanic Detonation",
-    "release_date": "2024-08-21",
+    "release_date": "2024-08-15",
     "type": "Patreon Monthly Shipment",
     "quantity": 15,
     "image_url": "assets/al7-tsunami/al7-tsunami_oceanic-detonation.jpg",
@@ -8599,14 +8599,14 @@
     "is_glitch": false,
     "og_caption": "AL7 Tsunami - Oceanic Detonation - June Patreon Shipment. 15 passed QC. #g2yoyos #g2tsunami",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "al7-tsunami_sea-of-flames",
     "sort_key": "tsunami_al7",
     "model": "AL7 Tsunami",
     "colorway": "Sea of Flames",
-    "release_date": "2024-08-21",
+    "release_date": "2024-08-15",
     "type": "Patreon Monthly Shipment",
     "quantity": 14,
     "image_url": "assets/al7-tsunami/al7-tsunami_sea-of-flames.jpg",
@@ -8616,14 +8616,14 @@
     "is_glitch": false,
     "og_caption": "AL7 Tsunami - Sea of Flames - June Patreon Shipment - 14 passed QC. #g2yoyos #g2tsunami",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "al7-tsunami_snozberries",
     "sort_key": "tsunami_al7",
     "model": "AL7 Tsunami",
     "colorway": "Snozberries",
-    "release_date": "2024-08-21",
+    "release_date": "2024-08-15",
     "type": "Patreon Monthly Shipment",
     "quantity": 21,
     "image_url": "assets/al7-tsunami/al7-tsunami_snozberries.jpg",
@@ -8633,14 +8633,14 @@
     "is_glitch": false,
     "og_caption": "AL7 Tsunami - Snozberries - June Patreon Shipment. 21 passed QC. #g2yoyos #g2tsunami",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "al7-tsunami_ness-depths",
     "sort_key": "tsunami_al7",
     "model": "AL7 Tsunami",
     "colorway": "Ness Depths",
-    "release_date": "2024-08-22",
+    "release_date": "2024-08-15",
     "type": "Patreon Monthly Shipment",
     "quantity": 18,
     "image_url": "assets/al7-tsunami/al7-tsunami_ness-depths.jpg",
@@ -8650,7 +8650,7 @@
     "is_glitch": false,
     "og_caption": "AL7 Tsunami - Ness Depths - June Patreon Shipment. 18 passed QC. #g2yoyos #g2tsunami",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "elite-23_unicorn-fade",
@@ -8846,7 +8846,7 @@
     "colorway": "117",
     "release_date": "2024-09-20",
     "type": "G2 Store",
-    "quantity": null,
+    "quantity": 12,
     "image_url": "assets/brass-elite-23/brass-elite-23_117.jpg",
     "additional_images": "assets/brass-elite-23/brass-elite-23_117_2.jpg, assets/brass-elite-23/brass-elite-23_117_3.jpg, assets/brass-elite-23/brass-elite-23_117_4.jpg",
     "description": null,
@@ -8854,7 +8854,7 @@
     "is_glitch": false,
     "og_caption": "Brass Elite 23 - 117 - Friday 9.20.24 8pm eastern in the G2 Store. #g2yoyos #g2elite23",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_glowleaf-fade",
@@ -8913,7 +8913,7 @@
     "model": "AL7 AfterLife",
     "colorway": "Kaleidoscope",
     "release_date": "2024-10-06",
-    "type": "Lottery",
+    "type": "Newsletter Lottery",
     "quantity": 19,
     "image_url": "assets/al7-afterlife/al7-afterlife_kaleidoscope.jpg",
     "additional_images": "assets/al7-afterlife/al7-afterlife_kaleidoscope_2.jpg, assets/al7-afterlife/al7-afterlife_kaleidoscope_3.jpg, assets/al7-afterlife/al7-afterlife_kaleidoscope_4.jpg, assets/al7-afterlife/al7-afterlife_kaleidoscope_5.jpg",
@@ -8922,14 +8922,14 @@
     "is_glitch": false,
     "og_caption": "AL7 AfterLife - Kaleidoscope - 10/6/24 Newsletter lottery. 19 passed QC. #g2yoyos #g2afterlife",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_berry-storm",
     "sort_key": "loadout_0",
     "model": "Loadout",
     "colorway": "Berry Storm",
-    "release_date": "2024-10-07",
+    "release_date": "2024-10-01",
     "type": "G2 Store",
     "quantity": 20,
     "image_url": "assets/loadout/loadout_berry-storm.jpg",
@@ -8939,7 +8939,7 @@
     "is_glitch": false,
     "og_caption": "Berry Storm Loadout - Available now. 20 passed QC. #g2yoyos #g2loadout",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_aquamarine",
@@ -8963,8 +8963,8 @@
     "sort_key": "spartans spin_0",
     "model": "Spartans Spin",
     "colorway": null,
-    "release_date": "2024-10-14",
-    "type": "G2 Store",
+    "release_date": "2024-10-10",
+    "type": "Preorder",
     "quantity": 56,
     "image_url": "assets/spartans-spin/spartans-spin_.jpg",
     "additional_images": "assets/spartans-spin/spartans-spin__2.jpg, assets/spartans-spin/spartans-spin__3.jpg, assets/spartans-spin/spartans-spin__4.jpg, assets/spartans-spin/spartans-spin__5.jpg, assets/spartans-spin/spartans-spin__6.jpg",
@@ -8973,7 +8973,7 @@
     "is_glitch": false,
     "og_caption": "Spartans Spin - Preorder from early this summer in the discord. 56 passed QC. #g2yoyos #g2spartansspin",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "loadout_team-edition",
@@ -9269,7 +9269,7 @@
     "sort_key": "prowler_0",
     "model": "Prowler",
     "colorway": "Blackout Blasted",
-    "release_date": "2024-11-20",
+    "release_date": "2024-11-03",
     "type": "Patreon Monthly Shipment",
     "quantity": 33,
     "image_url": "assets/prowler/prowler_blackout-blasted.jpg",
@@ -9279,14 +9279,14 @@
     "is_glitch": false,
     "og_caption": "Prowler - Blackout Blasted - Patreon shipment for members in September. 33 passed QC. #g2yoyos #g2prowler",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "prowler_raw-blasted",
     "sort_key": "prowler_0",
     "model": "Prowler",
     "colorway": "Raw Blasted",
-    "release_date": "2024-11-20",
+    "release_date": "2024-11-03",
     "type": "Patreon Monthly Shipment",
     "quantity": 34,
     "image_url": "assets/prowler/prowler_raw-blasted.jpg",
@@ -9296,7 +9296,7 @@
     "is_glitch": false,
     "og_caption": "Prowler - Raw Blasted - Patreon Shipment for September Members. 34 passed QC. #g2yoyos #g2prowler",
     "created_at": "04-21-2025 00:01 AM",
-    "last_modified": null
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "wraith_fire-blast",
@@ -11003,7 +11003,7 @@
     "sort_key": "prowler_0",
     "model": "Prowler",
     "colorway": "Raw Polished",
-    "release_date": "2025-05-14",
+    "release_date": "2025-05-13",
     "type": "G2 Store",
     "quantity": null,
     "image_url": "assets/prowler/prowler_raw-polished.jpg",
@@ -11013,7 +11013,7 @@
     "is_glitch": false,
     "og_caption": "Prowler - Polished - Tuesday 5.13.25 - Available now in the G2 store",
     "created_at": "5-14-25 12:49 AM",
-    "last_modified": "5-14-25 08:44 AM"
+    "last_modified": "1-1-27 12:37 AM"
   },
   {
     "slug": "council_pacific-storm",
@@ -13465,8 +13465,8 @@
   },
   {
     "slug": "ghost_prototype",
-    "sort_key": "ghost_0",
-    "model": "Ghost",
+    "sort_key": "ghost 26_0",
+    "model": "Ghost 26",
     "colorway": "Prototype",
     "release_date": "2026-09-18",
     "type": "G2 Store",
@@ -13478,7 +13478,7 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "12-30-26 04:46 PM",
-    "last_modified": null
+    "last_modified": "12-31-26 11:00 PM"
   },
   {
     "slug": "evolution-ss_prototype",
@@ -13839,8 +13839,8 @@
   },
   {
     "slug": "ghost_hulk",
-    "sort_key": "ghost_0",
-    "model": "Ghost",
+    "sort_key": "ghost 26_0",
+    "model": "Ghost 26",
     "colorway": "Hulk",
     "release_date": "2026-12-18",
     "type": "G2 Store",
@@ -13852,12 +13852,12 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "12-30-26 04:46 PM",
-    "last_modified": null
+    "last_modified": "12-31-26 11:00 PM"
   },
   {
     "slug": "ghost_ice",
-    "sort_key": "ghost_0",
-    "model": "Ghost",
+    "sort_key": "ghost 26_0",
+    "model": "Ghost 26",
     "colorway": "Ice",
     "release_date": "2026-12-18",
     "type": "G2 Store",
@@ -13869,12 +13869,12 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "12-30-26 04:46 PM",
-    "last_modified": null
+    "last_modified": "12-31-26 11:00 PM"
   },
   {
     "slug": "ghost_scarlet-striker",
-    "sort_key": "ghost_0",
-    "model": "Ghost",
+    "sort_key": "ghost 26_0",
+    "model": "Ghost 26",
     "colorway": "Scarlet Striker",
     "release_date": "2026-12-18",
     "type": "G2 Store",
@@ -13886,7 +13886,7 @@
     "is_glitch": false,
     "og_caption": null,
     "created_at": "12-30-26 04:46 PM",
-    "last_modified": null
+    "last_modified": "12-31-26 11:00 PM"
   },
   {
     "slug": "mongoose-ss_midnight-purple",
@@ -14712,13 +14712,81 @@
     "release_date": "2024-07-31",
     "type": "Preorder",
     "quantity": null,
-    "image_url": null,
+    "image_url": "assets/nessie-24/nessie-24_snozberries.jpg",
     "additional_images": null,
     "description": null,
     "is_prototype": false,
     "is_glitch": false,
     "og_caption": null,
     "created_at": "12-31-26 10:05 AM",
+    "last_modified": "1-1-27 12:37 AM"
+  },
+  {
+    "slug": "herdsman_rainbow-galaxy",
+    "sort_key": "herdsman_0",
+    "model": "Herdsman",
+    "colorway": "Rainbow Galaxy",
+    "release_date": null,
+    "type": null,
+    "quantity": null,
+    "image_url": "assets/herdsman/herdsman_rainbow-galaxy.jpg",
+    "additional_images": null,
+    "description": null,
+    "is_prototype": false,
+    "is_glitch": false,
+    "og_caption": null,
+    "created_at": "1-1-27 12:37 AM",
+    "last_modified": null
+  },
+  {
+    "slug": "herdsman_berry-storm",
+    "sort_key": "herdsman_0",
+    "model": "Herdsman",
+    "colorway": "Berry Storm",
+    "release_date": null,
+    "type": null,
+    "quantity": null,
+    "image_url": "assets/herdsman/herdsman_berry-storm.jpg",
+    "additional_images": "assets/herdsman/herdsman_berry-storm_2.jpg",
+    "description": null,
+    "is_prototype": false,
+    "is_glitch": false,
+    "og_caption": null,
+    "created_at": "1-1-27 12:37 AM",
+    "last_modified": null
+  },
+  {
+    "slug": "warthog_snozberries",
+    "sort_key": "warthog_0",
+    "model": "Warthog",
+    "colorway": "Snozberries",
+    "release_date": null,
+    "type": null,
+    "quantity": null,
+    "image_url": "assets/warthog/warthog_snozberries.jpg",
+    "additional_images": null,
+    "description": null,
+    "is_prototype": false,
+    "is_glitch": false,
+    "og_caption": null,
+    "created_at": "1-1-27 12:37 AM",
+    "last_modified": null
+  },
+  {
+    "slug": "hawk_chameleon-splash",
+    "sort_key": "hawk_0",
+    "model": "Hawk",
+    "colorway": "Chameleon Splash",
+    "release_date": null,
+    "type": null,
+    "quantity": null,
+    "image_url": "assets/hawk/hawk_chameleon-splash.jpg",
+    "additional_images": null,
+    "description": null,
+    "is_prototype": false,
+    "is_glitch": false,
+    "og_caption": null,
+    "created_at": "1-1-27 12:40 AM",
     "last_modified": null
   }
 ]

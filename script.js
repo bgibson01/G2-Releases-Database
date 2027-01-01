@@ -463,7 +463,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Marvel', 'BubbleYum', 'Bubble Yum'],
     ['AL7 Arbiter X SS', 'Gum Drop', 'Gumdrop'],
     ['Casefile 004', null, 'Raw'],
-    ['AL7 Wraith', 'Brass - Island Bliss', 'Island Bliss', 'AL7 Brass Wraith'] // Last one: new model
+    ['AL7 Wraith', 'Brass - Island Bliss', 'Island Bliss', 'AL7 Brass Wraith'], // Last one: new model
+    ['Ghost', 'Prototype', 'Prototype', 'Ghost 26'],
+    ['Ghost', 'Hulk', 'Hulk', 'Ghost 26'],
+    ['Ghost', 'Ice', 'Ice', 'Ghost 26'],
+    ['Ghost', 'Scarlet Striker', 'Scarlet Striker', 'Ghost 26']
   ];
   RENAMED.forEach(([model, from, to, toModel = model]) => ['wishlist', 'owned'].forEach(mark => {
     const saved = localStorage.getItem(`${mark}_${model}_${from}`);
@@ -830,8 +834,8 @@ document.addEventListener('DOMContentLoaded', () => {
       [selectedColorway, () => { selectedColorway = ''; }],
       ...window.SizeFilter.tags(sizeFilter).map(({ key, label }) =>
         [label, () => { sizeFilter[key] = window.SizeFilter.empty()[key]; }]),
-      [showWishlist && 'Wishlist', () => { showWishlist = false; }],
-      [showOwned && 'Owned', () => { showOwned = false; }],
+      [showWishlist && 'Want', () => { showWishlist = false; }],
+      [showOwned && 'Own', () => { showOwned = false; }],
       [isSorted() && window.SizeFilter.sortLabel(sortBy), () => { sortBy = window.SizeFilter.DEFAULT_SORT; }]
     ].filter(([label]) => label);
 
@@ -1176,11 +1180,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const ownedBtn = document.getElementById('show-owned');
     
     if (wishlistBtn) {
-      wishlistBtn.innerHTML = `<span class="filter-text">Wishlist (${wishlistCount})</span>`;
+      wishlistBtn.innerHTML = `<span class="filter-text">Want (${wishlistCount})</span>`;
     }
     
     if (ownedBtn) {
-      ownedBtn.innerHTML = `<span class="filter-text">Owned (${ownedCount})</span>`;
+      ownedBtn.innerHTML = `<span class="filter-text">Own (${ownedCount})</span>`;
     }
   }
 
