@@ -284,6 +284,55 @@
     ]
   },
   {
+    "id": 18,
+    "model": "Triton",
+    "colorway": "Electric Storm",
+    "photos": [
+      "assets/unknown/18.jpg",
+      "assets/unknown/18_2.jpg"
+    ],
+    "photo_date": "March 2025",
+    "hint": "Is this a Triton?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 19,
+    "model": "Triton",
+    "colorway": "Unicorn Fade",
+    "photos": [
+      "assets/unknown/19.jpg",
+      "assets/unknown/19_2.jpg"
+    ],
+    "photo_date": "March 2025",
+    "hint": "Is this a Triton?",
+    "colors": [
+      "#575ce3",
+      "#ce5bce"
+    ]
+  },
+  {
+    "id": 20,
+    "model": null,
+    "looks": "Dark blue with cream splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/20.jpg"
+    ],
+    "photo_date": "February 2025",
+    "hint": "Posted as \"Overcast\". Which model is it?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ],
+    "link_only": true
+  },
+  {
     "id": 38,
     "model": "Nessie",
     "looks": "Yellow",
@@ -411,6 +460,136 @@
       "#2f6fc0",
       "#d83a45"
     ]
+  },
+  {
+    "id": 59,
+    "model": "Mongoose 2XL",
+    "looks": "Teal",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/59.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": "Was this a prototype?",
+    "colors": [
+      "#26def0",
+      "#005d6c"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 60,
+    "model": "Slingshot",
+    "looks": "Silver with bronze rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/60.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 61,
+    "model": null,
+    "looks": "Two blue with gold speckle, bronze rims",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/61.jpg",
+      "assets/unknown/61_2.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": "Are these a Carbine and an Evolution?",
+    "colors": [
+      "#0085ed",
+      "#014e8b"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 62,
+    "model": null,
+    "looks": "Navy with green speckle and black lines",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/62.jpg"
+    ],
+    "photo_date": "September 2026",
+    "hint": null,
+    "colors": [
+      "#517be3",
+      "#509c4e"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 63,
+    "model": "Pilgrim",
+    "looks": "Blue with orange speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/63.jpg"
+    ],
+    "photo_date": "November 2025",
+    "hint": null,
+    "colors": [
+      "#0077bf",
+      "#e2ae00"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 64,
+    "model": "Brass Allegiance",
+    "looks": "Silver",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/64.jpg"
+    ],
+    "photo_date": "December 2026",
+    "hint": null,
+    "colors": [
+      "#cb6e26",
+      "#b5c700"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 65,
+    "model": null,
+    "looks": "White, purple and orange camo",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/65.jpg"
+    ],
+    "photo_date": "August 2025",
+    "hint": null,
+    "colors": [
+      "#9e3fbd",
+      "#f77200"
+    ],
+    "link_only": true
   },
   {
     "id": 68,
@@ -761,6 +940,75 @@
     "colors": [
       "#2f4f8f",
       "#e87f95"
+    ]
+  },
+  {
+    "id": 108,
+    "model": null,
+    "looks": "Dark blue with pink and blue speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/108.jpg"
+    ],
+    "photo_date": "October 2020",
+    "hint": "Could the colorway be Mythic Gemstone?",
+    "colors": [
+      "#3e6fc4",
+      "#244a8d"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 110,
+    "model": "Triton",
+    "looks": "Red with blue and white splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/110.jpg"
+    ],
+    "photo_date": "July 2020",
+    "hint": null,
+    "colors": [
+      "#d93445",
+      "#822b2f"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 111,
+    "model": "Brass Arbiter X",
+    "looks": "Black",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/111.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ],
+    "link_only": true
+  },
+  {
+    "id": 112,
+    "model": "Brass Arbiter X",
+    "colorway": "Rainforest",
+    "photos": [
+      "assets/unknown/112.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": "We're less sure about this one. Is it right?",
+    "colors": [
+      "#5f8f54",
+      "#4bb099"
     ]
   },
   {
@@ -1537,5 +1785,110 @@
       "#4574aa",
       "#1f4e82"
     ]
+  },
+  {
+    "id": 219,
+    "model": "Brass Allegiance",
+    "colorway": "Black",
+    "photos": [
+      "assets/unknown/219.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#d9a655",
+      "#2183a5"
+    ]
+  },
+  {
+    "id": 220,
+    "model": "Nessie 24",
+    "colorway": "Unicorn Fade",
+    "photos": [
+      "assets/unknown/220.jpg"
+    ],
+    "photo_date": "April 2025",
+    "hint": null,
+    "colors": [
+      "#c54ebe",
+      "#4b6dc1"
+    ]
+  },
+  {
+    "id": 221,
+    "model": "Brass Allegiance",
+    "colorway": "Black",
+    "photos": [
+      "assets/unknown/221.jpg"
+    ],
+    "photo_date": "November 2026",
+    "hint": null,
+    "colors": [
+      "#5570ac",
+      "#324a83"
+    ]
+  },
+  {
+    "id": 222,
+    "model": "Herdsman",
+    "colorway": "Raw prototype 2",
+    "photos": [
+      "assets/unknown/222.jpg"
+    ],
+    "photo_date": "May 2025",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 223,
+    "model": "Triton",
+    "colorway": "Happy Go Lucky",
+    "photos": [
+      "assets/unknown/223.jpg",
+      "assets/unknown/223_2.jpg"
+    ],
+    "photo_date": "July 2025",
+    "hint": null,
+    "colors": [
+      "#c2bf4f",
+      "#4d7fb7"
+    ]
+  },
+  {
+    "id": 224,
+    "model": "Triton",
+    "colorway": "Poison Arrow",
+    "photos": [
+      "assets/unknown/224.jpg",
+      "assets/unknown/224_2.jpg"
+    ],
+    "photo_date": "March 2025",
+    "hint": null,
+    "colors": [
+      "#b6ad60",
+      "#584e00"
+    ]
+  },
+  {
+    "id": 225,
+    "model": null,
+    "looks": "Blue with orange and gold swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/225.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": "Could this be a Warthog?",
+    "colors": [
+      "#476dc4",
+      "#ac8a1f"
+    ],
+    "link_only": true
   }
 ]
