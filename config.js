@@ -1,6 +1,6 @@
 // G2 Releases Database Configuration
 const CONFIG = {
-  VERSION: '2.9.3',
+  VERSION: '2.10.0',
   APP_NAME: 'G2 Releases Database',
   CACHE: {
     EXPIRATION: 24 * 60 * 60 * 1000, // 24 hours in milliseconds

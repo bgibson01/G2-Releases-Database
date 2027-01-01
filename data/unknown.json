@@ -1,0 +1,287 @@
+[
+  {
+    "id": 1,
+    "model": "Unity",
+    "looks": "Purple splash with silver rims",
+    "photos": [
+      "assets/unknown/01.jpg",
+      "assets/unknown/01_2.jpg"
+    ],
+    "photo_date": "2026",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#b03fc0",
+      "#4fb8c9"
+    ]
+  },
+  {
+    "id": 2,
+    "model": "Unity",
+    "looks": "Black with pink and blue splash, purple rims",
+    "photos": [
+      "assets/unknown/02.jpg"
+    ],
+    "photo_date": "December 2026",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#e0447f",
+      "#4a7fe0"
+    ]
+  },
+  {
+    "id": 4,
+    "model": "SL1000",
+    "looks": "Red",
+    "photos": [
+      "assets/unknown/04.jpg"
+    ],
+    "photo_date": "November 2023",
+    "ask": [
+      "colorway"
+    ],
+    "hint": "It may be a prototype.",
+    "colors": [
+      "#e23434",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 5,
+    "model": "SL1000",
+    "looks": "Pink and red",
+    "photos": [
+      "assets/unknown/05.jpg"
+    ],
+    "photo_date": "October 2023",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#c02fb0",
+      "#e2472f"
+    ]
+  },
+  {
+    "id": 6,
+    "model": "SL1000",
+    "looks": "Teal and purple",
+    "photos": [
+      "assets/unknown/06.jpg",
+      "assets/unknown/06_2.jpg"
+    ],
+    "photo_date": "November 2023",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#3f9aa0",
+      "#6a45a8"
+    ]
+  },
+  {
+    "id": 7,
+    "model": "Mongoose",
+    "looks": "Red with blue spots and white splash",
+    "photos": [
+      "assets/unknown/07.jpg"
+    ],
+    "photo_date": "September 2024",
+    "ask": [
+      "colorway"
+    ],
+    "hint": "Could this be Freedom?",
+    "colors": [
+      "#d23440",
+      "#3f78d0"
+    ]
+  },
+  {
+    "id": 8,
+    "model": "Titanium Banshee",
+    "looks": "The copper one",
+    "photos": [
+      "assets/unknown/08.jpg"
+    ],
+    "photo_date": "February 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Which Banshee is it?",
+    "colors": [
+      "#a8683c",
+      "#63391f"
+    ]
+  },
+  {
+    "id": 9,
+    "model": "Campaign",
+    "looks": "Purple and silver",
+    "photos": [
+      "assets/unknown/09.jpg"
+    ],
+    "photo_date": "February 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Which version: Easy, Normal, Heroic or Legendary?",
+    "colors": [
+      "#8b4fc4",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 10,
+    "model": "Campaign",
+    "looks": "Red",
+    "photos": [
+      "assets/unknown/10.jpg"
+    ],
+    "photo_date": "July 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Which version: Easy, Normal, Heroic or Legendary?",
+    "colors": [
+      "#d0343c",
+      "#7c2026"
+    ]
+  },
+  {
+    "id": 11,
+    "model": null,
+    "looks": "Green with pink rims",
+    "photos": [
+      "assets/unknown/11.jpg"
+    ],
+    "photo_date": "June 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "It is spinning, so the colors are blurred. Could this be Toxic Bubblegum?",
+    "colors": [
+      "#2f8f4a",
+      "#f03fa8"
+    ]
+  },
+  {
+    "id": 12,
+    "model": null,
+    "looks": "Green with pink speckle",
+    "photos": [
+      "assets/unknown/12.jpg",
+      "assets/unknown/12_2.jpg"
+    ],
+    "photo_date": "December 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#2f9a72",
+      "#c85fd0"
+    ]
+  },
+  {
+    "id": 13,
+    "model": null,
+    "looks": "Purple with blue splash",
+    "photos": [
+      "assets/unknown/13.jpg"
+    ],
+    "photo_date": "October 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#8a2f86",
+      "#4fa8e0"
+    ]
+  },
+  {
+    "id": 14,
+    "model": null,
+    "looks": "Dark red with pink splash",
+    "photos": [
+      "assets/unknown/14.jpg"
+    ],
+    "photo_date": "August 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#a82a3c",
+      "#f050a8"
+    ]
+  },
+  {
+    "id": 15,
+    "model": null,
+    "looks": "Blue and white with brown splash",
+    "photos": [
+      "assets/unknown/15.jpg"
+    ],
+    "photo_date": "May 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#3f8fd6",
+      "#8a4a34"
+    ]
+  },
+  {
+    "id": 16,
+    "model": null,
+    "looks": "Teal with yellow speckle",
+    "photos": [
+      "assets/unknown/16.jpg"
+    ],
+    "photo_date": "May 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#2fa39a",
+      "#e0b02f"
+    ]
+  },
+  {
+    "id": 17,
+    "model": null,
+    "looks": "Black with blue splash",
+    "photos": [
+      "assets/unknown/17.jpg"
+    ],
+    "photo_date": "May 2022",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#3f9fe0",
+      "#1d4f7a"
+    ]
+  }
+]

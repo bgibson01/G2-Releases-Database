@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Help identify G2 yoyos whose model or colorway is unknown">
+  <title>Help Identify - G2 Releases Database</title>
+  
+  <meta property="og:site_name" content="G2 Releases Database">
+  <meta property="og:title" content="Help Identify">
+  <meta property="og:description" content="Do you recognize these G2 yoyos? We don't know their model or colorway.">
+  <meta property="og:url" content="https://g2releases.info/identify.html">
+  <meta property="og:image" content="https://g2releases.info/assets/icon-512.png">
+  
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="G2 Releases Database">
+  <meta name="apple-mobile-web-app-title" content="G2 Releases Database">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="msapplication-starturl" content="/">
+  
+  <!-- Cache Control -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <!-- Google Analytics -->
+  <link rel="canonical" href="https://g2releases.info/identify.html">
+  <script src="analytics.js"></script>
+  
+  <script src="config.js"></script>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="theme-color" content="#0d0e11">
+</head>
+<body class="app-body identify-page">
+  <main class="main-content">
+    <!-- Header Section -->
+    <header class="app-header" role="banner">
+      <h1>Help Identify</h1>
+      <a href="index.html" class="header-link">Back to releases</a>
+    </header>
+
+    <!-- Progress and Copy -->
+    <div class="controls-wrapper">
+      <div class="controls-container">
+        <div class="controls-flex">
+          <span id="identify-status" class="identify-status" role="status"></span>
+          <button type="button" id="identify-copy" class="identify-copy" disabled>Copy my answers</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-scroll-area">
+      <p class="identify-intro">We don't know the model or colorway of these G2 yoyos yet. Fill in what you recognize and skip the rest. When you're done, press Copy my answers and paste them to Sploozel on Discord. Your answers stay in this browser, so you can stop and come back.</p>
+      <textarea id="identify-answers" class="identify-answers" rows="8" readonly hidden aria-label="Your answers"></textarea>
+      <div id="identify-list" class="identify-grid"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-content">
+      <p>This is a community driven project by <span class="footer-name">G2 Nation</span> and <span class="footer-name">Sploozel</span> <span class="footer-source">&middot; All data is collected from public sources</span></p>
+      <p class="footer-links">
+        <a href="https://www.gsquaredyoyos.com" target="_blank" rel="noopener">Visit the official site</a>
+        <a href="specs.html" class="footer-link-prominent">Compare Specs</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="identify.js"></script>
+</body>
+</html> 
