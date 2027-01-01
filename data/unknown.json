@@ -592,6 +592,20 @@
     "link_only": true
   },
   {
+    "id": 67,
+    "model": "AL7 Banshee 18",
+    "colorway": "Clear",
+    "photos": [
+      "assets/unknown/67.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": "Your post said 7068. Is this the AL7 (7075) version?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
     "id": 68,
     "model": "Ti Hawk",
     "colorway": "Blasted",
@@ -1890,5 +1904,205 @@
       "#ac8a1f"
     ],
     "link_only": true
+  },
+  {
+    "id": 226,
+    "model": "AL7 Carbine",
+    "colorway": "Berry Storm",
+    "photos": [
+      "assets/unknown/226.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#b64466",
+      "#802a44"
+    ]
+  },
+  {
+    "id": 227,
+    "model": "Luna",
+    "colorway": "Pacific Storm",
+    "photos": [
+      "assets/unknown/227.jpg",
+      "assets/unknown/227_2.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#426cc9",
+      "#2a498e"
+    ]
+  },
+  {
+    "id": 228,
+    "model": "Arbiter X",
+    "colorway": "Blackout",
+    "photos": [
+      "assets/unknown/228.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 229,
+    "model": "GBP",
+    "colorway": "Plum",
+    "photos": [
+      "assets/unknown/229.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#835cad",
+      "#5c3881"
+    ]
+  },
+  {
+    "id": 230,
+    "model": "Warthog",
+    "colorway": "Interstellar",
+    "photos": [
+      "assets/unknown/230.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 231,
+    "model": "Campaign (Normal)",
+    "colorway": "Strawberry Fade",
+    "photos": [
+      "assets/unknown/231.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c53246",
+      "#a9607c"
+    ]
+  },
+  {
+    "id": 232,
+    "model": "Campaign (Easy)",
+    "colorway": "Pacific Fade",
+    "photos": [
+      "assets/unknown/232.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#4368d5",
+      "#2f488e"
+    ]
+  },
+  {
+    "id": 233,
+    "model": "Campaign (Legendary)",
+    "colorway": "Pacific Fade",
+    "photos": [
+      "assets/unknown/233.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#396ad6",
+      "#29498e"
+    ]
+  },
+  {
+    "id": 234,
+    "model": "Mini Covenant",
+    "colorway": "Blackout",
+    "photos": [
+      "assets/unknown/234.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 235,
+    "model": "Marvel",
+    "colorway": "Freedom",
+    "photos": [
+      "assets/unknown/235.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c03d43",
+      "#3872bd"
+    ]
+  },
+  {
+    "id": 236,
+    "model": "Valhalla",
+    "colorway": "Fireball",
+    "photos": [
+      "assets/unknown/236.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#e39c50",
+      "#e37548"
+    ]
+  },
+  {
+    "id": 237,
+    "model": "Luna",
+    "colorway": "Fireball",
+    "photos": [
+      "assets/unknown/237.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c99924",
+      "#ae571b"
+    ]
+  },
+  {
+    "id": 238,
+    "model": "Ti Hawk",
+    "colorway": "Blasted",
+    "photos": [
+      "assets/unknown/238.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": "Is this a raw blasted Ti Hawk, or a prototype?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 239,
+    "model": "Arbiter",
+    "looks": "Black with silver splatter",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/239.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
   }
 ]
