@@ -284,6 +284,118 @@
     ]
   },
   {
+    "id": 38,
+    "model": "Nessie",
+    "looks": "Yellow",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#d8cf3a",
+      "#a89a2a"
+    ],
+    "photos": [
+      "assets/unknown/38.jpg"
+    ],
+    "photo_date": "April 2025"
+  },
+  {
+    "id": 39,
+    "model": null,
+    "looks": "Dark purple with white splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Posted as \"YYE Edition\". Which model is it?",
+    "colors": [
+      "#5a2a5f",
+      "#c9c4cf"
+    ],
+    "photos": [
+      "assets/unknown/39.jpg"
+    ],
+    "photo_date": "March 2025"
+  },
+  {
+    "id": 40,
+    "model": null,
+    "looks": "Pink and red fade",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Posted as \"Strawberry Fade\". Is this a Campaign?",
+    "colors": [
+      "#e84f9a",
+      "#d8283a"
+    ],
+    "photos": [
+      "assets/unknown/40.jpg"
+    ],
+    "photo_date": "February 2025"
+  },
+  {
+    "id": 41,
+    "model": "Luna",
+    "colorway": "BAP, rainbow rims",
+    "hint": "We're less sure about this one. Is it right?",
+    "colors": [
+      "#e0287f",
+      "#4f8fd0"
+    ],
+    "photos": [
+      "assets/unknown/41.jpg"
+    ],
+    "photo_date": "January 2024"
+  },
+  {
+    "id": 42,
+    "model": "Evolution",
+    "colorway": "Prototype V2, blue",
+    "hint": "Your post called it Agent 003. Is this the prototype V2?",
+    "colors": [
+      "#3f9fe0",
+      "#2a6fb0"
+    ],
+    "photos": [
+      "assets/unknown/42.jpg"
+    ],
+    "photo_date": "August 2024"
+  },
+  {
+    "id": 43,
+    "model": "Banshee 22",
+    "looks": "Red with brass rims",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#b8402f",
+      "#d8b53a"
+    ],
+    "photos": [
+      "assets/unknown/43.jpg"
+    ],
+    "photo_date": "January 2025"
+  },
+  {
+    "id": 44,
+    "model": "Mini Banshee Wide",
+    "colorway": "Berry Storm",
+    "hint": "We're less sure about this one. Is it right?",
+    "colors": [
+      "#a83f9a",
+      "#6a3f8f"
+    ],
+    "photos": [
+      "assets/unknown/44.jpg"
+    ],
+    "photo_date": "June 2024"
+  },
+  {
     "id": 55,
     "model": "Albatross",
     "looks": "Blue with red and cream splash",
@@ -294,7 +406,7 @@
     "ask": [
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be Freedom?",
     "colors": [
       "#2f6fc0",
       "#d83a45"
@@ -547,6 +659,21 @@
     ]
   },
   {
+    "id": 150,
+    "model": "Covenant",
+    "colorway": "Chiefs Kingdom",
+    "hint": "We're less sure about this one. Is it right?",
+    "colors": [
+      "#e8a02a",
+      "#b8282f"
+    ],
+    "photos": [
+      "assets/unknown/150.jpg",
+      "assets/unknown/150_2.jpg"
+    ],
+    "photo_date": "August 2024"
+  },
+  {
     "id": 177,
     "model": "Triton",
     "colorway": "Poison Arrow",
@@ -599,7 +726,7 @@
       "assets/unknown/180_2.jpg"
     ],
     "photo_date": "April 2025",
-    "hint": null,
+    "hint": "Maelstrom Swirl came in AL6 and AL7. Which is this?",
     "colors": [
       "#1fa0b8",
       "#8fb03a"
@@ -706,5 +833,47 @@
       "#5a5fc0",
       "#2fa8a8"
     ]
+  },
+  {
+    "id": 188,
+    "model": "Encore",
+    "colorway": "Peppermint Punchline",
+    "hint": null,
+    "colors": [
+      "#d8303a",
+      "#e8e4dc"
+    ],
+    "photos": [
+      "assets/unknown/188.jpg"
+    ],
+    "photo_date": "August 2024"
+  },
+  {
+    "id": 189,
+    "model": "Banshee 22",
+    "colorway": "Blackout",
+    "hint": null,
+    "colors": [
+      "#5f5f66",
+      "#8f8f98"
+    ],
+    "photos": [
+      "assets/unknown/189.jpg"
+    ],
+    "photo_date": "May 2024"
+  },
+  {
+    "id": 190,
+    "model": "Ti Triton",
+    "colorway": "V3, plain titanium",
+    "hint": null,
+    "colors": [
+      "#9a9aa2",
+      "#6f6f76"
+    ],
+    "photos": [
+      "assets/unknown/190.jpg"
+    ],
+    "photo_date": "July 2024"
   }
 ]
