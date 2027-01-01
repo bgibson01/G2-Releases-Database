@@ -413,6 +413,20 @@
     ]
   },
   {
+    "id": 68,
+    "model": "Ti Hawk",
+    "colorway": "Blasted",
+    "photos": [
+      "assets/unknown/68.jpg"
+    ],
+    "photo_date": "October 2024",
+    "hint": "Is this a raw blasted Ti Hawk, or a prototype?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
     "id": 70,
     "model": null,
     "looks": "Silver with red and blue splash",
@@ -768,6 +782,107 @@
     ]
   },
   {
+    "id": 136,
+    "model": "AL7 Reaper",
+    "looks": "Green galaxy",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/136.jpg"
+    ],
+    "photo_date": "October 2024",
+    "hint": null,
+    "colors": [
+      "#268742",
+      "#005e24"
+    ]
+  },
+  {
+    "id": 137,
+    "model": "Wraith",
+    "looks": "Green galaxy, silver rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/137.jpg"
+    ],
+    "photo_date": "October 2024",
+    "hint": null,
+    "colors": [
+      "#319841",
+      "#15846d"
+    ]
+  },
+  {
+    "id": 138,
+    "model": null,
+    "looks": "Green with blue splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/138.jpg"
+    ],
+    "photo_date": "October 2023",
+    "hint": null,
+    "colors": [
+      "#258a09",
+      "#205c14"
+    ]
+  },
+  {
+    "id": 139,
+    "model": null,
+    "looks": "Blue and white wash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/139.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": null,
+    "colors": [
+      "#446ad0",
+      "#2d488e"
+    ]
+  },
+  {
+    "id": 140,
+    "model": "Jackal",
+    "colorway": "Gold",
+    "photos": [
+      "assets/unknown/140.jpg"
+    ],
+    "photo_date": "February 2026",
+    "hint": "Is this a prototype?",
+    "colors": [
+      "#c08202",
+      "#724000"
+    ]
+  },
+  {
+    "id": 141,
+    "model": "Construct",
+    "looks": "Purple, blue and orange speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/141.jpg"
+    ],
+    "photo_date": "October 2026",
+    "hint": null,
+    "colors": [
+      "#c74cb9",
+      "#8e5ee8"
+    ]
+  },
+  {
     "id": 146,
     "model": null,
     "looks": "Silver with blue swirl",
@@ -799,6 +914,23 @@
       "assets/unknown/150_2.jpg"
     ],
     "photo_date": "August 2024"
+  },
+  {
+    "id": 169,
+    "model": "Encore",
+    "looks": "Green with blue lines",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/169.jpg"
+    ],
+    "photo_date": "October 2023",
+    "hint": null,
+    "colors": [
+      "#189e28",
+      "#066ee6"
+    ]
   },
   {
     "id": 177,
@@ -1230,6 +1362,180 @@
     "colors": [
       "#5c6daf",
       "#3a4786"
+    ]
+  },
+  {
+    "id": 207,
+    "model": "Construct",
+    "colorway": "Off-Road",
+    "photos": [
+      "assets/unknown/207.jpg",
+      "assets/unknown/207_2.jpg"
+    ],
+    "photo_date": "September 2026",
+    "hint": null,
+    "colors": [
+      "#ac524d",
+      "#822c2a"
+    ]
+  },
+  {
+    "id": 208,
+    "model": "Council",
+    "colorway": "Rainbow Galaxy",
+    "photos": [
+      "assets/unknown/208.jpg",
+      "assets/unknown/208_2.jpg"
+    ],
+    "photo_date": "July 2026",
+    "hint": null,
+    "colors": [
+      "#5568c8",
+      "#cb2453"
+    ]
+  },
+  {
+    "id": 209,
+    "model": "Decade",
+    "colorway": "Rainbow Galaxy",
+    "photos": [
+      "assets/unknown/209.jpg",
+      "assets/unknown/209_2.jpg"
+    ],
+    "photo_date": "March 2023",
+    "hint": null,
+    "colors": [
+      "#476dc2",
+      "#007cab"
+    ]
+  },
+  {
+    "id": 210,
+    "model": "Loadout SR",
+    "colorway": "Smoke",
+    "photos": [
+      "assets/unknown/210.jpg",
+      "assets/unknown/210_2.jpg"
+    ],
+    "photo_date": "August 2025",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 211,
+    "model": "AL7 Respawn",
+    "colorway": "Unicorn Storm",
+    "photos": [
+      "assets/unknown/211.jpg"
+    ],
+    "photo_date": "February 2024",
+    "hint": null,
+    "colors": [
+      "#c641a6",
+      "#7f4fd2"
+    ]
+  },
+  {
+    "id": 212,
+    "model": "Mini Covenant",
+    "colorway": "Rainbow Galaxy",
+    "photos": [
+      "assets/unknown/212.jpg",
+      "assets/unknown/212_2.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": null,
+    "colors": [
+      "#4670ba",
+      "#ac4f60"
+    ]
+  },
+  {
+    "id": 213,
+    "model": "Mini Banshee",
+    "colorway": "Rainbow Galaxy",
+    "photos": [
+      "assets/unknown/213.jpg",
+      "assets/unknown/213_2.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": null,
+    "colors": [
+      "#4170be",
+      "#ba4449"
+    ]
+  },
+  {
+    "id": 214,
+    "model": "Carbine",
+    "colorway": "Rainbow Ano Tester",
+    "photos": [
+      "assets/unknown/214.jpg"
+    ],
+    "photo_date": "January 2023",
+    "hint": null,
+    "colors": [
+      "#6665bc",
+      "#a75b1b"
+    ]
+  },
+  {
+    "id": 215,
+    "model": "Mongoose 1.5",
+    "colorway": "Ano Tester #1",
+    "photos": [
+      "assets/unknown/215.jpg"
+    ],
+    "photo_date": "September 2025",
+    "hint": null,
+    "colors": [
+      "#cc3c95",
+      "#9842c3"
+    ]
+  },
+  {
+    "id": 216,
+    "model": "Pilgrim",
+    "colorway": "Ano Tester",
+    "photos": [
+      "assets/unknown/216.jpg"
+    ],
+    "photo_date": "April 2023",
+    "hint": null,
+    "colors": [
+      "#0f7da1",
+      "#005679"
+    ]
+  },
+  {
+    "id": 217,
+    "model": "Workhorse",
+    "colorway": "Prototype V2, light blue",
+    "photos": [
+      "assets/unknown/217.jpg"
+    ],
+    "photo_date": "August 2024",
+    "hint": null,
+    "colors": [
+      "#5481c0",
+      "#214d87"
+    ]
+  },
+  {
+    "id": 218,
+    "model": "Razorback",
+    "colorway": "Prototype V1",
+    "photos": [
+      "assets/unknown/218.jpg"
+    ],
+    "photo_date": "June 2026",
+    "hint": null,
+    "colors": [
+      "#4574aa",
+      "#1f4e82"
     ]
   }
 ]
