@@ -18,6 +18,7 @@
   /* Each release's own two colors, set by paint() in script.js. This is the plain metal tone. */
   --c1: #c3c9d1;
   --c2: #767d87;
+  --stripe: 4px;
 
   /* Space at both sides of the page; grows on very wide screens */
   --gutter: max(1.5rem, calc((100vw - 1800px) / 2));
@@ -97,9 +98,7 @@
 
 /* The wide, heavy lettering for names and titles */
 header h1,
-.colorway-name,
 .modal-subtitle,
-.no-colorway .model-name,
 .modal-header:not(:has(.modal-subtitle)) .modal-title {
   font-stretch: 125%;
   font-weight: 750;
@@ -843,6 +842,7 @@ body:has(.picker[open]) {
   gap: 1.125rem;
   padding: 0.5rem 0;
   min-height: 300px;
+  isolation: isolate;
 }
 
 /* ==========================================================================
@@ -911,6 +911,15 @@ body:has(.picker[open]) {
   overflow: hidden;
   z-index: calc(var(--z-modal-overlay) + 1);
   pointer-events: auto;
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: var(--stripe);
+  background: linear-gradient(90deg, var(--c1), var(--c2));
 }
 
 /* Ensure the modal overlay is clickable */
@@ -1058,15 +1067,15 @@ body:has(.picker[open]) {
 }
 
 .modal-title {
-  color: #e6e8ec;
-  font-size: 1rem;
-  font-weight: 500;
+  color: var(--text-color);
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .modal-subtitle,
 .modal-header:not(:has(.modal-subtitle)) .modal-title {
   color: var(--text-color);
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -1366,10 +1375,43 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--surface-color);
   cursor: pointer;
+}
+
+/* Light from the yoyo's colors on the page: a faint glow low on every card, and a strong
+   one around the card being pointed at. The faint one stays away from the photo, because
+   colored light beside a photo changes how its colors look. Both sit behind every card,
+   so they never tint a neighbor's photo (#yoyo-grid is isolated to keep them above the page). */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow:
+    -8px 8px 40px -4px color-mix(in oklab, var(--c1) 85%, transparent),
+    8px 8px 40px -4px color-mix(in oklab, var(--c2) 85%, transparent);
+}
+
+.card::before {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card::after {
+  top: 72%;
+  box-shadow:
+    -4px 5px 20px -4px color-mix(in oklab, var(--c1) 48%, transparent),
+    4px 5px 20px -4px color-mix(in oklab, var(--c2) 48%, transparent);
+}
+
+@media (hover: hover) {
+  .card:hover::before {
+    opacity: 1;
+  }
 }
 
 .card:focus-visible {
@@ -1381,6 +1423,7 @@ input:focus-visible {
   position: relative;
   aspect-ratio: 1.2;
   overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .card-image {
@@ -1396,16 +1439,17 @@ input:focus-visible {
   transform: scale(1.04);
 }
 
-/* The release's own colors glow behind its name and fade out */
+/* The release's own colors: a stripe under the photo, then a glow that fades out */
 .card-content {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 0.1rem;
-  padding: 0.6rem 0.8rem 0.65rem;
+  gap: 0.05rem;
+  padding: calc(var(--stripe) + 0.4rem) 0.75rem 0.45rem;
   background:
-    linear-gradient(rgba(22, 24, 29, 0.35), var(--surface-color) 85%),
-    linear-gradient(100deg, color-mix(in oklab, var(--c1) 58%, var(--surface-color)), color-mix(in oklab, var(--c2) 48%, var(--surface-color)));
+    linear-gradient(90deg, var(--c1), var(--c2)) top / 100% var(--stripe) no-repeat,
+    linear-gradient(rgba(22, 24, 29, 0.28), rgba(22, 24, 29, 0.85)),
+    linear-gradient(100deg, color-mix(in oklab, var(--c1) 68%, var(--surface-color)), color-mix(in oklab, var(--c2) 62%, var(--surface-color)));
 }
 
 .card-content > * {
@@ -1413,30 +1457,32 @@ input:focus-visible {
 }
 
 .model-name {
-  color: #dfe1e6;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.3;
+  color: var(--text-color);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .colorway-name,
 .no-colorway .model-name {
   color: var(--text-color);
-  font-size: 1.0625rem;
-  line-height: 1.15;
+  font-size: 1rem;
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .card-details,
 .card-description {
-  color: #d3d6dc;
+  color: #e6e8ec;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
 }
 
 .card-details {
-  margin-top: 0.2rem;
+  margin-top: 0.1rem;
 }
 
 .card-details p {
@@ -1483,7 +1529,9 @@ input:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin-top: auto;
+  overflow: hidden;
   border-top: 1px solid var(--border-color);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
 .mark-btn {
@@ -1491,7 +1539,7 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 2.25rem;
+  min-height: 2rem;
   padding: 0 0.5rem;
   border: none;
   background: none;
@@ -1522,7 +1570,7 @@ input:focus-visible {
 }
 
 .mark-btn:focus-visible {
-  outline-offset: -2px; /* The card clips anything outside it */
+  outline-offset: -2px; /* The row clips anything outside it */
 }
 
 .mark-btn.active {
@@ -1552,10 +1600,13 @@ input:focus-visible {
 
 @media (max-width: 640px) {
   .card-content {
-    padding: 0.5rem 0.6rem 0.55rem;
+    padding: calc(var(--stripe) + 0.35rem) 0.55rem 0.4rem;
   }
 
-  .model-name,
+  .model-name {
+    font-size: 0.8125rem;
+  }
+
   .card-details,
   .card-description {
     font-size: 0.75rem;
@@ -1563,7 +1614,7 @@ input:focus-visible {
 
   .colorway-name,
   .no-colorway .model-name {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .mark-btn {
@@ -1587,7 +1638,6 @@ input:focus-visible {
 
 .modal-actions .card-actions {
   margin-top: 0;
-  overflow: hidden;
 }
 
 .modal-actions .mark-btn {
