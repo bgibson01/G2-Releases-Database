@@ -1484,6 +1484,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="modal-value">${escapeHtml(yoyo.type)}</span>
             </p>
           ` : ''}
+          ${yoyo.photo_credit ? `
+            <p class="modal-info-row">
+              <span class="modal-label">${yoyo.photo_credit.includes(', ') ? 'Photos' : 'Photo'} by:</span>
+              <span class="modal-value">${escapeHtml(yoyo.photo_credit)}</span>
+            </p>
+          ` : ''}
         </div>
 
         ${yoyo.description ? `
