@@ -159,14 +159,13 @@
   },
   {
     "id": 11,
-    "model": null,
+    "model": "Encore",
     "looks": "Green with pink rims",
     "photos": [
       "assets/unknown/11.jpg"
     ],
     "photo_date": "June 2024",
     "ask": [
-      "model",
       "colorway"
     ],
     "hint": "It is spinning, so the colors are blurred. Could this be Toxic Bubblegum?",

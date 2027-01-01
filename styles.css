@@ -2460,6 +2460,28 @@ body.identify-page .content-scroll-area {
   color: var(--primary-color);
 }
 
+.identify-picked {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.identify-picked[hidden] {
+  display: none;
+}
+
+.identify-picked button {
+  min-height: 2rem;
+  margin-left: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--primary-color);
+  font: inherit;
+  cursor: pointer;
+}
+
 .identify-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
@@ -2507,7 +2529,7 @@ body.identify-page .content-scroll-area {
   font-size: 0.8125rem;
 }
 
-.identify-fields input,
+.identify-fields input:not([type="checkbox"]),
 .identify-answers {
   display: block;
   box-sizing: border-box;
@@ -2522,6 +2544,23 @@ body.identify-page .content-scroll-area {
   font-size: 1rem; /* Anything smaller makes iPhones zoom in */
 }
 
+.identify-custom {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.identify-custom input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--primary-color);
+  color-scheme: dark;
+  cursor: pointer;
+}
+
 .identify-answers {
   margin-bottom: 0.75rem;
 }
@@ -2531,7 +2570,8 @@ body.identify-page .content-scroll-area {
 }
 
 @media (pointer: coarse) {
-  .identify-fields input {
+  .identify-fields input:not([type="checkbox"]),
+  .identify-custom {
     min-height: 44px;
   }
 }
