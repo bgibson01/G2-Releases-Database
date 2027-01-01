@@ -2499,6 +2499,49 @@ body.identify-page .content-scroll-area {
   outline-offset: -2px;
 }
 
+.identify-heading {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+}
+
+.identify-heading[hidden],
+#identify-known[hidden] {
+  display: none;
+}
+
+.identify-heading + .identify-intro {
+  padding-top: 0.25rem;
+}
+
+/* The X that leaves a photo out */
+.identify-leave-out {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-color);
+  color: var(--primary-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.identify-leave-out:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.left-out .card-image-container a,
+.left-out .card-content,
+.left-out .identify-fields {
+  opacity: 0.25;
+}
+
 /* A second photo sits in the corner of the first */
 .identify-extra {
   position: absolute;

@@ -282,5 +282,429 @@
       "#3f9fe0",
       "#1d4f7a"
     ]
+  },
+  {
+    "id": 55,
+    "model": "Albatross",
+    "looks": "Blue with red and cream splash",
+    "photos": [
+      "assets/unknown/55.jpg"
+    ],
+    "photo_date": "April 2026",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#2f6fc0",
+      "#d83a45"
+    ]
+  },
+  {
+    "id": 79,
+    "model": "Triton",
+    "looks": "Purple with yellow splash, engraved",
+    "photos": [
+      "assets/unknown/79.jpg"
+    ],
+    "photo_date": "May 2024",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#9a4f9c",
+      "#d6e02e"
+    ]
+  },
+  {
+    "id": 80,
+    "model": "AL7 Aftershock",
+    "looks": "Purple with red splash",
+    "photos": [
+      "assets/unknown/80.jpg"
+    ],
+    "photo_date": "July 2025",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#6a2f8f",
+      "#d8344a"
+    ]
+  },
+  {
+    "id": 81,
+    "model": "Aftershock",
+    "looks": "Black with blue and silver splash",
+    "photos": [
+      "assets/unknown/81.jpg"
+    ],
+    "photo_date": "December 2023",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#2f78d0",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 82,
+    "model": "Covenant",
+    "looks": "Purple with teal splash",
+    "photos": [
+      "assets/unknown/82.jpg"
+    ],
+    "photo_date": "May 2024",
+    "ask": [
+      "colorway"
+    ],
+    "hint": "Is this Plasmaberries, or a darker version of it?",
+    "colors": [
+      "#8a3fa8",
+      "#2fb0c9"
+    ]
+  },
+  {
+    "id": 83,
+    "model": "Banshee",
+    "looks": "Black with pink and blue speckle",
+    "photos": [
+      "assets/unknown/83.jpg"
+    ],
+    "photo_date": "April 2026",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#d8408f",
+      "#4f6fb0"
+    ]
+  },
+  {
+    "id": 84,
+    "model": "Nessie",
+    "looks": "Silver with green and yellow splash",
+    "photos": [
+      "assets/unknown/84.jpg"
+    ],
+    "photo_date": "December 2024",
+    "ask": [
+      "colorway"
+    ],
+    "hint": "Could this be Loco Leprechaun?",
+    "colors": [
+      "#5fae4a",
+      "#e0a52e"
+    ]
+  },
+  {
+    "id": 85,
+    "model": null,
+    "looks": "Green prototype with steel rims",
+    "photos": [
+      "assets/unknown/85.jpg",
+      "assets/unknown/85_2.jpg"
+    ],
+    "photo_date": "August 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "The label says 6061-SS, August 2024, limited to 25.",
+    "colors": [
+      "#1f8a63",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 86,
+    "model": null,
+    "looks": "Green with purple splash",
+    "photos": [
+      "assets/unknown/86.jpg"
+    ],
+    "photo_date": "November 2024",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#5f9a3f",
+      "#9a4fd0"
+    ]
+  },
+  {
+    "id": 89,
+    "model": null,
+    "looks": "Navy with teal splash and gold speckle",
+    "photos": [
+      "assets/unknown/89.jpg"
+    ],
+    "photo_date": "December 2025",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Is this a G2?",
+    "colors": [
+      "#2f6f9a",
+      "#4fc9a8"
+    ]
+  },
+  {
+    "id": 91,
+    "model": "Aftershock",
+    "looks": "Silver with blue, purple and pink splash",
+    "photos": [
+      "assets/unknown/91.jpg"
+    ],
+    "photo_date": "July 2026",
+    "ask": [
+      "colorway"
+    ],
+    "hint": "Could this be Unicorn Splatter?",
+    "colors": [
+      "#3f5fc0",
+      "#c04f9a"
+    ]
+  },
+  {
+    "id": 92,
+    "model": "Encore",
+    "looks": "Teal with pink splash",
+    "photos": [
+      "assets/unknown/92.jpg",
+      "assets/unknown/92_2.jpg"
+    ],
+    "photo_date": "October 2023",
+    "ask": [
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#1f9ac0",
+      "#d06fc0"
+    ]
+  },
+  {
+    "id": 96,
+    "model": null,
+    "looks": "Navy and black with pink splash",
+    "photos": [
+      "assets/unknown/96.jpg"
+    ],
+    "photo_date": "December 2023",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#2f4f8f",
+      "#e87f95"
+    ]
+  },
+  {
+    "id": 113,
+    "model": null,
+    "looks": "Blue and purple with orange and gold swirl",
+    "photos": [
+      "assets/unknown/113.jpg"
+    ],
+    "photo_date": "February 2026",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": "Could this be a Warthog?",
+    "colors": [
+      "#4a48b8",
+      "#e0a03a"
+    ]
+  },
+  {
+    "id": 146,
+    "model": null,
+    "looks": "Silver with blue swirl",
+    "photos": [
+      "assets/unknown/146.jpg"
+    ],
+    "photo_date": "March 2026",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "hint": null,
+    "colors": [
+      "#3f78b8",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 177,
+    "model": "Triton",
+    "colorway": "Poison Arrow",
+    "photos": [
+      "assets/unknown/177.jpg",
+      "assets/unknown/177_2.jpg"
+    ],
+    "photo_date": "February 2026",
+    "hint": null,
+    "colors": [
+      "#c9ae4f",
+      "#5f6f80"
+    ]
+  },
+  {
+    "id": 178,
+    "model": "Triton",
+    "colorway": "Lava Lamp",
+    "photos": [
+      "assets/unknown/178.jpg",
+      "assets/unknown/178_2.jpg"
+    ],
+    "photo_date": "November 2026",
+    "hint": null,
+    "colors": [
+      "#d6b53a",
+      "#e08a2e"
+    ]
+  },
+  {
+    "id": 179,
+    "model": "Mongoose",
+    "colorway": "Mystic Shard",
+    "photos": [
+      "assets/unknown/179.jpg"
+    ],
+    "photo_date": "April 2025",
+    "hint": "Your post called it Midnight's Sky. Which is right?",
+    "colors": [
+      "#8a4fd0",
+      "#4fb0e8"
+    ]
+  },
+  {
+    "id": 180,
+    "model": "Aftershock",
+    "colorway": "Maelstrom Swirl",
+    "photos": [
+      "assets/unknown/180.jpg",
+      "assets/unknown/180_2.jpg"
+    ],
+    "photo_date": "April 2025",
+    "hint": null,
+    "colors": [
+      "#1fa0b8",
+      "#8fb03a"
+    ]
+  },
+  {
+    "id": 181,
+    "model": "Aftershock",
+    "colorway": "Groovy Gobstopper Swirl",
+    "photos": [
+      "assets/unknown/181.jpg",
+      "assets/unknown/181_2.jpg"
+    ],
+    "photo_date": "December 2026",
+    "hint": null,
+    "colors": [
+      "#d9b53a",
+      "#2f9ad0"
+    ]
+  },
+  {
+    "id": 182,
+    "model": "Warthog",
+    "colorway": "Thrower's Swirl",
+    "photos": [
+      "assets/unknown/182.jpg",
+      "assets/unknown/182_2.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": null,
+    "colors": [
+      "#2f8fd0",
+      "#e8a52e"
+    ]
+  },
+  {
+    "id": 183,
+    "model": "Wolf",
+    "colorway": "Gravel Road",
+    "photos": [
+      "assets/unknown/183.jpg",
+      "assets/unknown/183_2.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": null,
+    "colors": [
+      "#8f8f98",
+      "#5f5f66"
+    ]
+  },
+  {
+    "id": 184,
+    "model": "Wolf",
+    "colorway": "Warpath Swirl",
+    "photos": [
+      "assets/unknown/184.jpg",
+      "assets/unknown/184_2.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": null,
+    "colors": [
+      "#c83a45",
+      "#c9c4b8"
+    ]
+  },
+  {
+    "id": 185,
+    "model": "Encore",
+    "colorway": "Peppermint Punchline",
+    "photos": [
+      "assets/unknown/185.jpg"
+    ],
+    "photo_date": "October 2023",
+    "hint": null,
+    "colors": [
+      "#d8303a",
+      "#e8e4dc"
+    ]
+  },
+  {
+    "id": 186,
+    "model": "Scorpion",
+    "colorway": "Prototype V1",
+    "photos": [
+      "assets/unknown/186.jpg"
+    ],
+    "photo_date": "April 2024",
+    "hint": null,
+    "colors": [
+      "#9a948a",
+      "#6f6f76"
+    ]
+  },
+  {
+    "id": 187,
+    "model": "Banshee",
+    "colorway": "Unicorn Splatter",
+    "photos": [
+      "assets/unknown/187.jpg"
+    ],
+    "photo_date": "July 2026",
+    "hint": null,
+    "colors": [
+      "#5a5fc0",
+      "#2fa8a8"
+    ]
   }
 ]
