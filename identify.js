@@ -8,6 +8,7 @@
   const list = document.getElementById('identify-list');
   const status = document.getElementById('identify-status');
   const copy = document.getElementById('identify-copy');
+  const message = document.getElementById('identify-message');
   const box = document.getElementById('identify-answers');
   const COPY_TEXT = copy.textContent;
   let items = [];
@@ -39,6 +40,7 @@
     copy.disabled = count === 0;
     copy.textContent = COPY_TEXT;
     box.hidden = true;
+    message.hidden = true;
   }
 
   function photoLink(item, index, linkClass, imageClass) {
@@ -97,10 +99,11 @@
 
   copy.addEventListener('click', async () => {
     const text = ['Unknown yoyos on g2releases.info', ...answerLines()].join('\n');
+    message.hidden = false;
     try {
       await navigator.clipboard.writeText(text);
       copy.textContent = 'Copied';
-      status.textContent = 'Now paste it to Sploozel on Discord';
+      status.textContent = 'Now paste it in a message';
     } catch {
       box.value = text;
       box.hidden = false;
