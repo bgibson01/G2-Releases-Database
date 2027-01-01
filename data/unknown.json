@@ -413,6 +413,43 @@
     ]
   },
   {
+    "id": 70,
+    "model": null,
+    "looks": "Silver with red and blue splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/70.jpg",
+      "assets/unknown/70_2.jpg"
+    ],
+    "photo_date": "February 2025",
+    "hint": "Posted as \"Shield\". Which model is it?",
+    "colors": [
+      "#ca2a39",
+      "#822b2e"
+    ]
+  },
+  {
+    "id": 71,
+    "model": null,
+    "looks": "Yellow and purple camo with black splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/71.jpg"
+    ],
+    "photo_date": "October 2024",
+    "hint": null,
+    "colors": [
+      "#dad455",
+      "#7f76c7"
+    ]
+  },
+  {
     "id": 72,
     "model": null,
     "looks": "Red, white and blue swirl",
@@ -742,7 +779,7 @@
       "model",
       "colorway"
     ],
-    "hint": null,
+    "hint": "Could this be a Wolf, Icebreaker?",
     "colors": [
       "#3f78b8",
       "#c3c9d1"
@@ -1090,6 +1127,109 @@
     "colors": [
       "#e8402a",
       "#e8a52e"
+    ]
+  },
+  {
+    "id": 200,
+    "model": "AL7 Brass Herdsman",
+    "colorway": "Rainbow Galaxy",
+    "photos": [
+      "assets/unknown/200.jpg"
+    ],
+    "photo_date": "December 2026",
+    "hint": null,
+    "colors": [
+      "#5f67bf",
+      "#cc5772"
+    ]
+  },
+  {
+    "id": 201,
+    "model": "Luna",
+    "colorway": "Smoke",
+    "photos": [
+      "assets/unknown/201.jpg",
+      "assets/unknown/201_2.jpg"
+    ],
+    "photo_date": "October 2025",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 202,
+    "model": "Triton",
+    "colorway": "Freedom",
+    "photos": [
+      "assets/unknown/202.jpg"
+    ],
+    "photo_date": "February 2025",
+    "hint": null,
+    "colors": [
+      "#df3c3e",
+      "#4484b5"
+    ]
+  },
+  {
+    "id": 203,
+    "model": "Banshee T52",
+    "colorway": "Golden Goose",
+    "photos": [
+      "assets/unknown/203.jpg"
+    ],
+    "photo_date": "August 2026",
+    "hint": null,
+    "colors": [
+      "#ca6e00",
+      "#793900"
+    ]
+  },
+  {
+    "id": 204,
+    "model": "Construct",
+    "colorway": "Confetti",
+    "photos": [
+      "assets/unknown/204.jpg",
+      "assets/unknown/204_2.jpg"
+    ],
+    "photo_date": "September 2026",
+    "hint": null,
+    "colors": [
+      "#c8940c",
+      "#c0563a"
+    ]
+  },
+  {
+    "id": 205,
+    "model": "Ti Covenant",
+    "looks": "Plain titanium",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/205.jpg"
+    ],
+    "photo_date": "August 2026",
+    "hint": null,
+    "colors": [
+      "#c2984e",
+      "#6b4400"
+    ]
+  },
+  {
+    "id": 206,
+    "model": "Razorback",
+    "colorway": "Prototype V2",
+    "photos": [
+      "assets/unknown/206.jpg"
+    ],
+    "photo_date": "December 2026",
+    "hint": null,
+    "colors": [
+      "#5c6daf",
+      "#3a4786"
     ]
   }
 ]

@@ -200,8 +200,9 @@
     const response = await fetch('data/unknown.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const all = await response.json();
-    items = all.filter(item => !item.colorway);
     const ids = (new URLSearchParams(location.search).get('ids') || '').split(',').map(Number);
+    // link_only: a second person's photos of a yoyo the page already asks about
+    items = all.filter(item => !item.colorway && (!item.link_only || ids.includes(item.id)));
     const chosen = items.filter(item => ids.includes(item.id));
     known = all.filter(item => item.colorway && ids.includes(item.id));
     chosenIds = new Set([...known, ...chosen].map(item => item.id));
