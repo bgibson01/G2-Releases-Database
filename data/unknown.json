@@ -413,6 +413,96 @@
     ]
   },
   {
+    "id": 72,
+    "model": null,
+    "looks": "Red, white and blue swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/72.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": "Posted as \"Alternate Freedom Swirl\". Which model is it?",
+    "colors": [
+      "#b8283a",
+      "#3f6f9a"
+    ]
+  },
+  {
+    "id": 73,
+    "model": null,
+    "looks": "Pink and blue wash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/73.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": "Posted as \"Berry Wash\". Is this a Carbine?",
+    "colors": [
+      "#c02f6a",
+      "#3f4fa8"
+    ]
+  },
+  {
+    "id": 74,
+    "model": null,
+    "looks": "Orange with yellow splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/74.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": "Is this the same as your Encore, #75?",
+    "colors": [
+      "#e07a1f",
+      "#d8c02a"
+    ]
+  },
+  {
+    "id": 75,
+    "model": "Encore",
+    "looks": "Orange-red with yellow splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/75.jpg",
+      "assets/unknown/75_2.jpg"
+    ],
+    "photo_date": "June 2024",
+    "hint": null,
+    "colors": [
+      "#f0602f",
+      "#e0c82a"
+    ]
+  },
+  {
+    "id": 76,
+    "model": null,
+    "looks": "Green with purple and black splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/76.jpg"
+    ],
+    "photo_date": "May 2024",
+    "hint": null,
+    "colors": [
+      "#2fae5a",
+      "#a04fc0"
+    ]
+  },
+  {
     "id": 79,
     "model": "Triton",
     "looks": "Purple with yellow splash, engraved",
@@ -875,5 +965,131 @@
       "assets/unknown/190.jpg"
     ],
     "photo_date": "July 2024"
+  },
+  {
+    "id": 191,
+    "model": "Elite 23",
+    "colorway": "Prototype V1",
+    "photos": [
+      "assets/unknown/191.jpg"
+    ],
+    "photo_date": "June 2024",
+    "hint": null,
+    "colors": [
+      "#6f6a66",
+      "#9a9aa2"
+    ]
+  },
+  {
+    "id": 192,
+    "model": "Council",
+    "colorway": "Prototype V1, black and silver with red rims",
+    "photos": [
+      "assets/unknown/192.jpg"
+    ],
+    "photo_date": "May 2024",
+    "hint": null,
+    "colors": [
+      "#d8303a",
+      "#6f7f8f"
+    ]
+  },
+  {
+    "id": 193,
+    "model": "AL7 Wraith",
+    "colorway": "Unicorn Storm",
+    "photos": [
+      "assets/unknown/193.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": null,
+    "colors": [
+      "#b86fd8",
+      "#4fa8c8"
+    ]
+  },
+  {
+    "id": 194,
+    "model": "Mongoose SS",
+    "colorway": "Unicorn Fade",
+    "photos": [
+      "assets/unknown/194.jpg"
+    ],
+    "photo_date": "October 2026",
+    "hint": null,
+    "colors": [
+      "#e85fa8",
+      "#3f8fd0"
+    ]
+  },
+  {
+    "id": 195,
+    "model": "Loadout SR",
+    "colorway": "Island Bliss",
+    "photos": [
+      "assets/unknown/195.jpg"
+    ],
+    "photo_date": "August 2025",
+    "hint": null,
+    "colors": [
+      "#1fb8a8",
+      "#2f4fb8"
+    ]
+  },
+  {
+    "id": 196,
+    "model": "Ti Pelican 2",
+    "colorway": "Violet Relic",
+    "photos": [
+      "assets/unknown/196.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#8a5fb8",
+      "#d8803a"
+    ]
+  },
+  {
+    "id": 197,
+    "model": "Banshee T52",
+    "colorway": "Golden Goose",
+    "photos": [
+      "assets/unknown/197.jpg"
+    ],
+    "photo_date": "September 2026",
+    "hint": null,
+    "colors": [
+      "#e8a52a",
+      "#f0d88a"
+    ]
+  },
+  {
+    "id": 198,
+    "model": "Brass Allegiance",
+    "colorway": "Black",
+    "photos": [
+      "assets/unknown/198.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#c0a070",
+      "#6f6f76"
+    ]
+  },
+  {
+    "id": 199,
+    "model": "Loadout 2",
+    "colorway": "Fire Storm",
+    "photos": [
+      "assets/unknown/199.jpg"
+    ],
+    "photo_date": "January 2026",
+    "hint": null,
+    "colors": [
+      "#e8402a",
+      "#e8a52e"
+    ]
   }
 ]
