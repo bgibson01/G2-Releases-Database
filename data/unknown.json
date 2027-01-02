@@ -350,6 +350,40 @@
     ]
   },
   {
+    "id": 36,
+    "model": "Triton",
+    "looks": "Pink, orange and teal stripes",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/36.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#d19605",
+      "#c46b8d"
+    ]
+  },
+  {
+    "id": 37,
+    "model": "Nessie",
+    "looks": "Black or dark gray",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/37.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": "Posted as \"void Nessie\". It is spinning, so the colors are blurred.",
+    "colors": [
+      "#767d87",
+      "#c3c9d1"
+    ]
+  },
+  {
     "id": 38,
     "model": "Nessie",
     "looks": "Yellow",
@@ -522,6 +556,24 @@
     ]
   },
   {
+    "id": 77,
+    "model": null,
+    "looks": "Dark blue with silver splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/77.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": "Posted as \"Nessie's Cave\". Could this be the Nessie 24 in Ness Depths?",
+    "colors": [
+      "#3a4aa8",
+      "#aab4cc"
+    ]
+  },
+  {
     "id": 80,
     "model": "AL7 Aftershock",
     "looks": "Purple with red splash",
@@ -553,6 +605,40 @@
     "colors": [
       "#d8408f",
       "#4f6fb0"
+    ]
+  },
+  {
+    "id": 97,
+    "model": "Brass Allegiance",
+    "looks": "Gold",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/97.jpg"
+    ],
+    "photo_date": "August 2026",
+    "hint": "Could this be Autumn Glow?",
+    "colors": [
+      "#c88e4e",
+      "#733f00"
+    ]
+  },
+  {
+    "id": 98,
+    "model": "GBP",
+    "looks": "Green with purple rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/98.jpg"
+    ],
+    "photo_date": "June 2021",
+    "hint": "Could this be Hulk?",
+    "colors": [
+      "#1f9a4e",
+      "#6a3fb0"
     ]
   },
   {
@@ -735,6 +821,24 @@
     ]
   },
   {
+    "id": 109,
+    "model": null,
+    "looks": "Teal with orange splash, pink rims",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/109.jpg"
+    ],
+    "photo_date": "March 2025",
+    "hint": "Could this be a Council, and a custom?",
+    "colors": [
+      "#00a3ba",
+      "#e84362"
+    ]
+  },
+  {
     "id": 110,
     "model": "Triton",
     "looks": "Red with blue and white splash",
@@ -766,6 +870,24 @@
     "colors": [
       "#c3c9d1",
       "#767d87"
+    ]
+  },
+  {
+    "id": 114,
+    "model": null,
+    "looks": "Three green with pink splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/114.jpg"
+    ],
+    "photo_date": "April 2025",
+    "hint": "Which models are these, and is it Toxic Bubblegum?",
+    "colors": [
+      "#e266d5",
+      "#54d16a"
     ]
   },
   {
@@ -896,6 +1018,24 @@
     ]
   },
   {
+    "id": 124,
+    "model": null,
+    "looks": "Purple with blue splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/124.jpg"
+    ],
+    "photo_date": "March 2021",
+    "hint": "Could this be a Decade or a Covenant, Plasmaberries?",
+    "colors": [
+      "#9f4f94",
+      "#712f69"
+    ]
+  },
+  {
     "id": 127,
     "model": "Mini Banshee Wide",
     "looks": "Blue",
@@ -913,6 +1053,58 @@
     ]
   },
   {
+    "id": 132,
+    "model": "Aftershock",
+    "looks": "Red with blue splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/132.jpg"
+    ],
+    "photo_date": "March 2024",
+    "hint": null,
+    "colors": [
+      "#c9364a",
+      "#3a5fc0"
+    ]
+  },
+  {
+    "id": 134,
+    "model": "Quake",
+    "looks": "Black and pink",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/134.jpg"
+    ],
+    "photo_date": "November 2024",
+    "hint": null,
+    "colors": [
+      "#bf6083",
+      "#7d2a4d"
+    ]
+  },
+  {
+    "id": 135,
+    "model": null,
+    "looks": "Green with orange speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/135.jpg"
+    ],
+    "photo_date": "August 2025",
+    "hint": "Could this be a Loadout?",
+    "colors": [
+      "#90d976",
+      "#f8b700"
+    ]
+  },
+  {
     "id": 141,
     "model": "Mongoose 1.5",
     "looks": "Purple, blue and orange speckle",
@@ -927,6 +1119,23 @@
     "colors": [
       "#c74cb9",
       "#8e5ee8"
+    ]
+  },
+  {
+    "id": 142,
+    "model": "Reaper",
+    "looks": "Black with red and white splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/142.jpg"
+    ],
+    "photo_date": "April 2023",
+    "hint": null,
+    "colors": [
+      "#bb4441",
+      "#822b29"
     ]
   },
   {
@@ -1037,6 +1246,184 @@
     ]
   },
   {
+    "id": 156,
+    "model": null,
+    "looks": "Pink, blue and silver camo",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/156.jpg"
+    ],
+    "photo_date": "April 2024",
+    "hint": "Could this be an AL7 Life?",
+    "colors": [
+      "#c22c81",
+      "#3776ab"
+    ]
+  },
+  {
+    "id": 157,
+    "model": null,
+    "looks": "Teal, pink and silver camo",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/157.jpg"
+    ],
+    "photo_date": "October 2025",
+    "hint": null,
+    "colors": [
+      "#219cb8",
+      "#c35455"
+    ]
+  },
+  {
+    "id": 159,
+    "model": null,
+    "looks": "Purple with blue swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/159.jpg"
+    ],
+    "photo_date": "July 2023",
+    "hint": null,
+    "colors": [
+      "#9e43b3",
+      "#5c5fda"
+    ]
+  },
+  {
+    "id": 160,
+    "model": null,
+    "looks": "Black and green with purple splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/160.jpg"
+    ],
+    "photo_date": "January 2025",
+    "hint": null,
+    "colors": [
+      "#8e79bb",
+      "#7bc190"
+    ]
+  },
+  {
+    "id": 161,
+    "model": null,
+    "looks": "Silver with green, blue and purple",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/161.jpg"
+    ],
+    "photo_date": "December 2024",
+    "hint": null,
+    "colors": [
+      "#00a1ea",
+      "#5eb482"
+    ]
+  },
+  {
+    "id": 162,
+    "model": null,
+    "looks": "Gray with yellow splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/162.jpg"
+    ],
+    "photo_date": "March 2023",
+    "hint": "Could this be a Decade or a Carbine?",
+    "colors": [
+      "#8a93ad",
+      "#d0d060"
+    ]
+  },
+  {
+    "id": 163,
+    "model": null,
+    "looks": "Lilac with steel rims",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/163.jpg"
+    ],
+    "photo_date": "February 2023",
+    "hint": "Could this be a Luna?",
+    "colors": [
+      "#b79ad6",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 164,
+    "model": null,
+    "looks": "Silver with pink and blue",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/164.jpg"
+    ],
+    "photo_date": "March 2024",
+    "hint": null,
+    "colors": [
+      "#068ced",
+      "#f35f7e"
+    ]
+  },
+  {
+    "id": 166,
+    "model": "Nessie 24+",
+    "looks": "Black with white speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/166.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 168,
+    "model": "Casefile 004",
+    "looks": "Multicolor",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/168.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": "Could this be a custom?",
+    "colors": [
+      "#3fa6c0",
+      "#d0507a"
+    ]
+  },
+  {
     "id": 170,
     "model": "Life",
     "looks": "Black with pink and purple splash",
@@ -1069,6 +1456,59 @@
     "colors": [
       "#c3c9d1",
       "#767d87"
+    ]
+  },
+  {
+    "id": 172,
+    "model": "Slingshot",
+    "looks": "Dark green rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/172.jpg"
+    ],
+    "photo_date": "February 2026",
+    "hint": null,
+    "colors": [
+      "#1f7a4a",
+      "#c3c9d1"
+    ]
+  },
+  {
+    "id": 175,
+    "model": null,
+    "looks": "Red with blue splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/175.jpg"
+    ],
+    "photo_date": "December 2023",
+    "hint": null,
+    "colors": [
+      "#4262e4",
+      "#b7445a"
+    ]
+  },
+  {
+    "id": 176,
+    "model": null,
+    "looks": "Red, silver and purple splatter",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/176.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": null,
+    "colors": [
+      "#c92d3b",
+      "#ae428c"
     ]
   },
   {
@@ -1212,6 +1652,24 @@
     "colors": [
       "#2a7f9a",
       "#d8a52a"
+    ]
+  },
+  {
+    "id": 248,
+    "model": null,
+    "looks": "Teal with orange splash, pink rims (second model)",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/248.jpg"
+    ],
+    "photo_date": "March 2025",
+    "hint": "Could this be a custom?",
+    "colors": [
+      "#00a3ba",
+      "#e84362"
     ]
   }
 ]
