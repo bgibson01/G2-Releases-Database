@@ -1142,23 +1142,6 @@
     ]
   },
   {
-    "id": 243,
-    "model": "Elite 23",
-    "looks": "Silver with purple splash and dark rims",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/243.jpg"
-    ],
-    "photo_date": "October 2026",
-    "hint": "Could this be Prismatic?",
-    "colors": [
-      "#9851a1",
-      "#be5c77"
-    ]
-  },
-  {
     "id": 244,
     "model": null,
     "looks": "Purple wash",
@@ -1192,6 +1175,43 @@
     "colors": [
       "#7f86b0",
       "#c9a04a"
+    ]
+  },
+  {
+    "id": 246,
+    "model": null,
+    "looks": "Green with a flat cup",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/246.jpg",
+      "assets/unknown/246_2.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#1fb58a",
+      "#0f6b52"
+    ]
+  },
+  {
+    "id": 247,
+    "model": null,
+    "looks": "Teal with yellow swirl and white speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/247.jpg"
+    ],
+    "photo_date": "November 2026",
+    "hint": "Could this be an Evolution?",
+    "colors": [
+      "#2a7f9a",
+      "#d8a52a"
     ]
   }
 ]
