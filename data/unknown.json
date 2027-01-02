@@ -126,53 +126,228 @@
     ]
   },
   {
-    "id": 18,
+    "id": 22,
     "model": "Triton",
-    "colorway": "Electric Storm",
-    "photos": [
-      "assets/unknown/18.jpg",
-      "assets/unknown/18_2.jpg"
+    "looks": "Plain metal",
+    "ask": [
+      "colorway"
     ],
-    "photo_date": "March 2025",
-    "hint": "Is this a Triton?",
+    "photos": [
+      "assets/unknown/22.jpg",
+      "assets/unknown/22_2.jpg"
+    ],
+    "photo_date": "June 2023",
+    "hint": "Is this finish called Clear or Raw?",
     "colors": [
       "#c3c9d1",
       "#767d87"
     ]
   },
   {
-    "id": 19,
+    "id": 23,
     "model": "Triton",
-    "colorway": "Unicorn Fade",
-    "photos": [
-      "assets/unknown/19.jpg",
-      "assets/unknown/19_2.jpg"
+    "looks": "Red, blue and purple splash",
+    "ask": [
+      "colorway"
     ],
-    "photo_date": "March 2025",
-    "hint": "Is this a Triton?",
+    "photos": [
+      "assets/unknown/23.jpg"
+    ],
+    "photo_date": "March 2026",
+    "hint": null,
     "colors": [
-      "#575ce3",
-      "#ce5bce"
+      "#f65277",
+      "#9053ae"
     ]
   },
   {
-    "id": 20,
+    "id": 24,
+    "model": "Triton",
+    "looks": "Black with yellow and orange splatter",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/24.jpg"
+    ],
+    "photo_date": "March 2026",
+    "hint": null,
+    "colors": [
+      "#6980bf",
+      "#d0b830"
+    ]
+  },
+  {
+    "id": 25,
+    "model": "Triton",
+    "looks": "Black with pink and yellow splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/25.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": null,
+    "colors": [
+      "#cfb400",
+      "#cf7aa5"
+    ]
+  },
+  {
+    "id": 26,
+    "model": "Triton",
+    "looks": "Green and blue camo",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/26.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": null,
+    "colors": [
+      "#78b762",
+      "#2d74b9"
+    ]
+  },
+  {
+    "id": 27,
+    "model": "Triton",
+    "looks": "Light blue",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/27.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": null,
+    "colors": [
+      "#4284b4",
+      "#42b3b4"
+    ]
+  },
+  {
+    "id": 28,
     "model": null,
-    "looks": "Dark blue with cream splash",
+    "looks": "Gold with purple camo",
     "ask": [
       "model",
       "colorway"
     ],
     "photos": [
-      "assets/unknown/20.jpg"
+      "assets/unknown/28.jpg"
     ],
-    "photo_date": "February 2025",
-    "hint": "Posted as \"Overcast\". Which model is it?",
+    "photo_date": "April 2026",
+    "hint": null,
     "colors": [
-      "#c3c9d1",
-      "#767d87"
+      "#bb8800",
+      "#6b4500"
+    ]
+  },
+  {
+    "id": 30,
+    "model": "Reaper",
+    "looks": "Black with pink and blue splash",
+    "ask": [
+      "colorway"
     ],
-    "link_only": true
+    "photos": [
+      "assets/unknown/30.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": "Could this be one of the Unicorn colorways?",
+    "colors": [
+      "#3e67db",
+      "#db65bd"
+    ]
+  },
+  {
+    "id": 31,
+    "model": "Reaper",
+    "looks": "Purple and cream swirl",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/31.jpg"
+    ],
+    "photo_date": "November 2025",
+    "hint": "It is spinning, so the colors are blurred.",
+    "colors": [
+      "#9e5095",
+      "#71306a"
+    ]
+  },
+  {
+    "id": 32,
+    "model": "Quake",
+    "looks": "Orange and purple with speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/32.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": null,
+    "colors": [
+      "#b34c4f",
+      "#db9200"
+    ]
+  },
+  {
+    "id": 33,
+    "model": "Warthog",
+    "looks": "Red and blue swirl",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/33.jpg"
+    ],
+    "photo_date": "April 2026",
+    "hint": null,
+    "colors": [
+      "#d83250",
+      "#0075cd"
+    ]
+  },
+  {
+    "id": 34,
+    "model": "Wolf",
+    "looks": "Red with white and blue swirl",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/34.jpg"
+    ],
+    "photo_date": "November 2025",
+    "hint": null,
+    "colors": [
+      "#aa525e",
+      "#4373b2"
+    ]
+  },
+  {
+    "id": 35,
+    "model": null,
+    "looks": "Teal, pink and black camo",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/35.jpg"
+    ],
+    "photo_date": "November 2025",
+    "hint": null,
+    "colors": [
+      "#ca3f5d",
+      "#00a8bc"
+    ]
   },
   {
     "id": 38,
@@ -192,23 +367,6 @@
     "photo_date": "April 2025"
   },
   {
-    "id": 42,
-    "model": "Evolution",
-    "looks": "Blue, posted as \"Agent 003\"",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/42.jpg"
-    ],
-    "photo_date": "August 2024",
-    "hint": "Is this the prototype V2?",
-    "colors": [
-      "#3f9fe0",
-      "#2a6fb0"
-    ]
-  },
-  {
     "id": 43,
     "model": "Banshee 22",
     "looks": "Red with brass rims",
@@ -226,6 +384,57 @@
     "photo_date": "January 2025"
   },
   {
+    "id": 47,
+    "model": "Banshee 18",
+    "looks": "Blue with red and cream speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/47.jpg"
+    ],
+    "photo_date": "February 2025",
+    "hint": "Posted as \"PAC spangled\". Is that the real name?",
+    "colors": [
+      "#2388cd",
+      "#005189"
+    ]
+  },
+  {
+    "id": 49,
+    "model": "Herdsman",
+    "looks": "Olive",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/49.jpg"
+    ],
+    "photo_date": "September 2025",
+    "hint": null,
+    "colors": [
+      "#abab5e",
+      "#525000"
+    ]
+  },
+  {
+    "id": 52,
+    "model": "Warthog",
+    "looks": "Black with blue and yellow speckle",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/52.jpg"
+    ],
+    "photo_date": "October 2025",
+    "hint": null,
+    "colors": [
+      "#d2bb00",
+      "#0076c6"
+    ]
+  },
+  {
     "id": 59,
     "model": "Mongoose 2XL",
     "looks": "Teal",
@@ -240,8 +449,7 @@
     "colors": [
       "#26def0",
       "#005d6c"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 60,
@@ -258,28 +466,25 @@
     "colors": [
       "#c3c9d1",
       "#767d87"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 61,
     "model": null,
-    "looks": "Two blue with gold speckle, bronze rims",
+    "looks": "Blue with gold speckle, bronze rims",
     "ask": [
       "model",
       "colorway"
     ],
     "photos": [
-      "assets/unknown/61.jpg",
-      "assets/unknown/61_2.jpg"
+      "assets/unknown/61.jpg"
     ],
     "photo_date": "December 2025",
-    "hint": "Are these a Carbine and an Evolution?",
+    "hint": "Could this be a Carbine or an Evolution, and a custom?",
     "colors": [
-      "#0085ed",
-      "#014e8b"
-    ],
-    "link_only": true
+      "#3f7fd6",
+      "#8a4a3a"
+    ]
   },
   {
     "id": 62,
@@ -297,8 +502,7 @@
     "colors": [
       "#517be3",
       "#509c4e"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 63,
@@ -315,8 +519,7 @@
     "colors": [
       "#0077bf",
       "#e2ae00"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 80,
@@ -353,6 +556,166 @@
     ]
   },
   {
+    "id": 99,
+    "model": "GBP",
+    "looks": "Gold",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/99.jpg"
+    ],
+    "photo_date": "May 2021",
+    "hint": null,
+    "colors": [
+      "#fcc400",
+      "#674700"
+    ]
+  },
+  {
+    "id": 100,
+    "model": null,
+    "looks": "Blue with orange and purple splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/100.jpg",
+      "assets/unknown/100_2.jpg"
+    ],
+    "photo_date": "May 2022",
+    "hint": null,
+    "colors": [
+      "#0090cc",
+      "#8855b7"
+    ]
+  },
+  {
+    "id": 101,
+    "model": null,
+    "looks": "Black with pink and blue splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/101.jpg"
+    ],
+    "photo_date": "March 2021",
+    "hint": "Could this be a Banshee?",
+    "colors": [
+      "#5d5ae2",
+      "#0097dd"
+    ]
+  },
+  {
+    "id": 102,
+    "model": "GBP",
+    "looks": "Teal with purple rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/102.jpg"
+    ],
+    "photo_date": "May 2021",
+    "hint": "Could this be Lucid Dreams?",
+    "colors": [
+      "#00d6f8",
+      "#4f68cd"
+    ]
+  },
+  {
+    "id": 103,
+    "model": "Triton",
+    "looks": "Gold with navy and white",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/103.jpg"
+    ],
+    "photo_date": "March 2021",
+    "hint": null,
+    "colors": [
+      "#c38f3e",
+      "#586fac"
+    ]
+  },
+  {
+    "id": 104,
+    "model": null,
+    "looks": "Purple and yellow",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/104.jpg"
+    ],
+    "photo_date": "February 2022",
+    "hint": null,
+    "colors": [
+      "#7d4ed8",
+      "#b952cd"
+    ]
+  },
+  {
+    "id": 105,
+    "model": null,
+    "looks": "Black and white swirl with gold speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/105.jpg"
+    ],
+    "photo_date": "May 2021",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 106,
+    "model": null,
+    "looks": "Tan, white and yellow",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/106.jpg"
+    ],
+    "photo_date": "March 2021",
+    "hint": null,
+    "colors": [
+      "#abb74c",
+      "#4c5300"
+    ]
+  },
+  {
+    "id": 107,
+    "model": null,
+    "looks": "Blue with orange splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/107.jpg"
+    ],
+    "photo_date": "February 2021",
+    "hint": null,
+    "colors": [
+      "#0086dd",
+      "#d34a3c"
+    ]
+  },
+  {
     "id": 108,
     "model": null,
     "looks": "Dark blue with pink and blue speckle",
@@ -361,15 +724,15 @@
       "colorway"
     ],
     "photos": [
-      "assets/unknown/108.jpg"
+      "assets/unknown/108.jpg",
+      "assets/unknown/108_2.jpg"
     ],
     "photo_date": "October 2020",
     "hint": "Could the colorway be Mythic Gemstone?",
     "colors": [
       "#3e6fc4",
       "#244a8d"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 110,
@@ -382,12 +745,11 @@
       "assets/unknown/110.jpg"
     ],
     "photo_date": "July 2020",
-    "hint": null,
+    "hint": "Could this be a YoYoExpert edition?",
     "colors": [
       "#d93445",
       "#822b2f"
-    ],
-    "link_only": true
+    ]
   },
   {
     "id": 111,
@@ -400,25 +762,137 @@
       "assets/unknown/111.jpg"
     ],
     "photo_date": "January 2023",
-    "hint": null,
+    "hint": "Could this be Foundry?",
     "colors": [
       "#c3c9d1",
       "#767d87"
-    ],
-    "link_only": true
+    ]
   },
   {
-    "id": 112,
-    "model": "Brass Arbiter X",
-    "colorway": "Rainforest",
+    "id": 115,
+    "model": null,
+    "looks": "Black with brass rims",
+    "ask": [
+      "model",
+      "colorway"
+    ],
     "photos": [
-      "assets/unknown/112.jpg"
+      "assets/unknown/115.jpg"
+    ],
+    "photo_date": "January 2024",
+    "hint": "Could this be a Brass Banshee SS?",
+    "colors": [
+      "#c9a04a",
+      "#4a4d55"
+    ]
+  },
+  {
+    "id": 116,
+    "model": null,
+    "looks": "Pink with blue swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/116.jpg"
+    ],
+    "photo_date": "September 2022",
+    "hint": null,
+    "colors": [
+      "#b95c6c",
+      "#6f63b9"
+    ]
+  },
+  {
+    "id": 117,
+    "model": null,
+    "looks": "Black with rainbow swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/117.jpg"
+    ],
+    "photo_date": "September 2022",
+    "hint": null,
+    "colors": [
+      "#d8452f",
+      "#3fb0d0"
+    ]
+  },
+  {
+    "id": 118,
+    "model": null,
+    "looks": "Purple with teal splash and pink speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/118.jpg"
+    ],
+    "photo_date": "December 2020",
+    "hint": "Could this be a Covenant, Plasmaberries?",
+    "colors": [
+      "#7154da",
+      "#ac37aa"
+    ]
+  },
+  {
+    "id": 119,
+    "model": null,
+    "looks": "Blue with orange speckle",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/119.jpg",
+      "assets/unknown/119_2.jpg"
+    ],
+    "photo_date": "June 2022",
+    "hint": null,
+    "colors": [
+      "#008eba",
+      "#ec8700"
+    ]
+  },
+  {
+    "id": 120,
+    "model": null,
+    "looks": "Blue and silver with pink splash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/120.jpg"
+    ],
+    "photo_date": "January 2022",
+    "hint": null,
+    "colors": [
+      "#1d77b7",
+      "#f45981"
+    ]
+  },
+  {
+    "id": 123,
+    "model": null,
+    "looks": "Purple prototype",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/123.jpg"
     ],
     "photo_date": "January 2023",
-    "hint": "We're less sure about this one. Is it right?",
+    "hint": null,
     "colors": [
-      "#5f8f54",
-      "#4bb099"
+      "#975792",
+      "#6f316b"
     ]
   },
   {
@@ -456,47 +930,145 @@
     ]
   },
   {
-    "id": 219,
-    "model": "Brass Allegiance",
-    "colorway": "Blacksmith",
-    "photos": [
-      "assets/unknown/219.jpg"
+    "id": 145,
+    "model": "Covenant",
+    "looks": "Blue camo",
+    "ask": [
+      "colorway"
     ],
-    "photo_date": "May 2026",
+    "photos": [
+      "assets/unknown/145.jpg"
+    ],
+    "photo_date": "May 2024",
     "hint": null,
     "colors": [
-      "#d9a655",
-      "#2183a5"
+      "#4562e4",
+      "#33478e"
     ]
   },
   {
-    "id": 223,
-    "model": "Triton",
-    "colorway": "Happy Go Lucky",
-    "photos": [
-      "assets/unknown/223.jpg",
-      "assets/unknown/223_2.jpg"
+    "id": 148,
+    "model": null,
+    "looks": "Pink, blue and white swirl",
+    "ask": [
+      "model",
+      "colorway"
     ],
-    "photo_date": "July 2025",
-    "hint": null,
-    "colors": [
-      "#c2bf4f",
-      "#4d7fb7"
-    ]
-  },
-  {
-    "id": 224,
-    "model": "Triton",
-    "colorway": "Poison Arrow",
     "photos": [
-      "assets/unknown/224.jpg",
-      "assets/unknown/224_2.jpg"
+      "assets/unknown/148.jpg"
     ],
     "photo_date": "March 2025",
     "hint": null,
     "colors": [
-      "#b6ad60",
-      "#584e00"
+      "#c42870",
+      "#0c6ed8"
+    ]
+  },
+  {
+    "id": 152,
+    "model": "Warthog",
+    "looks": "Purple with silver splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/152.jpg",
+      "assets/unknown/152_2.jpg"
+    ],
+    "photo_date": "October 2025",
+    "hint": null,
+    "colors": [
+      "#9e3fbd",
+      "#663478"
+    ]
+  },
+  {
+    "id": 153,
+    "model": null,
+    "looks": "Purple with green splatter",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/153.jpg"
+    ],
+    "photo_date": "July 2024",
+    "hint": null,
+    "colors": [
+      "#a642a2",
+      "#22bd53"
+    ]
+  },
+  {
+    "id": 154,
+    "model": null,
+    "looks": "Purple wash with teal lines",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/154.jpg"
+    ],
+    "photo_date": "October 2023",
+    "hint": null,
+    "colors": [
+      "#ce5cd0",
+      "#6e316f"
+    ]
+  },
+  {
+    "id": 155,
+    "model": null,
+    "looks": "Red, white and navy camo",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/155.jpg"
+    ],
+    "photo_date": "June 2025",
+    "hint": "Could this be a Triton?",
+    "colors": [
+      "#ba4639",
+      "#822c23"
+    ]
+  },
+  {
+    "id": 170,
+    "model": "Life",
+    "looks": "Black with pink and purple splash",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/170.jpg"
+    ],
+    "photo_date": "June 2026",
+    "hint": null,
+    "colors": [
+      "#b14182",
+      "#944cb6"
+    ]
+  },
+  {
+    "id": 171,
+    "model": null,
+    "looks": "Brown with blue and white swirl",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/171.jpg"
+    ],
+    "photo_date": "November 2026",
+    "hint": null,
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
     ]
   },
   {
@@ -515,7 +1087,111 @@
     "colors": [
       "#476dc4",
       "#ac8a1f"
+    ]
+  },
+  {
+    "id": 240,
+    "model": "Aftershock",
+    "looks": "Purple and silver with pink splash",
+    "ask": [
+      "colorway"
     ],
-    "link_only": true
+    "photos": [
+      "assets/unknown/240.jpg"
+    ],
+    "photo_date": "May 2026",
+    "hint": null,
+    "colors": [
+      "#b34781",
+      "#8859ab"
+    ]
+  },
+  {
+    "id": 241,
+    "model": "Ti Triton",
+    "looks": "Plain titanium prototype",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/241.jpg"
+    ],
+    "photo_date": "July 2024",
+    "hint": "It came in a prototype box. Which version is it: V1, V2 or V3?",
+    "colors": [
+      "#c3c9d1",
+      "#767d87"
+    ]
+  },
+  {
+    "id": 242,
+    "model": null,
+    "looks": "Blue with gold speckle, bronze rims (not the same as #61)",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/242.jpg"
+    ],
+    "photo_date": "December 2025",
+    "hint": "Could this be a Carbine or an Evolution, and a custom?",
+    "colors": [
+      "#3f7fd6",
+      "#8a4a3a"
+    ]
+  },
+  {
+    "id": 243,
+    "model": "Elite 23",
+    "looks": "Silver with purple splash and dark rims",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/243.jpg"
+    ],
+    "photo_date": "October 2026",
+    "hint": "Could this be Prismatic?",
+    "colors": [
+      "#9851a1",
+      "#be5c77"
+    ]
+  },
+  {
+    "id": 244,
+    "model": null,
+    "looks": "Purple wash",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/244.jpg"
+    ],
+    "photo_date": "September 2022",
+    "hint": null,
+    "colors": [
+      "#8a3fd0",
+      "#3f5fd8"
+    ]
+  },
+  {
+    "id": 245,
+    "model": null,
+    "looks": "Blue-gray with brass rims",
+    "ask": [
+      "model",
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/245.jpg"
+    ],
+    "photo_date": "January 2024",
+    "hint": "Could this be a Brass Banshee SS?",
+    "colors": [
+      "#7f86b0",
+      "#c9a04a"
+    ]
   }
 ]
