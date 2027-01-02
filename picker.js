@@ -2,7 +2,7 @@
 // script.js supplies the choices and handles the result.
 //
 // getChoices(field) returns { title, allLabel, selected, sections: [{ heading, plain, items }], searchable }
-// An item is { value, label, count, yoyo, children }. Items with children open a second set of tiles.
+// An item is { value, label, count, yoyo, children, note }. A note replaces the number of releases. Items with children open a second set of tiles.
 window.createPicker = function ({ getChoices, onPick, setPhoto }) {
   const dialog = document.getElementById('picker');
   const title = document.getElementById('picker-title');
@@ -52,8 +52,9 @@ window.createPicker = function ({ getChoices, onPick, setPhoto }) {
     if (!plain) {
       const count = document.createElement('span');
       count.className = 'picker-count';
-      count.textContent = `${item.count} ${item.count === 1 ? 'release' : 'releases'}`
-        + (item.children ? ` · ${item.children.length - 1} models ›` : '');
+      const models = (item.children || []).filter(({ value }) => !value.startsWith('family:')); // Without "All ..."
+      count.textContent = item.note || `${item.count} ${item.count === 1 ? 'release' : 'releases'}`
+        + (item.children ? ` · ${models.length} models ›` : '');
       button.appendChild(count);
     }
 

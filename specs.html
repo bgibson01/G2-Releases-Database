@@ -1,111 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="G² Releases Database - Model Specifications Comparison">
-  <title>G2 Model Specs Comparison</title>
-  
-  <meta property="og:site_name" content="G2 Releases Database">
-  <meta property="og:title" content="G2 Model Specs Comparison">
-  <meta property="og:description" content="Compare G Squared yoyo specs side by side.">
-  <meta property="og:url" content="https://g2releases.info/specs.html">
-  <meta property="og:image" content="https://g2releases.info/assets/icon-512.png">
-  
-  <!-- PWA Meta Tags -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="G2 Releases Database">
-  <meta name="apple-mobile-web-app-title" content="G2 Releases Database">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="msapplication-starturl" content="/">
-  
-  <!-- Cache Control -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  
-  <!-- Google Analytics -->
-  <link rel="canonical" href="https://g2releases.info/specs.html">
-  <script src="analytics.js"></script>
-  
-  <script src="config.js"></script>
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <meta name="theme-color" content="#0d0e11">
+<meta charset="UTF-8">
+<title>G2 Releases Database</title>
+<meta name="description" content="Comparing models is now part of the main page.">
+<link rel="canonical" href="https://g2releases.info/">
+<!-- The old specs page. Comparing is now on the main page (compare.js); this keeps old links and bookmarks working. -->
+<script>location.replace("/")</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
 </head>
-<body class="app-body specs-page">
-  <main class="main-content">
-    <!-- Header Section -->
-    <header class="app-header" role="banner">
-      <h1>G2 Model Specs Comparison</h1>
-      <a href="identify.html" class="header-link">Help identify</a>
-    </header>
-
-    <!-- Controls Container -->
-    <div class="controls-wrapper">
-      <div class="controls-container">
-        <div class="controls-flex">
-          <!-- Model Selection -->
-          <div class="model-selection">
-            <div class="model-select-container">
-              <select id="model1" class="model-select" data-tooltip="Select first model to compare">
-                <option value="">Select Model 1</option>
-              </select>
-              <button class="clear-model-btn" data-model="1" aria-label="Clear Model 1">×</button>
-            </div>
-            <div class="model-select-container">
-              <select id="model2" class="model-select" data-tooltip="Select second model to compare">
-                <option value="">Select Model 2</option>
-              </select>
-              <button class="clear-model-btn" data-model="2" aria-label="Clear Model 2">×</button>
-            </div>
-            <div class="model-select-container">
-              <select id="model3" class="model-select" data-tooltip="Select third model to compare (optional)">
-                <option value="">Select Model 3 (Optional)</option>
-              </select>
-              <button class="clear-model-btn" data-model="3" aria-label="Clear Model 3">×</button>
-            </div>
-            <button id="clear-all-models" class="clear-all-btn">Clear All</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Specs Table -->
-    <div class="specs-table-container">
-      <table id="specs-table" class="specs-table">
-        <thead>
-          <tr>
-            <th>Specification</th>
-            <th id="model1-header">Model 1</th>
-            <th id="model2-header">Model 2</th>
-            <th id="model3-header">Model 3</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Will be populated by JavaScript -->
-        </tbody>
-      </table>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="app-footer" role="contentinfo">
-    <div class="footer-content">
-      <p>This is a community driven project by <span class="footer-name">G2 Nation</span> and <span class="footer-name">Sploozel</span> <span class="footer-source">&middot; All data is collected from public sources</span></p>
-      <p class="footer-links">
-        <a href="https://www.gsquaredyoyos.com" target="_blank" rel="noopener">Visit the official site</a>
-        <a href="index.html" class="footer-link-prominent">Back to Releases</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </p>
-    </div>
-  </footer>
-
-  <script src="models.js"></script>
-  <script src="specs.js"></script>
-</body>
-</html> 
+<body><a href="/">G2 Releases Database</a></body>
+</html>

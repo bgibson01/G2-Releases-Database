@@ -145,11 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.removeItem(`${mark}_${model}_${from}`);
   }));
 
-  // Links: ?yoyo= opens a release; ?model= ?family= ?colorway= ?q= ?sort= and
+  // Links: ?yoyo= opens a release; ?compare= opens a comparison; ?model= ?family= ?colorway= ?q= ?sort= and
   // the sizes in size-filter.js restore a filtered view
   const link = new URLSearchParams(window.location.search);
   let linkApplied = false;
   let openSlug = null;
+  let compareOpen = false;
   let backPending = false; // Closing goes back one step, which the browser finishes a moment later
   let afterBack = null;
 
@@ -166,7 +167,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.SizeFilter.toParams(sizeFilter, params);
     if (sortBy !== window.SizeFilter.DEFAULT_SORT) params.set('sort', sortBy);
     if (slug) params.set('yoyo', slug);
-    const query = params.toString();
+    if (compareOpen) params.set('compare', compare.tokens().join(','));
+    const query = params.toString().replace(/%2C/g, ',');
     return window.location.pathname + (query ? `?${query}` : '');
   }
 
@@ -203,7 +205,67 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Back and Forward open and close the detail view
+  // Comparing models (compare.js). The pop-up can open over the detail view.
+  const compare = window.createCompare({
+    getYoyos: () => yoyoData,
+    getModels: () => [...yoyoData, ...specsData].map(row => row.model),
+    getSpecs: model => specsByModel.get(model),
+    getPhotoOf: model => itemsBy('model', yoyoData.filter(y => y.model === model)).get(model)?.yoyo,
+    setPhoto,
+    addModel: () => openPicker('compare'),
+    onOpen: () => openCompare(),
+    onChange: () => window.history.replaceState(window.history.state, '', addressFor(openSlug)),
+    onClose() {
+      if (!compareOpen) return; // Back already changed the address
+      const wasAdded = window.history.state && window.history.state.compare;
+      compareOpen = false;
+      if (wasAdded) {
+        backPending = true;
+        window.history.back(); // Undo the step added when it was opened
+      } else {
+        window.history.replaceState(null, '', addressFor(openSlug));
+      }
+    },
+    notify: message => showNotice(message),
+    track: (action, label, details) => trackEvent('Specs Comparison', action, label, null, details)
+  });
+
+  // history: as in openModal
+  function openCompare(history = 'push') {
+    if (backPending && history === 'push') {
+      afterBack = () => openCompare();
+      return;
+    }
+    compareOpen = true;
+    if (history === 'push') {
+      window.history.pushState({ modal: true, compare: true }, '', addressFor(openSlug));
+    } else if (history === 'replace') {
+      window.history.replaceState(null, '', addressFor(openSlug));
+    }
+    compare.show();
+  }
+
+  function hideCompare() {
+    compareOpen = false;
+    document.getElementById('picker').close(); // It may be open on top, to add a model
+    compare.hide();
+  }
+
+  const comparedIn = params => (params.get('compare') || '').split(',').filter(Boolean);
+
+  // Needs both the releases and the specs, so it waits for them
+  function applyCompareLink() {
+    const wanted = comparedIn(link);
+    if (wanted.length === 0) {
+      compare.restore();
+    } else if (compare.load(wanted) > 0) {
+      openCompare('replace');
+    } else {
+      showNotice("That comparison doesn't match any models here.");
+    }
+  }
+
+  // Back and Forward open and close the detail view and the comparison
   window.addEventListener('popstate', () => {
     if (backPending) {
       backPending = false;
@@ -212,7 +274,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (next) next();
       return;
     }
-    const slug = new URLSearchParams(window.location.search).get('yoyo');
+    const params = new URLSearchParams(window.location.search);
+    const compared = comparedIn(params);
+    if (compared.length === 0) {
+      if (compareOpen) hideCompare();
+    } else if (compare.load(compared) > 0) {
+      openCompare('none');
+    }
+    const slug = params.get('yoyo');
     if (slug === openSlug) return;
     const yoyo = slug && yoyoData.find(y => y.slug === slug);
     if (yoyo) {
@@ -416,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function useSpecs(specs) {
     specsData = specs.filter(s => s && s.model && String(s.model).trim() !== '');
     specsByModel = new Map(specsData.map(s => [s.model, s]));
+    compare.refresh();
     // A link can ask for sizes before they have arrived
     if (linkApplied && (window.SizeFilter.isActive(sizeFilter) || sortField())) {
       populateFilters();
@@ -568,6 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The picker offers only what the other filters leave, so every choice has results
   function getChoices(field) {
+    if (field === 'compare') return compareChoices();
     return field === 'model' ? modelChoices() : colorwayChoices();
   }
 
@@ -611,6 +682,35 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Pick a model', placeholder: 'Type to find, like "ban 18"', allLabel: 'Show all models',
       selected: selectedFamily ? `family:${selectedFamily}` : selectedModel,
       sections: [{ items: tiles }], searchable
+    };
+  }
+
+  // Every model not picked yet, whatever the filters, including those with specs but no releases
+  function compareChoices() {
+    const items = itemsBy('model', yoyoData);
+    const searchable = [];
+    const tiles = [];
+    window.groupModels([...yoyoData, ...specsData]).forEach(family => {
+      const models = family.models.filter(model => !compare.has(model)).map(model => ({
+        ...(items.get(model) || { value: model, label: model, count: 0 }),
+        note: window.SizeFilter.describe(specsByModel.get(model)) || 'Size not listed'
+      }));
+      searchable.push(...models);
+      if (models.length > 1) {
+        tiles.push({
+          value: `family:${family.id}`,
+          label: family.name,
+          count: models.reduce((sum, item) => sum + item.count, 0),
+          yoyo: models.reduce((most, item) => (item.count > most.count ? item : most)).yoyo,
+          children: models
+        });
+      } else {
+        tiles.push(...models);
+      }
+    });
+    return {
+      title: 'Add a model to compare', placeholder: 'Type to find, like "ban 18"', allLabel: '',
+      selected: '', sections: [{ items: tiles }], searchable
     };
   }
 
@@ -783,6 +883,10 @@ document.addEventListener('DOMContentLoaded', () => {
     getChoices,
     setPhoto,
     onPick(field, value, label) {
+      if (field === 'compare') {
+        compare.add(value);
+        return;
+      }
       if (field === 'model') {
         selectedFamily = value.startsWith('family:') ? value.slice('family:'.length) : '';
         selectedModel = selectedFamily ? '' : value;
@@ -1278,6 +1382,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Handle escape key
     document.addEventListener('keydown', (e) => {
+      if (document.querySelector('dialog[open]')) return; // Escape closes what is on top first
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
         closeModal();
       }
@@ -1500,6 +1605,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ` : ''}
 
         <div class="modal-specs">
+          <h3 class="modal-section-title">Specifications</h3>
           <div class="modal-specs-grid">
             <div class="loading-spinner-container">
               <div class="loading-spinner"></div>
@@ -1509,6 +1615,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
+    modalDetails.querySelector('.modal-specs .modal-section-title').appendChild(compare.createDetailButtons(yoyo));
     modalDetails.querySelector('.modal-title').addEventListener('click', () => showAllLike('model', yoyo.model));
     const colorwayButton = modalDetails.querySelector('.modal-subtitle');
     if (colorwayButton) colorwayButton.addEventListener('click', () => showAllLike('colorway', String(yoyo.colorway)));
@@ -1526,10 +1633,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load specs data if not already loaded
     if (!specsData || specsData.length === 0) {
       fetchSpecsData().then(() => {
-        updateModalSpecs(yoyo.model);
+        updateModalSpecs(yoyo);
       });
     } else {
-      updateModalSpecs(yoyo.model);
+      updateModalSpecs(yoyo);
     }
 
     // Track modal view
@@ -1556,9 +1663,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function updateModalSpecs(model) {
+  function updateModalSpecs(yoyo) {
     const modalDetails = document.getElementById('modal-details');
-    const specs = specsData.find(spec => spec.model === model);
+    const specs = specsByModel.get(yoyo.model);
     
     if (!specs) {
         const specsGrid = modalDetails.querySelector('.modal-specs-grid');
@@ -1614,25 +1721,8 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .join('');
 
-    const specsSection = modalDetails.querySelector('.modal-specs');
-    if (specsSection) {
-        specsSection.innerHTML = `
-            <h3 class="modal-section-title">
-                Specifications
-                <a href="specs.html" class="specs-comparison-link" title="Compare specs across models">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                    </svg>
-                    Compare Specs
-                </a>
-            </h3>
-            <div class="modal-specs-grid">
-                ${specHtml}
-            </div>
-        `;
-    }
+    const specsGrid = modalDetails.querySelector('.modal-specs-grid');
+    if (specsGrid) specsGrid.innerHTML = specHtml;
   }
 
   // Wishlist and Owned replace each other, and combine with the other filters
@@ -1683,6 +1773,7 @@ function scrollToTopSmooth() {
   async function initializeApp() {
     loadColors();
     await Promise.all([fetchYoyoData(), fetchSpecsData()]);
+    applyCompareLink();
   }
   // Call the new initializer
   initializeApp();

@@ -135,6 +135,31 @@
     </form>
   </dialog>
 
+  <!-- Side-by-side comparison (compare.js) -->
+  <dialog id="compare-panel" class="picker compare-panel" aria-labelledby="compare-title">
+    <div class="picker-inner">
+      <div class="picker-header">
+        <h2 id="compare-title" tabindex="-1">Compare models</h2>
+        <button type="button" id="compare-close" class="picker-icon" aria-label="Close">×</button>
+      </div>
+      <p id="compare-note" class="picker-status" role="status"></p>
+      <div id="compare-body" class="picker-body">
+        <div id="compare-table" class="compare-table" role="table" aria-labelledby="compare-title"></div>
+      </div>
+      <div class="size-actions">
+        <button type="button" id="compare-add-more">+ Add model</button>
+        <button type="button" id="compare-copy">Copy link</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Models picked for comparing -->
+  <section id="compare-bar" class="compare-bar" aria-label="Models to compare" hidden>
+    <div id="compare-chips" class="compare-chips"></div>
+    <button type="button" id="compare-add" class="compare-add" aria-label="Add a model to compare">+<span> Add model</span></button>
+    <button type="button" id="compare-open" class="compare-open">Compare</button>
+  </section>
+
   <!-- Footer -->
   <footer class="app-footer" role="contentinfo">
     <div class="footer-content">
@@ -142,7 +167,6 @@
       <p>This is a community driven project by <span class="footer-name">G2 Nation</span> and <span class="footer-name">Sploozel</span> <span class="footer-source">&middot; All data is collected from public sources</span></p>
       <p class="footer-links">
         <a href="https://www.gsquaredyoyos.com" target="_blank" rel="noopener">Visit the official site</a>
-        <a href="specs.html" class="footer-link-prominent">Compare Specs</a>
         <a href="privacy.html">Privacy Policy</a>
       </p>
     </div>
@@ -194,6 +218,7 @@
   <script src="models.js"></script>
   <script src="picker.js"></script>
   <script src="size-filter.js"></script>
+  <script src="compare.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
