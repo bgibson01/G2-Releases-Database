@@ -34,7 +34,8 @@ window.createCompare = function ({ getYoyos, getModels, getSpecs, getPhotoOf, se
   let detail = null; // The buttons in the detail view: { element, yoyo }
 
   const idOf = model => model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const limit = () => (window.matchMedia('(max-width: 640px)').matches ? MAX_ON_PHONE : MAX);
+  const phone = window.matchMedia('(max-width: 640px)');
+  const limit = () => (phone.matches ? MAX_ON_PHONE : MAX);
   const isFull = () => picks.length >= limit();
   const known = value => value !== null && value !== undefined && value !== '' && value !== 'N/A' && value !== '-';
 
@@ -172,15 +173,18 @@ window.createCompare = function ({ getYoyos, getModels, getSpecs, getPhotoOf, se
   function createHead({ model, yoyo }) {
     const head = element('div', 'compare-cell compare-head');
     head.setAttribute('role', 'columnheader');
-    const image = element('img');
-    image.alt = '';
-    setPhoto(image, yoyo);
+    if (!phone.matches) { // Phones only have room for the names
+      const image = element('img');
+      image.alt = '';
+      setPhoto(image, yoyo);
+      head.append(image);
+    }
     const close = createButton('picker-icon compare-remove', '×', () => {
       remove(model);
       if (dialog.open) title.focus();
     });
     close.setAttribute('aria-label', `Remove ${model}`);
-    head.append(image, element('span', 'compare-name', model), close);
+    head.append(element('span', 'compare-name', model), close);
     return head;
   }
 
@@ -210,7 +214,7 @@ window.createCompare = function ({ getYoyos, getModels, getSpecs, getPhotoOf, se
         cell.append(element('span', '', row.unit ? `${value} ${row.unit}` : String(value)));
         if (i > 0 && typeof value === 'number' && typeof values[0] === 'number' && value !== values[0]) {
           const gap = Number((value - values[0]).toFixed(2));
-          cell.append(element('span', 'compare-gap', `${gap > 0 ? '+' : '−'}${Math.abs(gap)}`));
+          cell.append(element('span', `compare-gap ${gap > 0 ? 'compare-more' : 'compare-less'}`, `${gap > 0 ? '+' : '−'}${Math.abs(gap)}`));
         }
       }
       line.append(cell);
@@ -274,7 +278,7 @@ window.createCompare = function ({ getYoyos, getModels, getSpecs, getPhotoOf, se
     if (e.target === dialog) dialog.close(); // The dimmed area outside the panel
   });
   dialog.addEventListener('close', onClose);
-  window.matchMedia('(max-width: 640px)').addEventListener('change', () => {
+  phone.addEventListener('change', () => {
     renderBar();
     if (dialog.open) renderTable();
   });
