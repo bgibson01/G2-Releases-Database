@@ -355,7 +355,7 @@
       "model",
       "colorway"
     ],
-    "hint": "Posted as \"Strawberry Fade\". Is this a Campaign?",
+    "hint": "Posted as \"Strawberry Fade\". Which Campaign is it: Easy, Normal, Heroic or Legendary?",
     "colors": [
       "#e84f9a",
       "#d8283a"
@@ -368,30 +368,36 @@
   {
     "id": 41,
     "model": "Luna",
-    "colorway": "BAP, rainbow rims",
-    "hint": "We're less sure about this one. Is it right?",
-    "colors": [
-      "#e0287f",
-      "#4f8fd0"
+    "looks": "Pink with rainbow rims",
+    "ask": [
+      "colorway"
     ],
     "photos": [
       "assets/unknown/41.jpg"
     ],
-    "photo_date": "January 2024"
+    "photo_date": "January 2024",
+    "hint": "Could this be BAP?",
+    "colors": [
+      "#e0287f",
+      "#4f8fd0"
+    ]
   },
   {
     "id": 42,
     "model": "Evolution",
-    "colorway": "Prototype V2, blue",
-    "hint": "Your post called it Agent 003. Is this the prototype V2?",
-    "colors": [
-      "#3f9fe0",
-      "#2a6fb0"
+    "looks": "Blue, posted as \"Agent 003\"",
+    "ask": [
+      "colorway"
     ],
     "photos": [
       "assets/unknown/42.jpg"
     ],
-    "photo_date": "August 2024"
+    "photo_date": "August 2024",
+    "hint": "Is this the prototype V2?",
+    "colors": [
+      "#3f9fe0",
+      "#2a6fb0"
+    ]
   },
   {
     "id": 43,
@@ -413,16 +419,19 @@
   {
     "id": 44,
     "model": "Mini Banshee Wide",
-    "colorway": "Berry Storm",
-    "hint": "We're less sure about this one. Is it right?",
-    "colors": [
-      "#a83f9a",
-      "#6a3f8f"
+    "looks": "Pink, purple and silver wash",
+    "ask": [
+      "colorway"
     ],
     "photos": [
       "assets/unknown/44.jpg"
     ],
-    "photo_date": "June 2024"
+    "photo_date": "June 2024",
+    "hint": "Could this be Berry Storm?",
+    "colors": [
+      "#a83f9a",
+      "#6a3f8f"
+    ]
   },
   {
     "id": 59,
@@ -711,6 +720,57 @@
     ]
   },
   {
+    "id": 125,
+    "model": "Aftershock",
+    "looks": "Red and yellow with silver",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/125.jpg"
+    ],
+    "photo_date": "May 2024",
+    "hint": "Could this be Snozberries?",
+    "colors": [
+      "#cc6244",
+      "#c79e2c"
+    ]
+  },
+  {
+    "id": 127,
+    "model": "Mini Banshee Wide",
+    "looks": "Blue",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/127.jpg"
+    ],
+    "photo_date": "January 2024",
+    "hint": null,
+    "colors": [
+      "#4eb7d4",
+      "#005973"
+    ]
+  },
+  {
+    "id": 129,
+    "model": "Nessie",
+    "looks": "Red with yellow rim",
+    "ask": [
+      "colorway"
+    ],
+    "photos": [
+      "assets/unknown/129.jpg"
+    ],
+    "photo_date": "June 2024",
+    "hint": "Could this be Iron Blood?",
+    "colors": [
+      "#e03c49",
+      "#822b2f"
+    ]
+  },
+  {
     "id": 138,
     "model": "Encore",
     "looks": "Green with blue splash",
@@ -725,23 +785,6 @@
     "colors": [
       "#258a09",
       "#205c14"
-    ]
-  },
-  {
-    "id": 139,
-    "model": "Reaper",
-    "looks": "Blue and white wash",
-    "ask": [
-      "colorway"
-    ],
-    "photos": [
-      "assets/unknown/139.jpg"
-    ],
-    "photo_date": "January 2023",
-    "hint": null,
-    "colors": [
-      "#446ad0",
-      "#2d488e"
     ]
   },
   {
@@ -764,17 +807,20 @@
   {
     "id": 150,
     "model": "Covenant",
-    "colorway": "Chiefs Kingdom",
-    "hint": "We're less sure about this one. Is it right?",
-    "colors": [
-      "#e8a02a",
-      "#b8282f"
+    "looks": "Red and orange with white splash",
+    "ask": [
+      "colorway"
     ],
     "photos": [
       "assets/unknown/150.jpg",
       "assets/unknown/150_2.jpg"
     ],
-    "photo_date": "August 2024"
+    "photo_date": "August 2024",
+    "hint": "Could this be Chiefs Kingdom?",
+    "colors": [
+      "#e8a02a",
+      "#b8282f"
+    ]
   },
   {
     "id": 169,
@@ -794,46 +840,21 @@
     ]
   },
   {
-    "id": 188,
-    "model": "Encore",
-    "colorway": "Peppermint Punchline",
-    "hint": null,
-    "colors": [
-      "#d8303a",
-      "#e8e4dc"
-    ],
-    "photos": [
-      "assets/unknown/188.jpg"
-    ],
-    "photo_date": "August 2024"
-  },
-  {
-    "id": 189,
-    "model": "Banshee 22",
-    "colorway": "Blackout",
-    "hint": null,
-    "colors": [
-      "#5f5f66",
-      "#8f8f98"
-    ],
-    "photos": [
-      "assets/unknown/189.jpg"
-    ],
-    "photo_date": "May 2024"
-  },
-  {
     "id": 190,
     "model": "Ti Triton",
-    "colorway": "V3, plain titanium",
-    "hint": null,
-    "colors": [
-      "#9a9aa2",
-      "#6f6f76"
+    "looks": "Plain titanium, posted as \"V3\"",
+    "ask": [
+      "colorway"
     ],
     "photos": [
       "assets/unknown/190.jpg"
     ],
-    "photo_date": "July 2024"
+    "photo_date": "July 2024",
+    "hint": "Is this a prototype?",
+    "colors": [
+      "#9a9aa2",
+      "#6f6f76"
+    ]
   },
   {
     "id": 191,
@@ -847,20 +868,6 @@
     "colors": [
       "#6f6a66",
       "#9a9aa2"
-    ]
-  },
-  {
-    "id": 192,
-    "model": "Council",
-    "colorway": "Prototype V1, black and silver with red rims",
-    "photos": [
-      "assets/unknown/192.jpg"
-    ],
-    "photo_date": "May 2024",
-    "hint": null,
-    "colors": [
-      "#d8303a",
-      "#6f7f8f"
     ]
   },
   {
